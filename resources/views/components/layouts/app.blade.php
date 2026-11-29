@@ -69,7 +69,7 @@
                         {{ mb_substr($displayName, 0, 1) }}
                     </span>
 
-                    @if (Route::has('logout'))
+                    @if ($user && Route::has('logout'))
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button
