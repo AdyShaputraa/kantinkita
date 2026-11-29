@@ -94,6 +94,21 @@ class GoogleAuthTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_admin_account_is_rejected_by_google_login(): void
+    {
+        User::factory()->admin()->create([
+            'email' => 'admin@example.com',
+        ]);
+
+        $this->fakeGoogleUser(['email' => 'admin@example.com', 'sub' => 'google-admin']);
+
+        $this->get('/auth/google/callback')
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors('google');
+
+        $this->assertGuest();
+    }
+
     public function test_staff_rejection_uses_the_same_generic_message(): void
     {
         $message = 'Masuk dengan Google gagal. Silakan coba lagi atau masuk dengan username dan kata sandi.';

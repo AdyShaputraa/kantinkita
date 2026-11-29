@@ -35,6 +35,10 @@ class AuthTest extends TestCase
         $this->actingAs(User::factory()->dapur()->create())
             ->get('/')
             ->assertRedirect('/dapur/queue');
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get('/')
+            ->assertRedirect('/admin/dashboard');
     }
 
     public function test_pemesan_is_redirected_to_catalog(): void
@@ -78,6 +82,21 @@ class AuthTest extends TestCase
             'username' => 'dapur-test',
             'password' => 'password',
         ])->assertRedirect('/dapur/queue');
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_admin_is_redirected_to_admin_dashboard(): void
+    {
+        $user = User::factory()->admin()->create([
+            'username' => 'admin-test',
+            'password' => 'password',
+        ]);
+
+        $this->post('/login', [
+            'username' => 'admin-test',
+            'password' => 'password',
+        ])->assertRedirect('/admin/dashboard');
 
         $this->assertAuthenticatedAs($user);
     }

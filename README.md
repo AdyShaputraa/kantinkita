@@ -19,9 +19,10 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Layout responsif | Layout guest, aplikasi, dan halaman error 403/404 |
 | Tema | Pilihan terang, gelap, dan ikuti sistem di navbar; preferensi tersimpan di perangkat |
 | Bahasa | Pilihan Indonesia dan Inggris di navbar; preferensi tersimpan di sesi |
-| Navigasi per peran | Menu berbeda untuk pemesan, kasir, dan dapur |
+| Navigasi per peran | Menu berbeda untuk pemesan, kasir, dapur, dan admin |
 | Komponen UI | Tombol, kartu, input, badge status, modal, timeline, pagination, alert, empty state |
-| Model pengguna | Role `pemesan`/`kasir`/`dapur`, username unik, password nullable untuk akun Google |
+| Model pengguna | Role `pemesan`/`kasir`/`dapur`/`admin`, username unik, password nullable untuk akun Google |
+| Akses admin | Admin melewati batas role operasional dan memiliki dashboard sendiri |
 | Data menu | Tabel `menu_items`, enum kategori, factory, dan status ketersediaan turunan dari stok + aktif |
 | Kelola menu & stok | Kasir dapat menambah, mengubah, menonaktifkan, memfilter, dan menyesuaikan stok menu |
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
@@ -94,6 +95,7 @@ Dibuat oleh `php artisan migrate --seed` (Docker) atau `php artisan db:seed` (ta
 
 | Peran | Username | Password | Halaman awal |
 |---|---|---|---|
+| Admin | `admin` | `password` | `/admin/dashboard` |
 | Pemesan | `pemesan` | `password` | `/katalog` |
 | Kasir | `kasir` | `password` | `/kasir/dashboard` |
 | Dapur | `dapur` | `password` | `/dapur/queue` |

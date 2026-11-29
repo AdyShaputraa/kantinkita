@@ -25,6 +25,9 @@ final class Navigation
             'dapur' => [
                 ['label' => __('Antrean Dapur'), 'path' => '/dapur/queue', 'icon' => 'heroicon-o-fire', 'active' => 'dapur/*'],
             ],
+            'admin' => [
+                ['label' => __('Dashboard Admin'), 'path' => '/admin/dashboard', 'icon' => 'heroicon-o-shield-check', 'active' => 'admin/dashboard*'],
+            ],
             default => [],
         };
     }
@@ -35,6 +38,7 @@ final class Navigation
             'pemesan' => __('Pemesan'),
             'kasir' => __('Kasir'),
             'dapur' => __('Dapur'),
+            'admin' => __('Admin'),
             default => __('Tamu'),
         };
     }

@@ -74,7 +74,8 @@
         <p class="mt-1 text-xs leading-relaxed text-ink-700">
             <span class="font-semibold">pemesan</span>,
             <span class="font-semibold">kasir</span>,
-            <span class="font-semibold">dapur</span>
+            <span class="font-semibold">dapur</span>,
+            <span class="font-semibold">admin</span>
             &middot; {{ __('kata sandi:') }} <span class="font-semibold">password</span>
         </p>
     </div>

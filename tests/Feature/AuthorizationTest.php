@@ -53,6 +53,37 @@ class AuthorizationTest extends TestCase
         $this->get('/dapur/queue')->assertOk();
     }
 
+    public function test_admin_can_access_admin_and_operational_routes(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        foreach ([
+            '/admin/dashboard',
+            '/katalog',
+            '/pesanan-saya',
+            '/kasir/dashboard',
+            '/kasir/menus',
+            '/kasir/orders',
+            '/kasir/reports',
+            '/dapur/queue',
+        ] as $path) {
+            $this->get($path)->assertOk();
+        }
+    }
+
+    public function test_non_admin_roles_cannot_access_admin_routes(): void
+    {
+        foreach ([
+            User::factory()->pemesan()->create(),
+            User::factory()->kasir()->create(),
+            User::factory()->dapur()->create(),
+        ] as $user) {
+            $this->actingAs($user)
+                ->get('/admin/dashboard')
+                ->assertForbidden();
+        }
+    }
+
     public function test_sidebar_does_not_show_active_role_label(): void
     {
         $this->actingAs(User::factory()->kasir()->create())
@@ -76,7 +107,7 @@ class AuthorizationTest extends TestCase
         foreach (Route::getRoutes() as $route) {
             $uri = $route->uri();
 
-            if (! str_starts_with($uri, 'kasir/') && ! str_starts_with($uri, 'dapur/')) {
+            if (! str_starts_with($uri, 'kasir/') && ! str_starts_with($uri, 'dapur/') && ! str_starts_with($uri, 'admin/')) {
                 continue;
             }
 
@@ -108,6 +139,7 @@ class AuthorizationTest extends TestCase
             'kasir.orders.index' => 'role:kasir',
             'kasir.reports.index' => 'role:kasir',
             'dapur.queue' => 'role:dapur',
+            'admin.dashboard' => 'role:admin',
             'orders.index' => 'role:pemesan',
         ];
 
