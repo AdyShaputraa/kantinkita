@@ -40,6 +40,10 @@ Route::post('/logout', [AuthController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+});
+
 // Katalog dapat dilihat semua pengguna yang sudah login.
 Route::middleware('auth')->group(function () {
     Route::get('/katalog', fn () => view('catalog.index'))->name('catalog.index');

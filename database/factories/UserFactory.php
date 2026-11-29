@@ -56,6 +56,13 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => UserRole::Admin,
+        ]);
+    }
+
     /**
      * Akun tanpa password, dipakai untuk akun yang hanya login lewat Google (#49).
      */

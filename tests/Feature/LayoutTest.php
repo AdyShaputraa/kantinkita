@@ -39,8 +39,10 @@ class LayoutTest extends TestCase
         $this->assertCount(2, Navigation::for('pemesan'));
         $this->assertCount(4, Navigation::for('kasir'));
         $this->assertCount(1, Navigation::for('dapur'));
+        $this->assertCount(1, Navigation::for('admin'));
         $this->assertSame([], Navigation::for(null));
         $this->assertSame('Kasir', Navigation::label('kasir'));
+        $this->assertSame('Admin', Navigation::label('admin'));
         $this->assertSame('Tamu', Navigation::label(null));
     }
 }

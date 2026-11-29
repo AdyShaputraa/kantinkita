@@ -48,6 +48,7 @@ class UserModelTest extends TestCase
         $this->assertSame(UserRole::Kasir, User::factory()->kasir()->create()->role);
         $this->assertSame(UserRole::Dapur, User::factory()->dapur()->create()->role);
         $this->assertSame(UserRole::Pemesan, User::factory()->pemesan()->create()->role);
+        $this->assertSame(UserRole::Admin, User::factory()->admin()->create()->role);
     }
 
     public function test_password_is_hashed(): void
