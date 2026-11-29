@@ -1,17 +1,24 @@
+@props(['panelAlign' => 'right'])
+
 <details
     class="relative"
     x-on:click.outside="$el.open = false"
     x-on:keydown.escape="$el.open = false"
 >
     <summary
-        class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 py-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 [&::-webkit-details-marker]:hidden"
+        class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 [&::-webkit-details-marker]:hidden"
         aria-label="{{ __('Ubah tema') }}"
+        title="{{ __('Ubah tema') }}"
     >
         <x-heroicon-o-sun class="h-5 w-5 dark:hidden" />
         <x-heroicon-o-moon class="hidden h-5 w-5 dark:block" />
     </summary>
 
-    <div class="absolute right-0 z-30 mt-2 w-44 rounded-card border border-ink-900/10 bg-surface p-1 shadow-card">
+    <div @class([
+        'absolute z-30 mt-2 w-44 rounded-card border border-ink-900/10 bg-surface p-1 shadow-card',
+        'right-0' => $panelAlign === 'right',
+        'left-1/2 -translate-x-1/2' => $panelAlign === 'center',
+    ])>
         <button
             type="button"
             x-on:click="$store.theme.set('light'); $el.closest('details').open = false"

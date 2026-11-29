@@ -9,15 +9,11 @@
     <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full bg-ink-100 font-sans text-ink-900 antialiased">
+<body class="min-h-full bg-ink-100 font-sans text-ink-900 antialiased" x-data="{}">
     <div class="min-h-screen lg:grid lg:grid-cols-5">
         <div class="flex min-h-screen flex-col bg-ink-100 px-5 py-8 sm:px-8 lg:col-span-3 lg:px-12 xl:px-20 {{ $mediaFirst ? 'lg:order-2' : '' }}">
             <main class="flex flex-1 items-center justify-center py-5">
                 <div class="w-full max-w-md">
-                    <div class="mb-3 flex justify-end">
-                        <x-language-switcher compact />
-                    </div>
-
                     <a href="{{ url('/') }}" class="mx-auto flex w-fit items-center gap-3">
                         <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
                             <x-heroicon-o-shopping-bag class="h-5 w-5" />
@@ -29,6 +25,12 @@
                     </a>
 
                     <div class="mt-8 rounded-card border border-ink-900/10 bg-surface p-6 shadow-card">
+                        <div class="mb-6 flex items-center justify-center gap-2">
+                            <x-theme-switcher panel-align="center" />
+                            <span class="h-5 w-px bg-ink-900/10" aria-hidden="true"></span>
+                            <x-language-switcher panel-align="center" />
+                        </div>
+
                         {{ $slot }}
                     </div>
                 </div>
