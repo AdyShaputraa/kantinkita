@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+
+if ! docker compose ps --status running --services 2>/dev/null | grep -q 'laravel.test'; then
+    echo "Husky: container laravel.test tidak berjalan, lewati Pint."
+    exit 0
+fi
+
+docker compose exec -T laravel.test ./vendor/bin/pint --test
