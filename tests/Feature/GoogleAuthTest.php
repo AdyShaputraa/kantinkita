@@ -160,6 +160,28 @@ class GoogleAuthTest extends TestCase
             ->assertRedirect('/');
     }
 
+    public function test_authenticated_user_cannot_hit_google_callback(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get('/auth/google/callback')
+            ->assertRedirect('/');
+
+        $this->assertDatabaseCount('users', 1);
+    }
+
+    public function test_role_cannot_be_forced_through_google_callback(): void
+    {
+        $this->fakeGoogleUser();
+
+        $this->get('/auth/google/callback?role=kasir')
+            ->assertRedirect('/katalog');
+
+        $this->assertSame(
+            UserRole::Pemesan,
+            User::where('email', 'siti@example.com')->firstOrFail()->role,
+        );
+    }
+
     public function test_login_and_register_pages_show_google_button(): void
     {
         $this->get('/login')->assertSee('Masuk dengan Google');
