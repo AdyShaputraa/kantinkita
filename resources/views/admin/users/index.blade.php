@@ -155,7 +155,7 @@
                         {{ __('Menampilkan :first-:last dari :total akun', ['first' => $users->firstItem(), 'last' => $users->lastItem(), 'total' => $users->total()]) }}
                     </p>
 
-                    <x-pagination :paginator="$users" always />
+                    <x-pagination :paginator="$users" always class="w-full sm:w-auto" />
                 </div>
             @endif
         </x-card>
