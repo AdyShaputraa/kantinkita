@@ -1,5 +1,7 @@
 # Kantin Kita
 
+[![CI](https://github.com/AdyShaputraa/kantinkita/actions/workflows/ci.yml/badge.svg)](https://github.com/AdyShaputraa/kantinkita/actions/workflows/ci.yml)
+
 Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel untuk mencatat pesanan online dan walk-in, mengelola stok menu, memverifikasi pembayaran, melacak status pesanan, dan menyusun laporan penjualan kantin.
 
 ## Tim Pengembang
