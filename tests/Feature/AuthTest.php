@@ -101,6 +101,38 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_user_can_login_with_email(): void
+    {
+        $user = User::factory()->pemesan()->create([
+            'username' => 'email-login',
+            'email' => 'email-login@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->post('/login', [
+            'username' => 'email-login@example.com',
+            'password' => 'password',
+        ])->assertRedirect('/katalog');
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_email_login_is_case_insensitive(): void
+    {
+        $user = User::factory()->pemesan()->create([
+            'username' => 'email-case',
+            'email' => 'email-case@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->post('/login', [
+            'username' => 'EMAIL-CASE@EXAMPLE.COM',
+            'password' => 'password',
+        ])->assertRedirect('/katalog');
+
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_inactive_user_cannot_login(): void
     {
         User::factory()->pemesan()->nonaktif()->create([
