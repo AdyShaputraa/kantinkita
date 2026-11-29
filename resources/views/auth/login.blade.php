@@ -39,6 +39,12 @@
             required
         />
 
+        <div class="-mt-2 text-right">
+            <a href="{{ route('password.request') }}" class="text-sm font-semibold text-link hover:underline">
+                {{ __('Lupa kata sandi?') }}
+            </a>
+        </div>
+
         <label class="flex items-center gap-2 text-sm text-ink-700">
             <input
                 type="checkbox"

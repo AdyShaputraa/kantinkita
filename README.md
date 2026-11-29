@@ -30,6 +30,7 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
 | Registrasi | Pendaftaran akun pemesan mandiri; role selalu `pemesan` |
 | Login Google | Masuk/daftar memakai akun Google melalui Socialite; akun baru otomatis berperan `pemesan` |
+| Reset kata sandi | Tautan reset dikirim melalui email; email dapat diatur dari halaman Profil |
 | Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
 | Health check | `GET /up` |
 
@@ -175,6 +176,23 @@ Jangan commit file `.env`. Salin nilai yang dibutuhkan ke `.env.example` tanpa d
 2. Tambahkan redirect URI `http://localhost/auth/google/callback` (sesuaikan `APP_URL` dan port).
 3. Isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, dan `GOOGLE_REDIRECT_URI` di `.env`, lalu jalankan `php artisan config:clear`.
 4. Akun hasil login Google selalu berperan `pemesan` dan tidak memiliki password. Akun `kasir`/`dapur` tetap memakai username dan password.
+
+### Email dan reset kata sandi
+
+Untuk mengirim tautan reset kata sandi, isi konfigurasi SMTP dan set `MAIL_MAILER=smtp`.
+
+| Variabel | Rekomendasi |
+|---|---|
+| `MAIL_MAILER` | `smtp` untuk pengiriman nyata, `log` saat pengembangan |
+| `MAIL_HOST` | Host SMTP penyedia, contoh `smtp-relay.brevo.com` |
+| `MAIL_PORT` | `587` untuk STARTTLS, `465` untuk TLS langsung |
+| `MAIL_SCHEME` | `null` untuk port 587, `smtps` untuk port 465 |
+| `MAIL_USERNAME` | Username SMTP dari penyedia |
+| `MAIL_PASSWORD` | SMTP key atau password SMTP, bukan kata sandi akun |
+| `MAIL_FROM_ADDRESS` | Alamat pengirim yang sudah diverifikasi penyedia |
+| `MAIL_FROM_NAME` | `${APP_NAME}` atau `Kantin Kita` |
+
+Setelah mengubah `.env`, jalankan `php artisan config:clear`. Akun tanpa email dapat menambahkan email melalui halaman Profil sebelum memakai fitur lupa kata sandi.
 
 ## Kredit Aset
 

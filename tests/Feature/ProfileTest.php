@@ -82,7 +82,41 @@ class ProfileTest extends TestCase
             ->assertSessionHasNoErrors();
     }
 
-    public function test_profile_update_does_not_change_email_or_password(): void
+    public function test_user_can_update_email_for_password_reset(): void
+    {
+        $user = User::factory()->pemesan()->create([
+            'username' => 'ady_email',
+            'email' => null,
+        ]);
+
+        $this->actingAs($user)
+            ->put('/profil', [
+                'nama_lengkap' => $user->nama_lengkap,
+                'username' => 'ady_email',
+                'email' => 'Baru@Example.com',
+            ])
+            ->assertRedirect('/profil');
+
+        $this->assertSame('baru@example.com', $user->fresh()->email);
+    }
+
+    public function test_email_must_be_unique(): void
+    {
+        User::factory()->create(['email' => 'dipakai@example.com']);
+        $user = User::factory()->create(['username' => 'milikku-email']);
+
+        $this->actingAs($user)
+            ->from('/profil')
+            ->put('/profil', [
+                'nama_lengkap' => $user->nama_lengkap,
+                'username' => 'milikku-email',
+                'email' => 'dipakai@example.com',
+            ])
+            ->assertRedirect('/profil')
+            ->assertSessionHasErrors('email');
+    }
+
+    public function test_profile_update_does_not_change_password(): void
     {
         $user = User::factory()->create([
             'username' => 'ady_lama',
@@ -94,26 +128,56 @@ class ProfileTest extends TestCase
             ->put('/profil', [
                 'nama_lengkap' => $user->nama_lengkap,
                 'username' => $user->username,
-                'email' => 'baru@example.com',
                 'password' => 'password-baru',
             ])
             ->assertRedirect('/profil');
 
-        $user->refresh();
+        $this->assertTrue(Hash::check('password-lama', $user->fresh()->password));
+    }
 
-        $this->assertSame('ady@example.com', $user->email);
-        $this->assertTrue(Hash::check('password-lama', $user->password));
+    public function test_google_linked_email_cannot_be_changed(): void
+    {
+        $user = User::factory()->create([
+            'username' => 'ady_google',
+            'email' => 'ady@example.com',
+            'google_id' => 'google-ady',
+        ]);
+
+        $this->actingAs($user)
+            ->put('/profil', [
+                'nama_lengkap' => $user->nama_lengkap,
+                'username' => 'ady_google',
+                'email' => 'baru@example.com',
+            ])
+            ->assertRedirect('/profil');
+
+        $this->assertSame('ady@example.com', $user->fresh()->email);
     }
 
     public function test_profile_page_shows_linked_email_as_read_only(): void
     {
-        $user = User::factory()->create(['email' => 'ady@example.com']);
+        $user = User::factory()->create([
+            'email' => 'ady@example.com',
+            'google_id' => 'google-ady',
+        ]);
 
         $this->actingAs($user)
             ->get('/profil')
             ->assertOk()
             ->assertSee('ady@example.com')
-            ->assertSee('Email terhubung dengan akun Google dan tidak dapat diubah.');
+            ->assertSee('Email terhubung dengan akun Google dan tidak dapat diubah.')
+            ->assertDontSee('name="email"', false);
+    }
+
+    public function test_profile_page_shows_email_input_for_password_account(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/profil')
+            ->assertOk()
+            ->assertSee('name="email"', false)
+            ->assertSee('Dipakai untuk menerima tautan reset kata sandi.');
     }
 
     public function test_profile_validation_messages_follow_active_locale(): void

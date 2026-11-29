@@ -17,11 +17,13 @@ class UpdateProfileRequest extends FormRequest
     {
         $name = $this->input('nama_lengkap');
         $username = $this->input('username');
+        $email = $this->input('email');
         $phone = $this->input('no_kontak');
 
         $this->merge([
             'nama_lengkap' => is_string($name) ? trim($name) : $name,
             'username' => is_string($username) ? Str::lower(trim($username)) : $username,
+            'email' => is_string($email) && trim($email) !== '' ? Str::lower(trim($email)) : null,
             'no_kontak' => is_string($phone) ? (trim($phone) !== '' ? trim($phone) : null) : $phone,
         ]);
     }
@@ -36,6 +38,7 @@ class UpdateProfileRequest extends FormRequest
         return [
             'nama_lengkap' => ['required', 'string', 'max:100'],
             'username' => ['required', 'string', 'max:50', 'alpha_dash', Rule::unique('users', 'username')->ignore($userId)],
+            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($userId)],
             'no_kontak' => ['nullable', 'string', 'max:20'],
         ];
     }
@@ -52,6 +55,9 @@ class UpdateProfileRequest extends FormRequest
             'username.alpha_dash' => __('Username hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.'),
             'username.max' => __('Username maksimal 50 karakter.'),
             'username.unique' => __('Username sudah digunakan.'),
+            'email.email' => __('Email tidak valid.'),
+            'email.max' => __('Email maksimal 255 karakter.'),
+            'email.unique' => __('Email sudah digunakan.'),
             'no_kontak.max' => __('Nomor kontak maksimal 20 karakter.'),
         ];
     }

@@ -24,7 +24,13 @@ class ProfileController extends Controller
         $user = $request->user();
         assert($user instanceof User);
 
-        $user->update($request->validated());
+        $data = $request->validated();
+
+        if ($user->google_id !== null) {
+            unset($data['email']);
+        }
+
+        $user->update($data);
 
         return redirect()
             ->route('profile.edit')
