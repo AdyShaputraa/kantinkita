@@ -7,13 +7,13 @@
     </x-slot:media>
 
     <div>
-        <h1 class="font-display text-3xl font-semibold leading-tight">Daftar Akun Pemesan</h1>
+        <h1 class="font-display text-2xl font-semibold leading-tight sm:text-3xl">Daftar Akun Pemesan</h1>
         <p class="mt-3 text-sm leading-relaxed text-ink-700">
             Akun baru otomatis berperan sebagai pemesan.
         </p>
     </div>
 
-    <form method="POST" action="{{ route('register') }}" class="mt-7 space-y-4">
+    <form method="POST" action="{{ route('register') }}" class="mt-6 space-y-3.5">
         @csrf
 
         <x-input
@@ -66,7 +66,7 @@
         </x-button>
     </form>
 
-    <div class="relative my-6">
+    <div class="relative my-5">
         <div class="absolute inset-0 flex items-center" aria-hidden="true">
             <div class="w-full border-t border-ink-900/10"></div>
         </div>

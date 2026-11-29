@@ -8,30 +8,28 @@
     <title>{{ $title ? $title.' · Kantin Kita' : 'Kantin Kita' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full bg-white font-sans text-ink-900 antialiased">
+<body class="min-h-full bg-ink-100 font-sans text-ink-900 antialiased">
     <div class="min-h-screen lg:grid lg:grid-cols-5">
-        <div class="flex min-h-screen flex-col bg-white px-5 py-6 sm:px-8 lg:col-span-3 lg:px-12 xl:px-20 {{ $mediaFirst ? 'lg:order-2' : '' }}">
-            <header class="flex items-center justify-between gap-4">
-                <a href="{{ url('/') }}" class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
-                        <x-heroicon-o-shopping-bag class="h-5 w-5" />
-                    </span>
-                    <span class="leading-tight">
-                        <span class="block font-display text-lg font-semibold">Kantin Kita</span>
-                        <span class="block text-xs text-ink-700">Kantin Kampus</span>
-                    </span>
-                </a>
+        <div class="flex min-h-screen flex-col bg-ink-100 px-5 py-8 sm:px-8 lg:col-span-3 lg:px-12 xl:px-20 {{ $mediaFirst ? 'lg:order-2' : '' }}">
+            <main class="flex flex-1 items-center justify-center py-5">
+                <div class="w-full max-w-md">
+                    <a href="{{ url('/') }}" class="mx-auto flex w-fit items-center gap-3">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
+                            <x-heroicon-o-shopping-bag class="h-5 w-5" />
+                        </span>
+                        <span class="leading-tight">
+                            <span class="block font-display text-lg font-semibold">Kantin Kita</span>
+                            <span class="block text-xs text-ink-700">Kantin Kampus</span>
+                        </span>
+                    </a>
 
-                <span class="hidden text-xs font-medium text-ink-700 sm:inline">UTS Pemrograman Web</span>
-            </header>
-
-            <main class="flex flex-1 flex-col justify-center py-10">
-                <div class="mx-auto w-full max-w-md lg:mx-0">
-                    {{ $slot }}
+                    <div class="mt-8 rounded-card border border-ink-900/10 bg-white p-6 shadow-card">
+                        {{ $slot }}
+                    </div>
                 </div>
             </main>
 
-            <footer class="border-t border-ink-900/10 pt-4 text-xs text-ink-700">
+            <footer class="pt-3 text-center text-xs text-ink-700">
                 Kantin Kita &middot; Teknik Informatika &middot; Universitas Adhiraja Reswara Sanjaya
             </footer>
         </div>

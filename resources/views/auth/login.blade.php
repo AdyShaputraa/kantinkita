@@ -4,7 +4,7 @@
     </x-slot:media>
 
     <div>
-        <h1 class="font-display text-3xl font-semibold leading-tight">Masuk ke Kantin Kita</h1>
+        <h1 class="font-display text-2xl font-semibold leading-tight sm:text-3xl">Masuk ke Kantin Kita</h1>
         <p class="mt-3 text-sm leading-relaxed text-ink-700">
             Gunakan username dan kata sandi akun Anda.
         </p>
@@ -18,7 +18,7 @@
         <x-alert type="error" class="mt-5">{{ $message }}</x-alert>
     @enderror
 
-    <form method="POST" action="{{ route('login') }}" class="mt-7 space-y-4">
+    <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
         @csrf
 
         <x-input
@@ -55,7 +55,7 @@
         </x-button>
     </form>
 
-    <div class="relative my-6">
+    <div class="relative my-5">
         <div class="absolute inset-0 flex items-center" aria-hidden="true">
             <div class="w-full border-t border-ink-900/10"></div>
         </div>
