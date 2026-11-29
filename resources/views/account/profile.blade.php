@@ -40,16 +40,28 @@
                         :placeholder="__('0812xxxxxxx (opsional)')"
                     />
 
-                    @if ($user->email)
-                        <div>
-                            <p class="text-sm font-medium text-ink-900">{{ __('Email') }}</p>
-                            <p class="mt-1 block w-full rounded-lg border border-ink-900/15 bg-ink-50 px-3 py-2 text-sm text-ink-700">
-                                {{ $user->email }}
-                            </p>
-                            <p class="mt-1 text-xs text-ink-700">
-                                {{ __('Email terhubung dengan akun Google dan tidak dapat diubah.') }}
-                            </p>
-                        </div>
+                    @if ($user->google_id)
+                        @if ($user->email)
+                            <div>
+                                <p class="text-sm font-medium text-ink-900">{{ __('Email') }}</p>
+                                <p class="mt-1 block w-full rounded-lg border border-ink-900/15 bg-ink-50 px-3 py-2 text-sm text-ink-700">
+                                    {{ $user->email }}
+                                </p>
+                                <p class="mt-1 text-xs text-ink-700">
+                                    {{ __('Email terhubung dengan akun Google dan tidak dapat diubah.') }}
+                                </p>
+                            </div>
+                        @endif
+                    @else
+                        <x-input
+                            :label="__('Email')"
+                            name="email"
+                            type="email"
+                            :value="$user->email"
+                            autocomplete="email"
+                            placeholder="nama@email.com"
+                            :hint="__('Dipakai untuk menerima tautan reset kata sandi.')"
+                        />
                     @endif
                 </div>
 
