@@ -48,7 +48,15 @@
         </form>
 
         <p class="mt-6 text-center text-xs text-ink-700">
-            Akun demo: <span class="font-semibold">pemesan</span> / <span class="font-semibold">password</span>
+            Akun demo: <span class="font-semibold">pemesan</span>,
+            <span class="font-semibold">kasir</span>,
+            <span class="font-semibold">dapur</span>
+            &middot; kata sandi: <span class="font-semibold">password</span>
+        </p>
+
+        <p class="mt-3 text-center text-sm text-ink-700">
+            Belum punya akun?
+            <a href="{{ route('register') }}" class="font-semibold text-brand-700 hover:underline">Daftar</a>
         </p>
     </x-card>
 

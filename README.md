@@ -19,9 +19,9 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Layout responsif | Layout guest, aplikasi, dan halaman error 403/404 |
 | Navigasi per peran | Menu berbeda untuk pemesan, kasir, dan dapur |
 | Komponen UI | Tombol, kartu, input, badge status, modal, timeline, pagination, alert, empty state |
-| Styleguide internal | Halaman `/styleguide` (hanya local/testing) untuk memeriksa komponen |
 | Model pengguna | Role `pemesan`/`kasir`/`dapur`, username unik, password nullable untuk akun Google |
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
+| Registrasi | Pendaftaran akun pemesan mandiri; role selalu `pemesan` |
 | Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
 | Health check | `GET /up` |
 
@@ -79,9 +79,21 @@ docker compose restart laravel.test
 
 Akses aplikasi di **http://localhost**. MySQL dapat diakses dari host pada port **3308** (sesuai `FORWARD_DB_PORT`).
 
-Akun demo hasil seeder: username **`pemesan`**, password **`password`**.
+Halaman pertama yang muncul adalah **login**. Akun demo tersedia untuk setiap peran; lihat bagian [Akun Demo](#akun-demo).
 
 Jika port 80 atau 3308 sudah dipakai, ubah `APP_PORT` / `FORWARD_DB_PORT` di `.env` lalu jalankan `docker compose up -d` kembali.
+
+## Akun Demo
+
+Dibuat oleh `php artisan migrate --seed` (Docker) atau `php artisan db:seed` (tanpa Docker).
+
+| Peran | Username | Password | Halaman awal |
+|---|---|---|---|
+| Pemesan | `pemesan` | `password` | `/katalog` |
+| Kasir | `kasir` | `password` | `/kasir/dashboard` |
+| Dapur | `dapur` | `password` | `/dapur/queue` |
+
+Akun ini hanya untuk pengembangan lokal. Ganti kata sandi sebelum dipakai di lingkungan nyata.
 
 ## Instalasi tanpa Docker
 

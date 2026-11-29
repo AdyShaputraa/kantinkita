@@ -17,6 +17,26 @@ class AuthTest extends TestCase
             ->assertSee('Masuk ke Kantin Kita');
     }
 
+    public function test_root_redirects_guest_to_login(): void
+    {
+        $this->get('/')->assertRedirect('/login');
+    }
+
+    public function test_root_redirects_authenticated_user_to_role_home(): void
+    {
+        $this->actingAs(User::factory()->pemesan()->create())
+            ->get('/')
+            ->assertRedirect('/katalog');
+
+        $this->actingAs(User::factory()->kasir()->create())
+            ->get('/')
+            ->assertRedirect('/kasir/dashboard');
+
+        $this->actingAs(User::factory()->dapur()->create())
+            ->get('/')
+            ->assertRedirect('/dapur/queue');
+    }
+
     public function test_pemesan_is_redirected_to_catalog(): void
     {
         $user = User::factory()->pemesan()->create([

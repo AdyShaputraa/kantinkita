@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
+use App\Support\HomePath;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -31,7 +35,28 @@ class AuthController extends Controller
         $user = Auth::user();
         assert($user instanceof User);
 
-        return redirect()->intended($this->homeFor($user));
+        return redirect()->intended(HomePath::for($user));
+    }
+
+    public function showRegister(): View
+    {
+        return view('auth.register');
+    }
+
+    public function register(RegisterRequest $request): RedirectResponse
+    {
+        $user = User::create([
+            'nama_lengkap' => trim((string) $request->input('nama_lengkap')),
+            'username' => Str::lower(trim((string) $request->input('username'))),
+            'no_kontak' => $request->input('no_kontak'),
+            'password' => (string) $request->input('password'),
+            'role' => UserRole::Pemesan,
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('catalog.index');
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -42,14 +67,5 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')->with('status', 'Anda telah keluar.');
-    }
-
-    private function homeFor(User $user): string
-    {
-        return match ($user->roleValue()) {
-            'kasir' => route('kasir.dashboard'),
-            'dapur' => route('dapur.queue'),
-            default => route('catalog.index'),
-        };
     }
 }
