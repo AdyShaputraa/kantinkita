@@ -170,7 +170,7 @@ Foto panel autentikasi: [Nasi Campur dengan Lauk beraneka Ragam](https://commons
 
 ## Kontribusi
 
-Alur branch, pull request, review, merge, dan penghapusan branch dijelaskan di [CONTRIBUTING.md](CONTRIBUTING.md). Peta issue yang dapat dikerjakan paralel ada di [docs/project/parallel-issues.md](docs/project/parallel-issues.md).
+Alur branch, pull request, review, merge, dan penghapusan branch dijelaskan di [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Pengujian
 

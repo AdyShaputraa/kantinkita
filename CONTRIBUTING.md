@@ -52,6 +52,15 @@ Setiap issue dikerjakan pada branch sendiri. Commit langsung ke `main` tidak dip
     ```
 12. Tutup issue setelah PR merged dan acceptance criteria terpenuhi.
 
+## Pekerjaan paralel
+
+Status 29 November 2026:
+
+- Siap dikerjakan sekarang: #16 (seeder menu), #18 (migration transaksi), #48 (dokumentasi pembagian tugas), #51 (hapus label peran di sidebar).
+- Siap setelah #15 merged: #17 (test menu dan stok) dan #21 (katalog).
+- #52 (tema) dan #53 (bahasa) sebaiknya berurutan karena sama-sama menyentuh token warna, layout, dan teks view.
+- #18 harus selesai sebelum #19, lalu #20 dan fitur pesanan lain mengikuti dependency masing-masing.
+
 ## Aturan
 
 - Satu issue, satu branch, satu pull request.
