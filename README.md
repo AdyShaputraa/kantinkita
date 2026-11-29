@@ -21,10 +21,11 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Komponen UI | Tombol, kartu, input, badge status, modal, timeline, pagination, alert, empty state |
 | Styleguide internal | Halaman `/styleguide` (hanya local/testing) untuk memeriksa komponen |
 | Model pengguna | Role `pemesan`/`kasir`/`dapur`, username unik, password nullable untuk akun Google |
+| Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
 | Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
 | Health check | `GET /up` |
 
-Modul berikutnya (autentikasi, katalog, pesanan, pembayaran, laporan) sedang dikerjakan dan dilacak sebagai GitHub Issues.
+Modul berikutnya (katalog, pesanan, pembayaran, laporan, login Google) sedang dikerjakan dan dilacak sebagai GitHub Issues.
 
 ## Teknologi
 
