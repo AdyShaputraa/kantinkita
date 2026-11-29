@@ -23,6 +23,7 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Komponen UI | Tombol, kartu, input, badge status, modal, timeline, pagination, alert, empty state |
 | Model pengguna | Role `pemesan`/`kasir`/`dapur`/`admin`, username unik, password nullable untuk akun Google |
 | Akses admin | Admin melewati batas role operasional dan memiliki dashboard sendiri |
+| Kelola akun | Admin dapat melihat, memfilter, membuat, mengubah, menonaktifkan, dan mereset kata sandi akun |
 | Data menu | Tabel `menu_items`, enum kategori, factory, dan status ketersediaan turunan dari stok + aktif |
 | Kelola menu & stok | Kasir dapat menambah, mengubah, menonaktifkan, memfilter, dan menyesuaikan stok menu |
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |

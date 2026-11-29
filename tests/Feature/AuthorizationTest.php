@@ -140,6 +140,12 @@ class AuthorizationTest extends TestCase
             'kasir.reports.index' => 'role:kasir',
             'dapur.queue' => 'role:dapur',
             'admin.dashboard' => 'role:admin',
+            'admin.users.index' => 'role:admin',
+            'admin.users.create' => 'role:admin',
+            'admin.users.store' => 'role:admin',
+            'admin.users.edit' => 'role:admin',
+            'admin.users.update' => 'role:admin',
+            'admin.users.password' => 'role:admin',
             'orders.index' => 'role:pemesan',
         ];
 

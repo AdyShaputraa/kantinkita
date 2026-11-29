@@ -68,8 +68,10 @@ class AdminRoleTest extends TestCase
     {
         $items = Navigation::for('admin');
 
-        $this->assertCount(1, $items);
+        $this->assertCount(2, $items);
         $this->assertSame(__('Dashboard Admin'), $items[0]['label']);
         $this->assertSame('/admin/dashboard', $items[0]['path']);
+        $this->assertSame(__('Kelola Akun'), $items[1]['label']);
+        $this->assertSame('/admin/users', $items[1]['path']);
     }
 }

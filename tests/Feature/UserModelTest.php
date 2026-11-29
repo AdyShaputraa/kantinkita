@@ -16,7 +16,7 @@ class UserModelTest extends TestCase
 
     public function test_users_table_has_expected_columns(): void
     {
-        foreach (['id', 'nama_lengkap', 'username', 'email', 'google_id', 'password', 'role', 'no_kontak', 'remember_token', 'created_at', 'updated_at'] as $column) {
+        foreach (['id', 'nama_lengkap', 'username', 'email', 'google_id', 'password', 'role', 'aktif', 'no_kontak', 'remember_token', 'created_at', 'updated_at'] as $column) {
             $this->assertTrue(Schema::hasColumn('users', $column), "Kolom {$column} tidak ada.");
         }
 
@@ -49,6 +49,12 @@ class UserModelTest extends TestCase
         $this->assertSame(UserRole::Dapur, User::factory()->dapur()->create()->role);
         $this->assertSame(UserRole::Pemesan, User::factory()->pemesan()->create()->role);
         $this->assertSame(UserRole::Admin, User::factory()->admin()->create()->role);
+    }
+
+    public function test_users_are_active_by_default_and_can_be_deactivated(): void
+    {
+        $this->assertTrue(User::factory()->create()->aktif);
+        $this->assertFalse(User::factory()->nonaktif()->create()->aktif);
     }
 
     public function test_password_is_hashed(): void
