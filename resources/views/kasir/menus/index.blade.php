@@ -186,7 +186,7 @@
                         {{ __('Menampilkan :first-:last dari :total menu', ['first' => $menus->firstItem(), 'last' => $menus->lastItem(), 'total' => $menus->total()]) }}
                     </p>
 
-                    <x-pagination :paginator="$menus" always />
+                    <x-pagination :paginator="$menus" always class="w-full sm:w-auto" />
                 </div>
             @endif
         </x-card>

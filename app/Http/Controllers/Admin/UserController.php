@@ -27,7 +27,7 @@ class UserController extends Controller
             ->when($status === 'aktif', fn (Builder $query) => $query->where('aktif', true))
             ->when($status === 'nonaktif', fn (Builder $query) => $query->where('aktif', false))
             ->orderBy('nama_lengkap')
-            ->paginate(15)
+            ->paginate(10)
             ->withQueryString();
 
         return view('admin.users.index', [
