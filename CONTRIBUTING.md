@@ -52,6 +52,15 @@ Setiap issue dikerjakan pada branch sendiri. Commit langsung ke `main` tidak dip
     ```
 12. Tutup issue setelah PR merged dan acceptance criteria terpenuhi.
 
+## Git hooks
+
+Proyek memakai Husky. Setelah `npm install`, hook `.husky/pre-commit` berjalan otomatis.
+
+- Pre-commit menjalankan `pint --test` di dalam container `laravel.test`.
+- Jika container belum berjalan, hook menampilkan pesan dan dilewati agar commit tidak gagal karena Docker.
+- Untuk melewati hook saat darurat, gunakan `git commit --no-verify`.
+- Untuk mematikan Husky pada satu perintah, gunakan `HUSKY=0 git commit ...`.
+
 ## Pekerjaan paralel
 
 Status 29 November 2026:
