@@ -62,6 +62,14 @@
                     <dd class="mt-1 font-display text-2xl font-semibold">{{ app()->environment() }}</dd>
                 </div>
             </dl>
+
+            <p class="mt-6 text-sm text-ink-700">
+                Contoh format:
+                <strong>{{ rupiah(15000) }}</strong>
+                &middot; Waktu lokal:
+                <strong>{{ local_time(now()) }}</strong> WIB
+                <span class="text-ink-700/50">(UTC {{ now()->format('H:i') }})</span>
+            </p>
         </main>
 
         <footer class="border-t border-ink-900/10 pt-6 text-sm text-ink-700">
