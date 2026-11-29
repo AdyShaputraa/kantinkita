@@ -71,7 +71,7 @@
         </aside>
     </div>
 
-    <div class="lg:pl-[var(--sidebar-w)]">
+    <div class="flex min-h-screen flex-col lg:pl-[var(--sidebar-w)]">
         <header class="sticky top-0 z-20 border-b border-ink-900/10 bg-surface/90 backdrop-blur">
             <div class="flex h-16 items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
                 <button
@@ -114,7 +114,7 @@
             </div>
         </header>
 
-        <main id="main-content" class="w-full px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main-content" class="w-full flex-1 px-4 py-6 sm:px-6 lg:px-8">
             @if (session('success'))
                 <x-alert type="success" class="mb-4">{{ session('success') }}</x-alert>
             @endif
@@ -129,6 +129,10 @@
 
             {{ $slot }}
         </main>
+
+        <footer class="border-t border-ink-900/10 px-4 py-4 text-center text-xs text-ink-700 sm:px-6 lg:px-8">
+            Kantin Kita &middot; Teknik Informatika &middot; Universitas Adhiraja Reswara Sanjaya
+        </footer>
     </div>
 </body>
 </html>
