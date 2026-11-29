@@ -19,7 +19,7 @@ class GoogleAuthTest extends TestCase
     {
         $this->fakeGoogleUser();
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertRedirect('/katalog')
             ->assertSessionHasNoErrors();
 
@@ -41,7 +41,7 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser();
 
-        $this->get('/auth/google/callback')->assertRedirect('/katalog');
+        $this->get('/auth/google/callback?code=test-code')->assertRedirect('/katalog');
 
         $this->assertSame(1, User::where('google_id', 'google-123')->count());
         $this->assertAuthenticatedAs($existing);
@@ -57,7 +57,7 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser();
 
-        $this->get('/auth/google/callback')->assertRedirect('/katalog');
+        $this->get('/auth/google/callback?code=test-code')->assertRedirect('/katalog');
 
         $this->assertSame('google-123', $existing->refresh()->google_id);
         $this->assertAuthenticatedAs($existing);
@@ -71,7 +71,7 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser(['email' => 'kasir@example.com', 'sub' => 'google-kasir']);
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertRedirect('/login')
             ->assertSessionHasErrors('google');
 
@@ -87,7 +87,7 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser(['email' => 'dapur@example.com', 'sub' => 'google-dapur']);
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertRedirect('/login')
             ->assertSessionHasErrors('google');
 
@@ -102,7 +102,7 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser(['email' => 'admin@example.com', 'sub' => 'google-admin']);
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertRedirect('/login')
             ->assertSessionHasErrors('google');
 
@@ -118,7 +118,29 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser();
 
+        $this->get('/auth/google/callback?code=test-code')
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors('google');
+
+        $this->assertGuest();
+    }
+
+    public function test_callback_without_code_is_rejected(): void
+    {
+        Socialite::shouldReceive('driver')->never();
+
         $this->get('/auth/google/callback')
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors('google');
+
+        $this->assertGuest();
+    }
+
+    public function test_callback_with_provider_error_is_rejected(): void
+    {
+        Socialite::shouldReceive('driver')->never();
+
+        $this->get('/auth/google/callback?error=access_denied')
             ->assertRedirect('/login')
             ->assertSessionHasErrors('google');
 
@@ -133,12 +155,12 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser(['email' => 'kasir@example.com', 'sub' => 'google-kasir']);
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertSessionHasErrors(['google' => $message]);
 
         $this->fakeGoogleUser(['email' => 'tidak-ada@example.com', 'sub' => 'google-baru', 'email_verified' => false]);
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertSessionHasErrors(['google' => $message]);
     }
 
@@ -146,7 +168,7 @@ class GoogleAuthTest extends TestCase
     {
         $this->fakeGoogleUser(['email_verified' => false]);
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertRedirect('/login')
             ->assertSessionHasErrors('google');
 
@@ -163,7 +185,7 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser();
 
-        $this->get('/auth/google/callback')
+        $this->get('/auth/google/callback?code=test-code')
             ->assertRedirect('/login')
             ->assertSessionHasErrors('google');
 
@@ -176,7 +198,7 @@ class GoogleAuthTest extends TestCase
 
         $this->fakeGoogleUser();
 
-        $this->get('/auth/google/callback')->assertRedirect('/katalog');
+        $this->get('/auth/google/callback?code=test-code')->assertRedirect('/katalog');
 
         $this->assertDatabaseHas('users', [
             'email' => 'siti@example.com',
@@ -204,7 +226,7 @@ class GoogleAuthTest extends TestCase
     {
         $this->fakeGoogleUser();
 
-        $this->get('/auth/google/callback?role=kasir')
+        $this->get('/auth/google/callback?code=test-code&role=kasir')
             ->assertRedirect('/katalog');
 
         $this->assertSame(
