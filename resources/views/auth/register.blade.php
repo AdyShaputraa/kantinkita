@@ -29,7 +29,7 @@
             label="Username"
             name="username"
             autocomplete="username"
-            placeholder="Contoh: naufal"
+            placeholder="Contoh: adyshptr_"
             hint="Hanya huruf, angka, tanda hubung, dan garis bawah."
             required
         />
@@ -80,7 +80,7 @@
         Masuk dengan Google
     </x-button>
 
-    <p class="mt-5 text-sm text-ink-700">
+    <p class="mt-5 text-sm text-ink-700 text-center">
         Sudah punya akun?
         <a href="{{ route('login') }}" class="font-semibold text-brand-700 hover:underline">Masuk</a>
     </p>

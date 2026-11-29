@@ -79,7 +79,7 @@
         </p>
     </div>
 
-    <p class="mt-5 text-sm text-ink-700">
+    <p class="mt-5 text-sm text-ink-700 text-center">
         Belum punya akun?
         <a href="{{ route('register') }}" class="font-semibold text-brand-700 hover:underline">Daftar</a>
     </p>
