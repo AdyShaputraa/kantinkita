@@ -34,6 +34,7 @@ class MenuManagementTest extends TestCase
             $this->get("/kasir/menus/{$menu->id}/edit")->assertForbidden();
             $this->put("/kasir/menus/{$menu->id}", [])->assertForbidden();
             $this->patch("/kasir/menus/{$menu->id}/status")->assertForbidden();
+            $this->patch("/kasir/menus/{$menu->id}/stok", [])->assertForbidden();
         }
     }
 
@@ -53,7 +54,8 @@ class MenuManagementTest extends TestCase
             ->assertSee('Nasi Goreng Spesial')
             ->assertSee('Makanan Utama')
             ->assertSee('Rp18.000')
-            ->assertSee('7 porsi')
+            ->assertSee('name="stok"', false)
+            ->assertSee('value="7"', false)
             ->assertSee('Tersedia');
     }
 

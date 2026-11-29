@@ -96,6 +96,7 @@ class AuthorizationTest extends TestCase
             'kasir.menus.edit' => 'role:kasir',
             'kasir.menus.update' => 'role:kasir',
             'kasir.menus.status' => 'role:kasir',
+            'kasir.menus.stock' => 'role:kasir',
             'kasir.orders.index' => 'role:kasir',
             'kasir.reports.index' => 'role:kasir',
             'dapur.queue' => 'role:dapur',

@@ -6,6 +6,7 @@ use App\Enums\MenuCategory;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Menu\StoreMenuRequest;
 use App\Http\Requests\Menu\UpdateMenuRequest;
+use App\Http\Requests\Menu\UpdateStockRequest;
 use App\Models\MenuItem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -87,5 +88,12 @@ class MenuController extends Controller
         return redirect()
             ->route('kasir.menus.index')
             ->with('success', $menu->aktif ? 'Menu berhasil diaktifkan.' : 'Menu berhasil dinonaktifkan.');
+    }
+
+    public function updateStock(UpdateStockRequest $request, MenuItem $menu): RedirectResponse
+    {
+        $menu->update(['stok' => $request->integer('stok')]);
+
+        return back()->with('success', 'Stok '.$menu->nama_menu.' berhasil diperbarui.');
     }
 }

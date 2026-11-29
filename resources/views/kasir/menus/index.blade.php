@@ -20,6 +20,10 @@
             </x-button>
         </div>
 
+        @error('stok')
+            <x-alert type="error">{{ $message }}</x-alert>
+        @enderror
+
         <x-card :padding="false">
             <form
                 method="GET"
@@ -85,16 +89,14 @@
                                 <x-stock-badge :stock="$menu->stok" :active="$menu->aktif" />
                             </div>
 
-                            <dl class="grid grid-cols-2 gap-3 text-sm">
+                            <dl class="text-sm">
                                 <div>
                                     <dt class="text-xs text-ink-700">Harga</dt>
                                     <dd class="mt-0.5 font-medium text-ink-900">{{ rupiah($menu->harga) }}</dd>
                                 </div>
-                                <div>
-                                    <dt class="text-xs text-ink-700">Stok</dt>
-                                    <dd class="mt-0.5 text-ink-700">{{ $menu->stok }} porsi</dd>
-                                </div>
                             </dl>
+
+                            <x-stock-form :menu="$menu" id-prefix="mobile" wide />
 
                             <div class="flex flex-wrap gap-2">
                                 <x-button
@@ -143,7 +145,9 @@
                                         <p class="mt-0.5 text-xs text-ink-700">{{ $menu->kategori->label() }}</p>
                                     </td>
                                     <td class="px-5 py-4 font-medium text-ink-900">{{ rupiah($menu->harga) }}</td>
-                                    <td class="px-5 py-4 text-ink-700">{{ $menu->stok }} porsi</td>
+                                    <td class="px-5 py-4">
+                                        <x-stock-form :menu="$menu" id-prefix="desktop" />
+                                    </td>
                                     <td class="px-5 py-4">
                                         <x-stock-badge :stock="$menu->stok" :active="$menu->aktif" />
                                     </td>
@@ -177,8 +181,12 @@
                     </table>
                 </div>
 
-                <div class="px-5 pb-4">
-                    <x-pagination :paginator="$menus" />
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink-900/10 px-5 py-4">
+                    <p class="text-xs text-ink-700">
+                        Menampilkan {{ $menus->firstItem() }}-{{ $menus->lastItem() }} dari {{ $menus->total() }} menu
+                    </p>
+
+                    <x-pagination :paginator="$menus" always />
                 </div>
             @endif
         </x-card>
