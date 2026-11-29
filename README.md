@@ -25,6 +25,7 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Akses admin | Admin melewati batas role operasional dan memiliki dashboard sendiri |
 | Kelola akun | Admin dapat melihat, memfilter, membuat, mengubah, menonaktifkan, dan mereset kata sandi akun |
 | Data menu | Tabel `menu_items`, enum kategori, factory, dan status ketersediaan turunan dari stok + aktif |
+| Data demo menu | Seeder 12 menu lintas kategori dengan variasi stok, termasuk menu habis dan nonaktif |
 | Kelola menu & stok | Kasir dapat menambah, mengubah, menonaktifkan, memfilter, dan menyesuaikan stok menu |
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
 | Registrasi | Pendaftaran akun pemesan mandiri; role selalu `pemesan` |
@@ -102,6 +103,8 @@ Dibuat oleh `php artisan migrate --seed` (Docker) atau `php artisan db:seed` (ta
 | Dapur | `dapur` | `password` | `/dapur/queue` |
 
 Akun ini hanya untuk pengembangan lokal. Ganti kata sandi sebelum dipakai di lingkungan nyata.
+
+Seeder yang sama juga mengisi 12 menu contoh lintas kategori, termasuk menu dengan stok habis dan satu menu nonaktif.
 
 ## Instalasi tanpa Docker
 
