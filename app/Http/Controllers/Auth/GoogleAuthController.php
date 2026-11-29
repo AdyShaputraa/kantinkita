@@ -25,6 +25,20 @@ class GoogleAuthController extends Controller
 
     public function callback(Request $request): RedirectResponse
     {
+        if ($request->filled('error')) {
+            Log::warning('Google OAuth ditolak oleh penyedia.', [
+                'error' => (string) $request->query('error'),
+            ]);
+
+            return $this->failed();
+        }
+
+        if (! $request->filled('code')) {
+            Log::warning('Google OAuth callback tanpa kode otorisasi.');
+
+            return $this->failed();
+        }
+
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (Throwable $exception) {
@@ -39,11 +53,11 @@ class GoogleAuthController extends Controller
         $email = $googleUser->getEmail();
 
         if ($googleId === '') {
-            return $this->failed();
+            return $this->reject('google_id kosong');
         }
 
         if (! is_string($email) || $email === '' || ! $this->emailIsVerified($googleUser)) {
-            return $this->failed();
+            return $this->reject('email tidak tersedia atau belum terverifikasi');
         }
 
         $email = Str::lower($email);
@@ -51,15 +65,19 @@ class GoogleAuthController extends Controller
         $user = User::where('google_id', $googleId)->first();
 
         if ($user !== null && ! $user->hasRole(UserRole::Pemesan)) {
-            return $this->failed();
+            return $this->reject('akun staf tidak dapat memakai Google', ['user_id' => $user->id]);
         }
 
         if ($user === null) {
             $user = User::where('email', $email)->first();
 
             // Akun staf atau akun yang sudah terikat ke Google lain tidak boleh ditautkan (BR-047, BR-048).
-            if ($user !== null && (! $user->hasRole(UserRole::Pemesan) || $user->google_id !== null)) {
-                return $this->failed();
+            if ($user !== null && ! $user->hasRole(UserRole::Pemesan)) {
+                return $this->reject('akun staf tidak dapat ditautkan ke Google', ['user_id' => $user->id]);
+            }
+
+            if ($user !== null && $user->google_id !== null) {
+                return $this->reject('email sudah terikat ke Google lain', ['user_id' => $user->id]);
             }
 
             $user ??= User::create([
@@ -79,7 +97,7 @@ class GoogleAuthController extends Controller
         }
 
         if (! $user->aktif) {
-            return $this->failed();
+            return $this->reject('akun nonaktif', ['user_id' => $user->id]);
         }
 
         Auth::login($user);
@@ -119,6 +137,16 @@ class GoogleAuthController extends Controller
         }
 
         return $username;
+    }
+
+    /**
+     * @param  array<string, mixed>  $context
+     */
+    private function reject(string $reason, array $context = []): RedirectResponse
+    {
+        Log::warning('Google OAuth ditolak: '.$reason, $context);
+
+        return $this->failed();
     }
 
     private function failed(): RedirectResponse
