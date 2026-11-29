@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/fraunces/400.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/700.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Fraunces', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --color-brand-50: #fff8ed;
+    --color-brand-100: #ffefd4;
+    --color-brand-200: #ffdba8;
+    --color-brand-300: #ffc070;
+    --color-brand-400: #ff9a37;
+    --color-brand-500: #fe7d11;
+    --color-brand-600: #ef6207;
+    --color-brand-700: #c64808;
+    --color-brand-800: #9d390f;
+    --color-brand-900: #7e3110;
+
+    --color-ink-50: #f7f7f5;
+    --color-ink-700: #3d3b35;
+    --color-ink-900: #1b1b18;
+}
