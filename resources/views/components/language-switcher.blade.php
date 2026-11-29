@@ -1,4 +1,4 @@
-@props(['compact' => false])
+@props(['responsive' => false, 'panelAlign' => 'right'])
 
 <details
     class="relative"
@@ -6,15 +6,26 @@
     x-on:keydown.escape="$el.open = false"
 >
     <summary
-        class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 py-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 [&::-webkit-details-marker]:hidden"
+        class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 [&::-webkit-details-marker]:hidden"
         aria-label="{{ __('Ubah bahasa') }}: {{ strtoupper(app()->getLocale()) }}"
+        title="{{ __('Ubah bahasa') }}"
     >
         <x-heroicon-o-language class="h-5 w-5" />
-        <span class="text-xs font-semibold uppercase">{{ app()->getLocale() }}</span>
-        <x-heroicon-o-chevron-down class="h-3.5 w-3.5" />
+        <span @class([
+            'text-xs font-semibold uppercase',
+            'hidden sm:inline' => $responsive,
+        ])>{{ app()->getLocale() }}</span>
+        <x-heroicon-o-chevron-down @class([
+            'h-3.5 w-3.5',
+            'hidden sm:block' => $responsive,
+        ]) />
     </summary>
 
-    <div class="absolute right-0 z-30 mt-2 w-40 rounded-card border border-ink-900/10 bg-surface p-1 shadow-card">
+    <div @class([
+        'absolute z-30 mt-2 w-40 rounded-card border border-ink-900/10 bg-surface p-1 shadow-card',
+        'right-0' => $panelAlign === 'right',
+        'left-1/2 -translate-x-1/2' => $panelAlign === 'center',
+    ])>
         <form method="POST" action="{{ route('locale.update') }}">
             @csrf
             <input type="hidden" name="locale" value="id">

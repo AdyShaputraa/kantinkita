@@ -5,6 +5,13 @@
     "description": "The skeleton application for the Laravel framework.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Ady Shaputra",
+            "email": "job.adyshaputra@gmail.com",
+            "homepage": "https://adyshaputraa.github.io/"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "blade-ui-kit/blade-heroicons": "^2.7",

@@ -21,6 +21,19 @@ class ThemeTest extends TestCase
             ->assertSee('Ikuti sistem');
     }
 
+    public function test_theme_switcher_is_available_on_guest_auth_pages(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Ubah tema')
+            ->assertSee('Ikuti sistem');
+
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('Ubah tema')
+            ->assertSee('Ikuti sistem');
+    }
+
     public function test_theme_is_applied_before_styles_on_every_layout(): void
     {
         $this->get('/login')

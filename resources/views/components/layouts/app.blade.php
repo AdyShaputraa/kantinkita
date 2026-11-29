@@ -18,13 +18,40 @@
     <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full overflow-x-hidden bg-ink-50 font-sans text-ink-900 antialiased" x-data="{ sidebarOpen: false }">
+<body
+    class="h-full overflow-x-hidden bg-ink-50 font-sans text-ink-900 antialiased"
+    style="--sidebar-w: 16rem"
+    x-data="{
+        sidebarOpen: false,
+        sidebarCollapsed: false,
+        init() {
+            try {
+                this.sidebarCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';
+            } catch (error) {
+                this.sidebarCollapsed = false;
+            }
+        },
+        toggleSidebarCollapsed() {
+            this.sidebarCollapsed = ! this.sidebarCollapsed;
+
+            try {
+                localStorage.setItem('sidebar-collapsed', String(this.sidebarCollapsed));
+            } catch (error) {
+                // Preferensi tetap berlaku selama sesi walau storage diblokir.
+            }
+        },
+    }"
+    x-bind:style="sidebarCollapsed ? { '--sidebar-w': '5rem' } : { '--sidebar-w': '16rem' }"
+>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow">
         {{ __('Lewati ke konten') }}
     </a>
 
-    <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink-900/10 bg-surface lg:block">
-        <x-sidebar :items="$items" />
+    <aside
+        id="app-sidebar"
+        class="fixed inset-y-0 left-0 z-30 hidden border-r border-ink-900/10 bg-surface lg:block lg:w-[var(--sidebar-w)]"
+    >
+        <x-sidebar :items="$items" collapsible />
     </aside>
 
     <div x-cloak x-show="sidebarOpen" class="fixed inset-0 z-40 lg:hidden">
@@ -44,14 +71,28 @@
         </aside>
     </div>
 
-    <div class="lg:pl-64">
+    <div class="lg:pl-[var(--sidebar-w)]">
         <header class="sticky top-0 z-20 border-b border-ink-900/10 bg-surface/90 backdrop-blur">
-            <div class="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
                 <button
                     type="button"
                     class="-ml-1 rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
                     x-on:click="sidebarOpen = true"
                     aria-label="{{ __('Buka navigasi') }}"
+                    title="{{ __('Buka navigasi') }}"
+                >
+                    <x-heroicon-o-bars-3 class="h-6 w-6" />
+                </button>
+
+                <button
+                    type="button"
+                    class="-ml-1 hidden rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:inline-flex"
+                    x-on:click="toggleSidebarCollapsed()"
+                    aria-controls="app-sidebar"
+                    aria-expanded="true"
+                    x-bind:aria-expanded="sidebarCollapsed ? 'false' : 'true'"
+                    x-bind:aria-label="sidebarCollapsed ? '{{ __('Bentangkan navigasi') }}' : '{{ __('Ciutkan navigasi') }}'"
+                    x-bind:title="sidebarCollapsed ? '{{ __('Bentangkan navigasi') }}' : '{{ __('Ciutkan navigasi') }}'"
                 >
                     <x-heroicon-o-bars-3 class="h-6 w-6" />
                 </button>
@@ -60,16 +101,18 @@
                     <p class="truncate font-display text-lg font-semibold text-ink-900">{{ $title ?? 'Kantin Kita' }}</p>
                 </div>
 
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5 sm:gap-3">
                     <x-theme-switcher />
-                    <x-language-switcher />
+                    <x-language-switcher responsive />
+
+                    <span class="h-6 w-px bg-ink-900/15" aria-hidden="true"></span>
 
                     <div class="hidden text-right sm:block">
                         <p class="text-sm font-semibold leading-tight text-ink-900">{{ $displayName }}</p>
                         <p class="text-xs text-ink-700">{{ $roleLabel }}</p>
                     </div>
 
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft font-display text-sm font-semibold text-accent-soft-text" aria-hidden="true">
+                    <span class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-sm font-semibold text-accent-soft-text sm:flex" aria-hidden="true">
                         {{ mb_substr($displayName, 0, 1) }}
                     </span>
 
