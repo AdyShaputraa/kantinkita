@@ -29,6 +29,29 @@
     --color-brand-900: #7e3110;
 
     --color-ink-50: #f7f7f5;
+    --color-ink-100: #ededea;
     --color-ink-700: #3d3b35;
     --color-ink-900: #1b1b18;
+
+    --color-success-50: #ecfdf3;
+    --color-success-100: #d1fadf;
+    --color-success-600: #039855;
+    --color-success-700: #027a48;
+
+    --color-warning-50: #fffaeb;
+    --color-warning-100: #fef0c7;
+    --color-warning-600: #dc6803;
+    --color-warning-700: #b54708;
+
+    --color-danger-50: #fef3f2;
+    --color-danger-100: #fee4e2;
+    --color-danger-600: #d92d20;
+    --color-danger-700: #b42318;
+
+    --radius-card: 0.875rem;
+    --shadow-card: 0 1px 2px 0 rgb(27 27 24 / 0.04), 0 1px 3px 0 rgb(27 27 24 / 0.08);
+}
+
+[x-cloak] {
+    display: none !important;
 }

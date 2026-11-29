@@ -29,4 +29,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Nilai role sebagai string, aman sebelum/sesudah kolom role dan enum ditambahkan (#7).
+     */
+    public function roleValue(): ?string
+    {
+        $role = $this->getAttribute('role');
+
+        if ($role instanceof \BackedEnum) {
+            return (string) $role->value;
+        }
+
+        return is_string($role) ? $role : null;
+    }
 }

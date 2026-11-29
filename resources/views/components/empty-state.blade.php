@@ -1,0 +1,17 @@
+@props(['icon' => 'heroicon-o-inbox', 'title' => 'Belum ada data', 'description' => null])
+
+<div {{ $attributes->merge(['class' => 'flex flex-col items-center justify-center rounded-card border border-dashed border-ink-900/15 bg-white px-6 py-10 text-center']) }}>
+    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-ink-100 text-ink-700">
+        <x-dynamic-component :component="$icon" class="h-6 w-6" />
+    </span>
+
+    <h3 class="mt-4 font-display text-lg font-semibold text-ink-900">{{ $title }}</h3>
+
+    @if ($description)
+        <p class="mt-1 max-w-sm text-sm text-ink-700">{{ $description }}</p>
+    @endif
+
+    @isset($action)
+        <div class="mt-4">{{ $action }}</div>
+    @endisset
+</div>
