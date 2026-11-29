@@ -2,6 +2,11 @@
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
+    "author": {
+        "name": "Ady Shaputra",
+        "email": "job.adyshaputra@gmail.com",
+        "url": "https://adyshaputraa.github.io/"
+    },
     "scripts": {
         "build": "node ./node_modules/vite/bin/vite.js build",
         "dev": "node ./node_modules/vite/bin/vite.js"
