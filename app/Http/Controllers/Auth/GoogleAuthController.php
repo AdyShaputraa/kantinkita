@@ -69,12 +69,17 @@ class GoogleAuthController extends Controller
                 'google_id' => $googleId,
                 'password' => null,
                 'role' => UserRole::Pemesan,
+                'aktif' => true,
             ]);
 
             if ($user->google_id === null) {
                 $user->google_id = $googleId;
                 $user->save();
             }
+        }
+
+        if (! $user->aktif) {
+            return $this->failed();
         }
 
         Auth::login($user);

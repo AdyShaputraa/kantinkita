@@ -30,6 +30,7 @@ class UserFactory extends Factory
             'username' => fake()->unique()->userName(),
             'password' => static::$password ??= Hash::make('password'),
             'role' => UserRole::Pemesan,
+            'aktif' => true,
             'no_kontak' => fake()->optional()->phoneNumber(),
             'remember_token' => Str::random(10),
         ];
@@ -70,6 +71,13 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'password' => null,
+        ]);
+    }
+
+    public function nonaktif(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'aktif' => false,
         ]);
     }
 }

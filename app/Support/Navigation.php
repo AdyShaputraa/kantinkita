@@ -27,6 +27,7 @@ final class Navigation
             ],
             'admin' => [
                 ['label' => __('Dashboard Admin'), 'path' => '/admin/dashboard', 'icon' => 'heroicon-o-shield-check', 'active' => 'admin/dashboard*'],
+                ['label' => __('Kelola Akun'), 'path' => '/admin/users', 'icon' => 'heroicon-o-users', 'active' => 'admin/users*'],
             ],
             default => [],
         };

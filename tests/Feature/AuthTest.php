@@ -101,6 +101,35 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_inactive_user_cannot_login(): void
+    {
+        User::factory()->pemesan()->nonaktif()->create([
+            'username' => 'nonaktif-test',
+            'password' => 'password',
+        ]);
+
+        $this->from('/login')
+            ->post('/login', [
+                'username' => 'nonaktif-test',
+                'password' => 'password',
+            ])
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors('username');
+
+        $this->assertGuest();
+    }
+
+    public function test_inactive_user_session_is_terminated(): void
+    {
+        $user = User::factory()->pemesan()->nonaktif()->create();
+
+        $this->actingAs($user)
+            ->get('/katalog')
+            ->assertRedirect('/login');
+
+        $this->assertGuest();
+    }
+
     public function test_invalid_credentials_do_not_authenticate(): void
     {
         $this->from('/login')

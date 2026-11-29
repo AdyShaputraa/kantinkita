@@ -24,7 +24,10 @@ class AuthController extends Controller
 
     public function store(LoginRequest $request): RedirectResponse
     {
-        if (! Auth::attempt($request->only('username', 'password'), $request->boolean('remember'))) {
+        $credentials = $request->only('username', 'password');
+        $credentials['aktif'] = true;
+
+        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
                 'username' => __('auth.failed'),
             ]);
