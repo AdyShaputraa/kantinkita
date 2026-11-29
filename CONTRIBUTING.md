@@ -38,12 +38,12 @@ Setiap issue dikerjakan pada branch sendiri. Commit langsung ke `main` tidak dip
      --title "feat(menu): adjust stock inline (#15)" \
      --body "Ringkasan perubahan, bukti test, dan screenshot bila ada perubahan UI."
    ```
-9. Review PR: baca diff, cek hasil test, dan cek perubahan UI di desktop serta mobile.
+9. Review PR: baca diff, pastikan status check CI hijau, dan cek perubahan UI di desktop serta mobile.
 10. Merge PR ke `main` setelah review lolos:
     ```bash
-    gh pr merge <nomor-pr> --merge --delete-branch
+    gh pr merge <nomor-pr> --squash --delete-branch
     ```
-    `--delete-branch` menghapus branch di remote sekaligus.
+    `main` mewajibkan riwayat linear, jadi merge memakai squash. `--delete-branch` menghapus branch di remote sekaligus.
 11. Sinkronkan local dan bersihkan branch:
     ```bash
     git checkout main
@@ -51,6 +51,23 @@ Setiap issue dikerjakan pada branch sendiri. Commit langsung ke `main` tidak dip
     git branch -d feat/15-stock-adjustment
     ```
 12. Tutup issue setelah PR merged dan acceptance criteria terpenuhi.
+
+## CI dan proteksi branch main
+
+Setiap pull request ke `main` dan setiap push ke `main` menjalankan workflow `.github/workflows/ci.yml`:
+
+- `Quality (Pint & PHPStan)`: cek gaya kode dan analisis statis.
+- `Tests (PHPUnit + MySQL)`: build aset Vite lalu menjalankan seluruh test di MySQL 8.4.
+
+Branch `main` diproteksi:
+
+- Wajib pull request, tidak ada push langsung.
+- Kedua status check di atas wajib hijau.
+- Pull request dari kontributor lain wajib mendapat approval code owner (`@AdyShaputraa`).
+- Force push dan penghapusan branch diblokir.
+- Riwayat linear, jadi merge memakai squash.
+
+Pemilik repo tetap wajib melalui pull request dan CI, tetapi tidak perlu approval orang lain.
 
 ## Git hooks
 
@@ -74,6 +91,8 @@ Status 29 November 2026:
 
 - Satu issue, satu branch, satu pull request.
 - Jangan commit `.env`, kredensial, atau data rahasia.
+- Tunggu CI hijau dan approval code owner sebelum merge ke `main`.
+- Jangan mencoba melewati proteksi branch.
 - Sertakan bukti `php artisan test` pada deskripsi PR.
 - Perubahan UI wajib diperiksa pada desktop dan mobile.
 - Jika acceptance bergantung pada fitur yang belum ada, catat dependency tersebut di PR dan issue.
