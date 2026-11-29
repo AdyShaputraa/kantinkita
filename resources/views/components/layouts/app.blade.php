@@ -107,27 +107,8 @@
 
                     <span class="h-6 w-px bg-ink-900/15" aria-hidden="true"></span>
 
-                    <div class="hidden text-right sm:block">
-                        <p class="text-sm font-semibold leading-tight text-ink-900">{{ $displayName }}</p>
-                        <p class="text-xs text-ink-700">{{ $roleLabel }}</p>
-                    </div>
-
-                    <span class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-sm font-semibold text-accent-soft-text sm:flex" aria-hidden="true">
-                        {{ mb_substr($displayName, 0, 1) }}
-                    </span>
-
-                    @if ($user && Route::has('logout'))
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button
-                                type="submit"
-                                class="rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                                aria-label="{{ __('Keluar') }}"
-                                title="{{ __('Keluar') }}"
-                            >
-                                <x-heroicon-o-arrow-right-on-rectangle class="h-5 w-5" />
-                            </button>
-                        </form>
+                    @if ($user)
+                        <x-account-menu :name="$displayName" :role="$roleLabel" />
                     @endif
                 </div>
             </div>
