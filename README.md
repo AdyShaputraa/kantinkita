@@ -168,6 +168,10 @@ Jangan commit file `.env`. Salin nilai yang dibutuhkan ke `.env.example` tanpa d
 
 Foto panel autentikasi: [Nasi Campur dengan Lauk beraneka Ragam](https://commons.wikimedia.org/wiki/File:Nasi_Campur_dengan_Lauk_beraneka_Ragam.jpg) oleh Astari28, lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0). Berkas disimpan di `public/images/auth/kantin-kita.jpg`.
 
+## Kontribusi
+
+Alur branch, pull request, review, merge, dan penghapusan branch dijelaskan di [CONTRIBUTING.md](CONTRIBUTING.md). Peta issue yang dapat dikerjakan paralel ada di [docs/project/parallel-issues.md](docs/project/parallel-issues.md).
+
 ## Pengujian
 
 ```bash
