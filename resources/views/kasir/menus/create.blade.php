@@ -1,5 +1,5 @@
 <x-layouts.app title="Tambah Menu">
-    <div class="mx-auto max-w-2xl space-y-6">
+    <div class="space-y-6">
         <div>
             <a href="{{ route('kasir.menus.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
                 <x-heroicon-o-arrow-left class="h-4 w-4" />

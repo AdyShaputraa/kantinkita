@@ -59,6 +59,7 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
     Route::get('/menus/{menu}/edit', [MenuController::class, 'edit'])->name('menus.edit');
     Route::put('/menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
     Route::patch('/menus/{menu}/status', [MenuController::class, 'updateStatus'])->name('menus.status');
+    Route::patch('/menus/{menu}/stok', [MenuController::class, 'updateStock'])->name('menus.stock');
 
     Route::get('/orders', fn () => view('shared.placeholder', [
         'title' => 'Antrean Pesanan',

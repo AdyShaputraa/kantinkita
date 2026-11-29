@@ -1,7 +1,11 @@
-@props(['paginator' => null])
+@props(['paginator' => null, 'always' => false])
 
-@if ($paginator && $paginator->hasPages())
-    <div {{ $attributes->merge(['class' => 'mt-4 flex justify-center']) }}>
-        {{ $paginator->links() }}
+@if ($paginator && ($paginator->hasPages() || $always))
+    <div {{ $attributes->merge(['class' => 'flex justify-center']) }}>
+        @if ($paginator->hasPages())
+            {{ $paginator->links() }}
+        @else
+            <p class="text-xs text-ink-700">Halaman 1 dari 1</p>
+        @endif
     </div>
 @endif
