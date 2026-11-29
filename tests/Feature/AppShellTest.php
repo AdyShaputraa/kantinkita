@@ -65,6 +65,15 @@ class AppShellTest extends TestCase
             ->assertSee('id="app-sidebar"', false);
     }
 
+    public function test_authenticated_shell_includes_footer(): void
+    {
+        $this->actingAs(User::factory()->pemesan()->create())
+            ->get('/katalog')
+            ->assertOk()
+            ->assertSee('Teknik Informatika')
+            ->assertSee('Universitas Adhiraja Reswara Sanjaya');
+    }
+
     public function test_guest_card_shows_theme_and_language_controls_above_the_heading(): void
     {
         $this->get('/login')
