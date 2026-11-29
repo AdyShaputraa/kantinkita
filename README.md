@@ -35,6 +35,10 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 
 Modul berikutnya (katalog, pesanan, pembayaran, laporan) sedang dikerjakan dan dilacak sebagai GitHub Issues.
 
+## Dokumentasi
+
+Analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di `docs/`. Mulai dari [`docs/README.md`](docs/README.md).
+
 ## Teknologi
 
 | Bagian | Teknologi |

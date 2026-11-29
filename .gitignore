@@ -29,6 +29,3 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
-
-# Dokumen lokal (laporan, analisis, arsitektur) tidak di-commit
-/docs/
