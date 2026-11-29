@@ -1,2 +1,159 @@
-# kantinkita
-A web-based campus canteen food ordering and management system built with Laravel. Features include menu management, online and walk-in orders, payment verification, order processing, stock management, order tracking, and sales reporting.
+# Kantin Kita
+
+Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel untuk mencatat pesanan online dan walk-in, mengelola stok menu, memverifikasi pembayaran, melacak status pesanan, dan menyusun laporan penjualan kantin.
+
+## Tim Pengembang
+
+| Nama | NIM | Program Studi |
+|---|---|---|
+| Ady Shaputra | 17241002 | Teknik Informatika |
+| Muhammad Naufal Putra Nadyn | 17241030 | Teknik Informatika |
+
+**Fakultas Teknologi Informasi — Universitas Adhiraja Reswara Sanjaya**
+
+## Fitur yang Tersedia
+
+| Fitur | Keterangan |
+|---|---|
+| Fondasi aplikasi | Laravel 13, struktur MVC, migration, seeder, dan factory |
+| Layout responsif | Layout guest, aplikasi, dan halaman error 403/404 |
+| Navigasi per peran | Menu berbeda untuk pemesan, kasir, dan dapur |
+| Komponen UI | Tombol, kartu, input, badge status, modal, timeline, pagination, alert, empty state |
+| Styleguide internal | Halaman `/styleguide` (hanya local/testing) untuk memeriksa komponen |
+| Model pengguna | Role `pemesan`/`kasir`/`dapur`, username unik, password nullable untuk akun Google |
+| Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
+| Health check | `GET /up` |
+
+Modul berikutnya (autentikasi, katalog, pesanan, pembayaran, laporan) sedang dikerjakan dan dilacak sebagai GitHub Issues.
+
+## Teknologi
+
+| Bagian | Teknologi |
+|---|---|
+| Backend | Laravel 13, PHP 8.4 |
+| Database | MySQL 8.4 |
+| Tampilan | Blade, Tailwind CSS 4, Alpine.js 3 |
+| Ikon & font | Heroicons, Plus Jakarta Sans, Fraunces (Fontsource) |
+| Build | Vite |
+| Container | Laravel Sail, Docker |
+| Pengujian | PHPUnit |
+| Kualitas kode | Laravel Pint, Larastan |
+
+## Instalasi dengan Docker
+
+Prasyarat: Docker Desktop, Git, dan Node.js 20.19+ atau 22.12+.
+
+```bash
+git clone https://github.com/AdyShaputraa/kantinkita.git
+cd kantin-kita
+cp .env.example .env
+```
+
+Windows PowerShell: ganti `cp` dengan `copy .env.example .env`.
+
+```bash
+# 1. Dependensi PHP di host (memakai image composer, tanpa perlu PHP lokal)
+docker run --rm -v "${PWD}:/app" -w /app composer:2 install
+
+# 2. Jalankan aplikasi dan database
+docker compose up -d
+
+# 3. Isi volume vendor di dalam container
+docker compose exec laravel.test composer install
+
+# 4. Perbaiki kepemilikan direktori tulis
+docker compose exec laravel.test chown -R sail:sail storage bootstrap/cache
+
+# 5. Inisialisasi aplikasi
+docker compose exec -u sail laravel.test php artisan key:generate
+docker compose exec -u sail laravel.test php artisan migrate --seed
+
+# 6. Build aset frontend
+npm install
+npm run build
+
+# 7. Restart setelah vendor terisi
+docker compose restart laravel.test
+```
+
+Akses aplikasi di **http://localhost**. MySQL dapat diakses dari host pada port **3308** (sesuai `FORWARD_DB_PORT`).
+
+Akun demo hasil seeder: username **`pemesan`**, password **`password`**.
+
+Jika port 80 atau 3308 sudah dipakai, ubah `APP_PORT` / `FORWARD_DB_PORT` di `.env` lalu jalankan `docker compose up -d` kembali.
+
+## Instalasi tanpa Docker
+
+Prasyarat:
+
+- PHP 8.3 atau lebih baru (disarankan 8.4) dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, dan `fileinfo`
+- Composer 2
+- MySQL 8.4
+- Node.js 20.19+ atau 22.12+
+
+```bash
+composer install
+cp .env.example .env
+```
+
+Sesuaikan `.env`:
+
+```dotenv
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kantin_kita
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Buat database:
+
+```sql
+CREATE DATABASE kantin_kita CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Lanjutkan:
+
+```bash
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
+```
+
+Aplikasi berjalan di **http://127.0.0.1:8000**. Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
+
+## Konfigurasi Penting
+
+| Variabel | Keterangan |
+|---|---|
+| `APP_URL` | URL aplikasi |
+| `APP_TIMEZONE` | Zona penyimpanan waktu (`UTC`) |
+| `APP_DISPLAY_TIMEZONE` | Zona tampilan waktu (`Asia/Jakarta`) |
+| `APP_PORT` | Port aplikasi pada Docker (default `80`) |
+| `FORWARD_DB_PORT` | Port MySQL dari host (default `3308`) |
+| `DB_*` | Koneksi database |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Kredensial login Google (opsional, belum aktif) |
+
+Jangan commit file `.env`. Salin nilai yang dibutuhkan ke `.env.example` tanpa data rahasia.
+
+## Pengujian
+
+```bash
+# Docker
+docker compose exec -u sail laravel.test php artisan test
+
+# Tanpa Docker
+php artisan test
+```
+
+## Pemecahan Masalah
+
+- **HTTP 500 `Utime failed` / `tempnam()`** — jalankan `docker compose exec laravel.test chown -R sail:sail storage bootstrap/cache`, lalu `docker compose exec -u sail laravel.test php artisan optimize:clear`.
+- **Aset tidak muncul** — jalankan `npm run build`, atau `npm run dev` saat pengembangan.
+- **Port bentrok** — ubah `APP_PORT` atau `FORWARD_DB_PORT` di `.env`.
+- **Perubahan `.env` tidak terbaca** — jalankan `php artisan config:clear`.
