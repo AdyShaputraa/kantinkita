@@ -6,7 +6,7 @@
             href="{{ url($item['path']) }}"
             @class([
                 'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition',
-                'bg-brand-50 text-brand-700' => request()->is($item['active']),
+                'bg-accent-soft text-link' => request()->is($item['active']),
                 'text-ink-700 hover:bg-ink-900/5 hover:text-ink-900' => ! request()->is($item['active']),
             ])
             @if (request()->is($item['active'])) aria-current="page" @endif

@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ? $title.' · Kantin Kita' : 'Kantin Kita' }}</title>
+    <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-full bg-ink-100 font-sans text-ink-900 antialiased">
@@ -23,7 +24,7 @@
                         </span>
                     </a>
 
-                    <div class="mt-8 rounded-card border border-ink-900/10 bg-white p-6 shadow-card">
+                    <div class="mt-8 rounded-card border border-ink-900/10 bg-surface p-6 shadow-card">
                         {{ $slot }}
                     </div>
                 </div>

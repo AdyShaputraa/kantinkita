@@ -15,21 +15,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? $title.' · Kantin Kita' : 'Kantin Kita' }}</title>
+    <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full overflow-x-hidden bg-ink-50 font-sans text-ink-900 antialiased" x-data="{ sidebarOpen: false }">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow">
         Lewati ke konten
     </a>
 
-    <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink-900/10 bg-white lg:block">
+    <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink-900/10 bg-surface lg:block">
         <x-sidebar :items="$items" />
     </aside>
 
     <div x-cloak x-show="sidebarOpen" class="fixed inset-0 z-40 lg:hidden">
-        <div class="absolute inset-0 bg-ink-900/50" x-on:click="sidebarOpen = false" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-black/50" x-on:click="sidebarOpen = false" aria-hidden="true"></div>
 
-        <aside class="relative h-full w-72 max-w-[85%] border-r border-ink-900/10 bg-white shadow-xl">
+        <aside class="relative h-full w-72 max-w-[85%] border-r border-ink-900/10 bg-surface shadow-xl">
             <button
                 type="button"
                 class="absolute right-3 top-3 rounded-lg p-1.5 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
@@ -44,7 +45,7 @@
     </div>
 
     <div class="lg:pl-64">
-        <header class="sticky top-0 z-20 border-b border-ink-900/10 bg-white/90 backdrop-blur">
+        <header class="sticky top-0 z-20 border-b border-ink-900/10 bg-surface/90 backdrop-blur">
             <div class="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
                 <button
                     type="button"
@@ -60,12 +61,14 @@
                 </div>
 
                 <div class="flex items-center gap-3">
+                    <x-theme-switcher />
+
                     <div class="hidden text-right sm:block">
                         <p class="text-sm font-semibold leading-tight text-ink-900">{{ $displayName }}</p>
                         <p class="text-xs text-ink-700">{{ $roleLabel }}</p>
                     </div>
 
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 font-display text-sm font-semibold text-brand-800" aria-hidden="true">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft font-display text-sm font-semibold text-accent-soft-text" aria-hidden="true">
                         {{ mb_substr($displayName, 0, 1) }}
                     </span>
 

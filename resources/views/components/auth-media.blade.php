@@ -3,14 +3,14 @@
     'description' => 'Pesanan, stok, dan status tercatat rapi dari pemesan sampai dapur.',
 ])
 
-<div class="relative h-full min-h-[32rem] overflow-hidden bg-ink-900">
+<div class="relative h-full min-h-[32rem] overflow-hidden bg-black">
     <img
         src="{{ asset('images/auth/kantin-kita.jpg') }}"
         alt=""
         class="absolute inset-0 h-full w-full object-cover object-center"
     >
 
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/95 via-ink-900/45 to-ink-900/10" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/5" aria-hidden="true"></div>
 
     <div class="relative flex h-full flex-col justify-end p-10 xl:p-12">
         <div class="max-w-sm">

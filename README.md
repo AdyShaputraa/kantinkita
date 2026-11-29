@@ -17,6 +17,7 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 |---|---|
 | Fondasi aplikasi | Laravel 13, struktur MVC, migration, seeder, dan factory |
 | Layout responsif | Layout guest, aplikasi, dan halaman error 403/404 |
+| Tema | Pilihan terang, gelap, dan ikuti sistem di navbar; preferensi tersimpan di perangkat |
 | Navigasi per peran | Menu berbeda untuk pemesan, kasir, dan dapur |
 | Komponen UI | Tombol, kartu, input, badge status, modal, timeline, pagination, alert, empty state |
 | Model pengguna | Role `pemesan`/`kasir`/`dapur`, username unik, password nullable untuk akun Google |

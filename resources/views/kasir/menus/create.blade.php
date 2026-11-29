@@ -1,7 +1,7 @@
 <x-layouts.app title="Tambah Menu">
     <div class="space-y-6">
         <div>
-            <a href="{{ route('kasir.menus.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
+            <a href="{{ route('kasir.menus.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline">
                 <x-heroicon-o-arrow-left class="h-4 w-4" />
                 Kembali ke daftar menu
             </a>

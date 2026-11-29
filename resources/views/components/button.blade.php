@@ -5,7 +5,7 @@
 
     $variants = [
         'primary' => 'bg-brand-700 text-white hover:bg-brand-800',
-        'secondary' => 'border border-ink-900/15 bg-white text-ink-900 hover:border-ink-900/30 hover:bg-ink-50',
+        'secondary' => 'border border-ink-900/15 bg-surface text-ink-900 hover:border-ink-900/30 hover:bg-ink-50',
         'ghost' => 'text-ink-700 hover:bg-ink-900/5',
         'danger' => 'bg-danger-600 text-white hover:bg-danger-700',
     ];

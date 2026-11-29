@@ -1,6 +1,6 @@
 @props(['title' => null, 'description' => null, 'padding' => true])
 
-<div {{ $attributes->merge(['class' => 'rounded-card border border-ink-900/10 bg-white shadow-card']) }}>
+<div {{ $attributes->merge(['class' => 'rounded-card border border-ink-900/10 bg-surface shadow-card']) }}>
     @if ($title || $description)
         <div class="border-b border-ink-900/10 px-5 py-4">
             @if ($title)
