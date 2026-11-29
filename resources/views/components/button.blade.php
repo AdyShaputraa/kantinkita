@@ -4,7 +4,7 @@
     $base = 'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
 
     $variants = [
-        'primary' => 'bg-brand-600 text-white hover:bg-brand-700',
+        'primary' => 'bg-brand-700 text-white hover:bg-brand-800',
         'secondary' => 'border border-ink-900/15 bg-white text-ink-900 hover:border-ink-900/30 hover:bg-ink-50',
         'ghost' => 'text-ink-700 hover:bg-ink-900/5',
         'danger' => 'bg-danger-600 text-white hover:bg-danger-700',

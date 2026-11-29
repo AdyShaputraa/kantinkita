@@ -162,6 +162,10 @@ Jangan commit file `.env`. Salin nilai yang dibutuhkan ke `.env.example` tanpa d
 3. Isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, dan `GOOGLE_REDIRECT_URI` di `.env`, lalu jalankan `php artisan config:clear`.
 4. Akun hasil login Google selalu berperan `pemesan` dan tidak memiliki password. Akun `kasir`/`dapur` tetap memakai username dan password.
 
+## Kredit Aset
+
+Foto panel autentikasi: [Nasi Campur dengan Lauk beraneka Ragam](https://commons.wikimedia.org/wiki/File:Nasi_Campur_dengan_Lauk_beraneka_Ragam.jpg) oleh Astari28, lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0). Berkas disimpan di `public/images/auth/kantin-kita.jpg`.
+
 ## Pengujian
 
 ```bash

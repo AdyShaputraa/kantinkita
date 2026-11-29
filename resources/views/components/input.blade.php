@@ -23,7 +23,7 @@
         value="{{ $inputValue }}"
         @if ($hasError) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif
         {{ $attributes->merge([
-            'class' => 'mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/50 focus:outline-none focus:ring-1 '
+            'class' => 'mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/75 focus:outline-none focus:ring-1 '
                 .($hasError
                     ? 'border-danger-600 focus:border-danger-600 focus:ring-danger-600'
                     : 'border-ink-900/15 focus:border-brand-500 focus:ring-brand-500'),
