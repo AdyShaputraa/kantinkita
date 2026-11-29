@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Account\ProfileController;
+use App\Http\Controllers\Account\SettingsController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Kasir\MenuController;
@@ -41,6 +43,12 @@ Route::post('/logout', [AuthController::class, 'destroy'])
 // Katalog dapat dilihat semua pengguna yang sudah login.
 Route::middleware('auth')->group(function () {
     Route::get('/katalog', fn () => view('catalog.index'))->name('catalog.index');
+
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::put('/pengaturan/kata-sandi', [SettingsController::class, 'update'])->name('settings.password');
 });
 
 Route::middleware(['auth', 'role:pemesan'])->group(function () {

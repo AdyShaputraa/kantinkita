@@ -50,4 +50,12 @@ class User extends Authenticatable
 
         return $this->roleValue() === $value;
     }
+
+    /**
+     * Akun yang hanya masuk lewat Google belum punya kata sandi.
+     */
+    public function hasPassword(): bool
+    {
+        return $this->getAttribute('password') !== null;
+    }
 }
