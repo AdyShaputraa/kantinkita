@@ -22,10 +22,10 @@
         @csrf
 
         <x-input
-            :label="__('Username')"
+            :label="__('Username atau email')"
             name="username"
             autocomplete="username"
-            :placeholder="__('Masukkan username')"
+            :placeholder="__('Masukkan username atau email')"
             required
             autofocus
         />
@@ -74,6 +74,10 @@
         <x-google-icon />
         {{ __('Masuk dengan Google') }}
     </x-button>
+
+    <p class="mt-2 text-center text-xs leading-relaxed text-ink-700">
+        {{ __('Akun staf masuk dengan username dan kata sandi, bukan Google.') }}
+    </p>
 
     <div class="mt-6 rounded-lg border border-ink-900/10 bg-ink-50 px-4 py-3">
         <p class="text-xs font-semibold text-ink-900">{{ __('Akun demo') }}</p>
