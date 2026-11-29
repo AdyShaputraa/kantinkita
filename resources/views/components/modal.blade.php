@@ -21,9 +21,9 @@
     aria-modal="true"
     @if ($title) aria-label="{{ $title }}" @endif
 >
-    <div class="absolute inset-0 bg-ink-900/50" x-on:click="open = false" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-black/50" x-on:click="open = false" aria-hidden="true"></div>
 
-    <div class="relative w-full {{ $width }} rounded-card bg-white shadow-xl" x-on:click.stop>
+    <div class="relative w-full {{ $width }} rounded-card bg-surface shadow-xl" x-on:click.stop>
         <div class="flex items-start justify-between gap-4 border-b border-ink-900/10 px-5 py-4">
             <h2 class="font-display text-lg font-semibold text-ink-900">{{ $title }}</h2>
 

@@ -71,7 +71,7 @@
             <div class="w-full border-t border-ink-900/10"></div>
         </div>
         <div class="relative flex justify-center">
-            <span class="bg-white px-3 text-xs text-ink-700">atau</span>
+            <span class="bg-surface px-3 text-xs text-ink-700">atau</span>
         </div>
     </div>
 
@@ -82,6 +82,6 @@
 
     <p class="mt-5 text-sm text-ink-700 text-center">
         Sudah punya akun?
-        <a href="{{ route('login') }}" class="font-semibold text-brand-700 hover:underline">Masuk</a>
+        <a href="{{ route('login') }}" class="font-semibold text-link hover:underline">Masuk</a>
     </p>
 </x-layouts.guest>

@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $code ? $code.' · ' : '' }}{{ $title }} · Kantin Kita</title>
+    <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-full items-center justify-center bg-ink-50 px-4 py-10 font-sans text-ink-900 antialiased">
@@ -17,7 +18,7 @@
             <span class="font-display text-lg font-semibold">Kantin Kita</span>
         </a>
 
-        <div class="mt-8 rounded-card border border-ink-900/10 bg-white p-8 shadow-card">
+        <div class="mt-8 rounded-card border border-ink-900/10 bg-surface p-8 shadow-card">
             @if ($code)
                 <p class="font-display text-5xl font-semibold text-brand-600">{{ $code }}</p>
             @endif
