@@ -53,6 +53,14 @@ class AuthorizationTest extends TestCase
         $this->get('/dapur/queue')->assertOk();
     }
 
+    public function test_sidebar_does_not_show_active_role_label(): void
+    {
+        $this->actingAs(User::factory()->kasir()->create())
+            ->get('/kasir/dashboard')
+            ->assertOk()
+            ->assertDontSee('Peran aktif');
+    }
+
     public function test_forbidden_response_uses_friendly_page(): void
     {
         $this->actingAs(User::factory()->pemesan()->create())

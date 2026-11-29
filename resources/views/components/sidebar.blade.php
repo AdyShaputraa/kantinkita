@@ -1,4 +1,4 @@
-@props(['items' => [], 'roleLabel' => 'Tamu'])
+@props(['items' => []])
 
 <div class="flex h-full flex-col gap-6 p-4">
     <a href="{{ url('/') }}" class="flex items-center gap-3 rounded-lg px-1 py-1">
@@ -13,9 +13,5 @@
 
     <div class="flex-1 overflow-y-auto">
         <x-nav-list :items="$items" />
-    </div>
-
-    <div class="rounded-lg bg-ink-50 px-3 py-2 text-xs text-ink-700">
-        Peran aktif: <span class="font-semibold text-ink-900">{{ $roleLabel }}</span>
     </div>
 </div>

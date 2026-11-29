@@ -23,7 +23,7 @@
     </a>
 
     <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink-900/10 bg-white lg:block">
-        <x-sidebar :items="$items" :role-label="$roleLabel" />
+        <x-sidebar :items="$items" />
     </aside>
 
     <div x-cloak x-show="sidebarOpen" class="fixed inset-0 z-40 lg:hidden">
@@ -39,7 +39,7 @@
                 <x-heroicon-o-x-mark class="h-5 w-5" />
             </button>
 
-            <x-sidebar :items="$items" :role-label="$roleLabel" />
+            <x-sidebar :items="$items" />
         </aside>
     </div>
 
