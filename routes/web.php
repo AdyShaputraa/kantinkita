@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Kasir\MenuController;
 use App\Models\User;
 use App\Support\HomePath;
 use Illuminate\Support\Facades\Route;
@@ -52,13 +53,12 @@ Route::middleware(['auth', 'role:pemesan'])->group(function () {
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->group(function () {
     Route::get('/dashboard', fn () => view('kasir.dashboard'))->name('dashboard');
 
-    Route::get('/menus', fn () => view('shared.placeholder', [
-        'title' => 'Menu & Stok',
-        'description' => 'Kelola data menu, harga, dan jumlah stok.',
-        'icon' => 'heroicon-o-squares-2x2',
-        'heading' => 'Modul menu belum aktif',
-        'note' => 'Pengelolaan menu dan stok tersedia pada issue #14 dan #15.',
-    ]))->name('menus.index');
+    Route::get('/menus', [MenuController::class, 'index'])->name('menus.index');
+    Route::get('/menus/create', [MenuController::class, 'create'])->name('menus.create');
+    Route::post('/menus', [MenuController::class, 'store'])->name('menus.store');
+    Route::get('/menus/{menu}/edit', [MenuController::class, 'edit'])->name('menus.edit');
+    Route::put('/menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
+    Route::patch('/menus/{menu}/status', [MenuController::class, 'updateStatus'])->name('menus.status');
 
     Route::get('/orders', fn () => view('shared.placeholder', [
         'title' => 'Antrean Pesanan',

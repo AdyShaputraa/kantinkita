@@ -91,6 +91,11 @@ class AuthorizationTest extends TestCase
         $expectations = [
             'kasir.dashboard' => 'role:kasir',
             'kasir.menus.index' => 'role:kasir',
+            'kasir.menus.create' => 'role:kasir',
+            'kasir.menus.store' => 'role:kasir',
+            'kasir.menus.edit' => 'role:kasir',
+            'kasir.menus.update' => 'role:kasir',
+            'kasir.menus.status' => 'role:kasir',
             'kasir.orders.index' => 'role:kasir',
             'kasir.reports.index' => 'role:kasir',
             'dapur.queue' => 'role:dapur',
