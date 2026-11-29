@@ -1,14 +1,4 @@
-@props(['title' => null, 'maxWidth' => 'md'])
-
-@php
-    $width = match ($maxWidth) {
-        'sm' => 'max-w-sm',
-        'lg' => 'max-w-2xl',
-        'xl' => 'max-w-4xl',
-        '2xl' => 'max-w-5xl',
-        default => 'max-w-md',
-    };
-@endphp
+@props(['title' => null])
 
 <!DOCTYPE html>
 <html lang="id" class="h-full">
@@ -19,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-full bg-ink-50 font-sans text-ink-900 antialiased">
-    <div class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex min-h-screen w-full flex-col px-4 py-8 sm:px-6 lg:px-8">
         <header class="flex items-center justify-between">
             <a href="{{ url('/') }}" class="flex items-center gap-3">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
@@ -36,8 +26,8 @@
             </span>
         </header>
 
-        <main class="flex flex-1 flex-col justify-center py-10">
-            <div class="mx-auto w-full {{ $width }}">
+        <main class="flex flex-1 flex-col py-10">
+            <div class="w-full">
                 {{ $slot }}
             </div>
         </main>

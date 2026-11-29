@@ -1,6 +1,6 @@
-<x-layouts.guest title="Daftar" max-width="sm">
+<x-layouts.guest title="Daftar">
     <x-card>
-        <div class="text-center">
+        <div>
             <x-badge color="brand">Registrasi</x-badge>
             <h1 class="mt-3 font-display text-2xl font-semibold">Daftar Akun Pemesan</h1>
             <p class="mt-1 text-sm text-ink-700">
@@ -60,9 +60,23 @@
                 Daftar
             </x-button>
         </form>
+
+        <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                <div class="w-full border-t border-ink-900/10"></div>
+            </div>
+            <div class="relative flex justify-center">
+                <span class="bg-white px-3 text-xs uppercase tracking-wide text-ink-700">atau</span>
+            </div>
+        </div>
+
+        <x-button variant="secondary" href="{{ route('auth.google.redirect') }}" class="w-full">
+            <x-google-icon />
+            Masuk dengan Google
+        </x-button>
     </x-card>
 
-    <p class="mt-4 text-center text-sm text-ink-700">
+    <p class="mt-4 text-sm text-ink-700">
         Sudah punya akun?
         <a href="{{ route('login') }}" class="font-semibold text-brand-700 hover:underline">Masuk</a>
     </p>

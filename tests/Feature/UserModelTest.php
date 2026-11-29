@@ -16,12 +16,20 @@ class UserModelTest extends TestCase
 
     public function test_users_table_has_expected_columns(): void
     {
-        foreach (['id', 'nama_lengkap', 'username', 'password', 'role', 'no_kontak', 'remember_token', 'created_at', 'updated_at'] as $column) {
+        foreach (['id', 'nama_lengkap', 'username', 'email', 'google_id', 'password', 'role', 'no_kontak', 'remember_token', 'created_at', 'updated_at'] as $column) {
             $this->assertTrue(Schema::hasColumn('users', $column), "Kolom {$column} tidak ada.");
         }
 
-        $this->assertFalse(Schema::hasColumn('users', 'email'));
         $this->assertFalse(Schema::hasColumn('users', 'name'));
+    }
+
+    public function test_email_and_google_id_are_unique(): void
+    {
+        User::factory()->create(['email' => 'siti@example.com', 'google_id' => 'google-123']);
+
+        $this->expectException(QueryException::class);
+
+        User::factory()->create(['email' => 'siti@example.com']);
     }
 
     public function test_factory_defaults_to_pemesan_role(): void

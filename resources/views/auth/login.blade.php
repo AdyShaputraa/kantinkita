@@ -1,6 +1,6 @@
-<x-layouts.guest title="Masuk" max-width="sm">
+<x-layouts.guest title="Masuk">
     <x-card>
-        <div class="text-center">
+        <div>
             <x-badge color="brand">Autentikasi</x-badge>
             <h1 class="mt-3 font-display text-2xl font-semibold">Masuk ke Kantin Kita</h1>
             <p class="mt-1 text-sm text-ink-700">Gunakan username dan kata sandi akun Anda.</p>
@@ -9,6 +9,10 @@
         @if (session('status'))
             <x-alert type="info" class="mt-4">{{ session('status') }}</x-alert>
         @endif
+
+        @error('google')
+            <x-alert type="error" class="mt-4">{{ $message }}</x-alert>
+        @enderror
 
         <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
             @csrf
@@ -47,20 +51,30 @@
             </x-button>
         </form>
 
-        <p class="mt-6 text-center text-xs text-ink-700">
+        <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                <div class="w-full border-t border-ink-900/10"></div>
+            </div>
+            <div class="relative flex justify-center">
+                <span class="bg-white px-3 text-xs uppercase tracking-wide text-ink-700">atau</span>
+            </div>
+        </div>
+
+        <x-button variant="secondary" href="{{ route('auth.google.redirect') }}" class="w-full">
+            <x-google-icon />
+            Masuk dengan Google
+        </x-button>
+
+        <p class="mt-6 text-xs text-ink-700">
             Akun demo: <span class="font-semibold">pemesan</span>,
             <span class="font-semibold">kasir</span>,
             <span class="font-semibold">dapur</span>
             &middot; kata sandi: <span class="font-semibold">password</span>
         </p>
 
-        <p class="mt-3 text-center text-sm text-ink-700">
+        <p class="mt-3 text-sm text-ink-700">
             Belum punya akun?
             <a href="{{ route('register') }}" class="font-semibold text-brand-700 hover:underline">Daftar</a>
         </p>
     </x-card>
-
-    <p class="mt-4 text-center text-sm text-ink-700">
-        <a href="{{ url('/') }}" class="font-semibold text-brand-700 hover:underline">Kembali ke beranda</a>
-    </p>
 </x-layouts.guest>

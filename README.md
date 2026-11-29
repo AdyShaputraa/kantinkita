@@ -22,10 +22,11 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Model pengguna | Role `pemesan`/`kasir`/`dapur`, username unik, password nullable untuk akun Google |
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
 | Registrasi | Pendaftaran akun pemesan mandiri; role selalu `pemesan` |
+| Login Google | Masuk/daftar memakai akun Google melalui Socialite; akun baru otomatis berperan `pemesan` |
 | Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
 | Health check | `GET /up` |
 
-Modul berikutnya (katalog, pesanan, pembayaran, laporan, login Google) sedang dikerjakan dan dilacak sebagai GitHub Issues.
+Modul berikutnya (katalog, pesanan, pembayaran, laporan) sedang dikerjakan dan dilacak sebagai GitHub Issues.
 
 ## Teknologi
 
@@ -150,9 +151,16 @@ Aplikasi berjalan di **http://127.0.0.1:8000**. Untuk pengembangan frontend, jal
 | `APP_PORT` | Port aplikasi pada Docker (default `80`) |
 | `FORWARD_DB_PORT` | Port MySQL dari host (default `3308`) |
 | `DB_*` | Koneksi database |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Kredensial login Google (opsional, belum aktif) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Kredensial OAuth Google; tanpa nilai ini tombol login Google akan gagal |
 
 Jangan commit file `.env`. Salin nilai yang dibutuhkan ke `.env.example` tanpa data rahasia.
+
+### Login Google
+
+1. Buat OAuth client tipe *Web application* di Google Cloud Console.
+2. Tambahkan redirect URI `http://localhost/auth/google/callback` (sesuaikan `APP_URL` dan port).
+3. Isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, dan `GOOGLE_REDIRECT_URI` di `.env`, lalu jalankan `php artisan config:clear`.
+4. Akun hasil login Google selalu berperan `pemesan` dan tidak memiliki password. Akun `kasir`/`dapur` tetap memakai username dan password.
 
 ## Pengujian
 

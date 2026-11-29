@@ -86,7 +86,7 @@
             </div>
         </header>
 
-        <main id="main-content" class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main-content" class="w-full px-4 py-6 sm:px-6 lg:px-8">
             @if (session('success'))
                 <x-alert type="success" class="mb-4">{{ session('success') }}</x-alert>
             @endif
