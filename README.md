@@ -100,7 +100,7 @@ Jika port 80 atau 3308 sudah dipakai, ubah `APP_PORT` / `FORWARD_DB_PORT` di `.e
 
 ## Akun Demo
 
-Dibuat oleh `php artisan migrate --seed` (Docker) atau `php artisan db:seed` (tanpa Docker).
+Dibuat oleh `php artisan migrate --seed` atau `php artisan db:seed`, baik pada instalasi Docker maupun native.
 
 | Peran | Username | Password | Halaman awal |
 |---|---|---|---|
@@ -115,19 +115,49 @@ Seeder yang sama juga mengisi 50 menu contoh lintas kategori, termasuk menu deng
 
 ## Instalasi tanpa Docker
 
-Prasyarat:
+Bagian ini untuk menjalankan aplikasi langsung di host, tanpa Docker. Langkahnya sama untuk Windows, macOS, dan Linux; yang berbeda hanya cara memasang prasyarat. CI proyek juga menjalankan PHP dan MySQL langsung di runner, tanpa Docker.
 
-- PHP 8.3 atau lebih baru (disarankan 8.4) dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, dan `fileinfo`
-- Composer 2
-- MySQL 8.4
-- Node.js 20.19+ atau 22.12+
+### Prasyarat
+
+| Kebutuhan | Keterangan |
+|---|---|
+| PHP | **8.4.1 atau lebih baru** (wajib). `composer.json` mensyaratkan `^8.4`, dan PHPUnit 13 mensyaratkan minimal 8.4.1. |
+| Ekstensi PHP | `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`, `bcmath`, `curl`, dan `zip`. |
+| Composer | Versi 2. |
+| Database | MySQL 8.4 (disarankan, sama dengan CI) atau MariaDB 10.4+. |
+| Node.js | 20.19+ atau 22.12+. |
+| Git | Versi terbaru. |
+
+Cek versi yang terpasang:
 
 ```bash
+php -v
+php -m
+composer --version
+node -v
+mysql --version
+```
+
+Cara mendapatkan prasyarat (contoh umum):
+
+- **Windows**: Laragon dengan PHP 8.4 dan MySQL, atau installer PHP dari php.net. Pastikan `php` ada di `PATH`.
+- **macOS**: Homebrew untuk PHP 8.4 dan MySQL.
+- **Linux**: paket PHP 8.4 dan MySQL/MariaDB dari repositori distro atau repositori pihak ketiga yang tepercaya.
+
+Jika `php -m` tidak menampilkan `pdo_mysql`, aktifkan ekstensi tersebut di `php.ini` lalu restart terminal.
+
+### 1. Clone dan pasang dependensi
+
+```bash
+git clone https://github.com/AdyShaputraa/kantinkita.git
+cd kantin-kita
 composer install
 cp .env.example .env
 ```
 
-Sesuaikan `.env`:
+Windows PowerShell: ganti `cp` dengan `copy .env.example .env`.
+
+### 2. Konfigurasi `.env`
 
 ```dotenv
 APP_URL=http://127.0.0.1:8000
@@ -140,23 +170,77 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Buat database:
+- `DB_USERNAME`/`DB_PASSWORD` mengikuti akun MySQL Anda. Jika bukan `root`, pastikan akun tersebut punya akses ke database aplikasi dan database test.
+- `DB_HOST` harus `127.0.0.1` atau `localhost`, bukan `mysql` (nilai itu hanya untuk Docker).
+- Untuk login Google, sesuaikan `GOOGLE_REDIRECT_URI` dengan `APP_URL`, misalnya `http://127.0.0.1:8000/auth/google/callback`.
 
-```sql
-CREATE DATABASE kantin_kita CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-Lanjutkan:
+Buat application key:
 
 ```bash
 php artisan key:generate
+```
+
+### 3. Siapkan database
+
+Test memakai database terpisah bernama `testing`, jadi buat **dua** database:
+
+```sql
+CREATE DATABASE kantin_kita CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Lewat CLI:
+
+```bash
+mysql -u root -p -e "CREATE DATABASE kantin_kita CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+Bisa juga memakai phpMyAdmin, HeidiSQL, DBeaver, atau GUI lain. Jika akun MySQL bukan `root`, berikan akses ke kedua database tersebut.
+
+### 4. Migrasi dan isi data demo
+
+```bash
 php artisan migrate --seed
+```
+
+### 5. Build aset frontend
+
+```bash
 npm install
 npm run build
+```
+
+### 6. Jalankan aplikasi
+
+```bash
 php artisan serve
 ```
 
-Aplikasi berjalan di **http://127.0.0.1:8000**. Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
+Aplikasi berjalan di **http://127.0.0.1:8000**. Untuk pengembangan frontend dengan hot reload, jalankan `npm run dev` di terminal terpisah.
+
+### 7. Verifikasi
+
+```bash
+php artisan test
+php vendor/bin/pint --test
+php vendor/bin/phpstan analyse
+```
+
+`php artisan test` memakai database `testing`, bukan `kantin_kita`. Kredensial database diambil dari `.env`; pastikan database `testing` sudah dibuat.
+
+### Troubleshooting
+
+| Gejala | Solusi |
+|---|---|
+| `composer install` gagal karena versi PHP | Upgrade PHP ke 8.4.1+ lalu jalankan ulang. |
+| `could not find driver` | Aktifkan `pdo_mysql` di `php.ini`, restart terminal. |
+| `Unknown database 'testing'` | Buat database `testing` seperti langkah 3. |
+| `SQLSTATE[HY000] [2002]` atau host `mysql` tidak ditemukan | Ubah `DB_HOST` di `.env` menjadi `127.0.0.1`. |
+| `Access denied for user` | Periksa `DB_USERNAME`/`DB_PASSWORD`, dan pastikan user punya akses ke `kantin_kita` dan `testing`. |
+| Perubahan `.env` tidak terbaca | Jalankan `php artisan config:clear`. |
+| Test memakai database yang salah | Pastikan `DB_DATABASE=testing` masih ada di `phpunit.xml`. |
+
+**Catatan database:** CI memakai MySQL 8.4. MariaDB biasanya kompatibel dengan skema proyek ini, tetapi perbedaan kecil bisa muncul; hasil CI tetap menjadi acuan. SQLite bukan jalur default karena test dan CI menggunakan MySQL.
 
 ## Konfigurasi Penting
 
