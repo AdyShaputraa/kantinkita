@@ -45,14 +45,19 @@
         <x-badge color="neutral">Alpine.js 3</x-badge>
     </div>
 
-    <div class="mt-8 text-center">
-        <x-button :href="url('/styleguide')" variant="secondary" size="sm">
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <x-button :href="route('login')">
+            <x-heroicon-o-arrow-right-on-rectangle class="h-4 w-4" />
+            Masuk
+        </x-button>
+
+        <x-button :href="url('/styleguide')" variant="secondary">
             <x-heroicon-o-swatch class="h-4 w-4" />
             Lihat komponen UI
         </x-button>
-
-        <p class="mt-3 text-xs text-ink-700">
-            Halaman ini masih tahap fondasi; autentikasi dan katalog tersedia pada tahap berikutnya.
-        </p>
     </div>
+
+    <p class="mt-4 text-center text-xs text-ink-700">
+        Akun demo: <span class="font-semibold">pemesan</span> / <span class="font-semibold">password</span>
+    </p>
 </x-layouts.guest>
