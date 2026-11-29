@@ -17,12 +17,12 @@ class MenuItemSeederTest extends TestCase
     {
         $this->seed(MenuItemSeeder::class);
 
-        $this->assertSame(12, MenuItem::count());
-        $this->assertSame(5, MenuItem::where('kategori', MenuCategory::MakananUtama->value)->count());
-        $this->assertSame(4, MenuItem::where('kategori', MenuCategory::Camilan->value)->count());
-        $this->assertSame(3, MenuItem::where('kategori', MenuCategory::Minuman->value)->count());
-        $this->assertSame(2, MenuItem::where('stok', 0)->count());
-        $this->assertSame(1, MenuItem::where('aktif', false)->count());
+        $this->assertSame(50, MenuItem::count());
+        $this->assertSame(20, MenuItem::where('kategori', MenuCategory::MakananUtama->value)->count());
+        $this->assertSame(15, MenuItem::where('kategori', MenuCategory::Camilan->value)->count());
+        $this->assertSame(15, MenuItem::where('kategori', MenuCategory::Minuman->value)->count());
+        $this->assertSame(6, MenuItem::where('stok', 0)->count());
+        $this->assertSame(4, MenuItem::where('aktif', false)->count());
     }
 
     public function test_menu_seeder_is_idempotent(): void
@@ -30,8 +30,8 @@ class MenuItemSeederTest extends TestCase
         $this->seed(MenuItemSeeder::class);
         $this->seed(MenuItemSeeder::class);
 
-        $this->assertSame(12, MenuItem::count());
-        $this->assertSame(12, MenuItem::distinct()->count('nama_menu'));
+        $this->assertSame(50, MenuItem::count());
+        $this->assertSame(50, MenuItem::distinct()->count('nama_menu'));
     }
 
     public function test_seeded_menus_produce_correct_badges(): void
@@ -67,7 +67,7 @@ class MenuItemSeederTest extends TestCase
         $this->seed();
 
         $this->assertSame(4, User::count());
-        $this->assertSame(12, MenuItem::count());
+        $this->assertSame(50, MenuItem::count());
         $this->assertDatabaseHas('users', ['username' => 'admin', 'role' => 'admin']);
         $this->assertDatabaseHas('menu_items', ['nama_menu' => 'Nasi Goreng Ayam', 'kategori' => 'makanan_utama']);
     }

@@ -52,6 +52,6 @@ class CatalogVisibilityTest extends TestCase
 
         $this->assertTrue($catalog->contains('Nasi Goreng Ayam'));
         $this->assertFalse($catalog->contains('Kopi Hitam'));
-        $this->assertCount(11, $catalog);
+        $this->assertCount(46, $catalog);
     }
 }
