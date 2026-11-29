@@ -1,6 +1,6 @@
 @props(['items' => []])
 
-<nav class="space-y-1" aria-label="Navigasi utama">
+<nav class="space-y-1" aria-label="{{ __('Navigasi utama') }}">
     @forelse ($items as $item)
         <a
             href="{{ url($item['path']) }}"
@@ -15,6 +15,6 @@
             {{ $item['label'] }}
         </a>
     @empty
-        <p class="px-3 py-2 text-sm text-ink-700">Belum ada menu untuk peran ini.</p>
+        <p class="px-3 py-2 text-sm text-ink-700">{{ __('Belum ada menu untuk peran ini.') }}</p>
     @endforelse
 </nav>

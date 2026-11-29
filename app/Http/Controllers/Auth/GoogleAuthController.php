@@ -120,6 +120,6 @@ class GoogleAuthController extends Controller
     {
         return redirect()
             ->route('login')
-            ->withErrors(['google' => 'Masuk dengan Google gagal. Silakan coba lagi atau masuk dengan username dan kata sandi.']);
+            ->withErrors(['google' => __('Masuk dengan Google gagal. Silakan coba lagi atau masuk dengan username dan kata sandi.')]);
     }
 }

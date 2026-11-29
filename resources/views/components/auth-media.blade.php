@@ -1,6 +1,6 @@
 @props([
-    'title' => 'Pesan lebih dulu, ambil saat pesanan siap.',
-    'description' => 'Pesanan, stok, dan status tercatat rapi dari pemesan sampai dapur.',
+    'title' => __('Pesan lebih dulu, ambil saat pesanan siap.'),
+    'description' => __('Pesanan, stok, dan status tercatat rapi dari pemesan sampai dapur.'),
 ])
 
 <div class="relative h-full min-h-[32rem] overflow-hidden bg-black">
@@ -14,7 +14,7 @@
 
     <div class="relative flex h-full flex-col justify-end p-10 xl:p-12">
         <div class="max-w-sm">
-            <p class="text-sm font-semibold text-brand-300">Kantin kampus</p>
+            <p class="text-sm font-semibold text-brand-300">{{ __('Kantin Kampus') }}</p>
             <h2 class="mt-3 font-display text-3xl font-semibold leading-tight text-white xl:text-4xl">
                 {{ $title }}
             </h2>
@@ -24,7 +24,7 @@
         </div>
 
         <p class="mt-8 text-xs leading-relaxed text-white/70">
-            Foto:
+            {{ __('Foto:') }}
             <a
                 href="https://commons.wikimedia.org/wiki/File:Nasi_Campur_dengan_Lauk_beraneka_Ragam.jpg"
                 class="underline decoration-white/30 underline-offset-2 hover:text-white"

@@ -1,12 +1,12 @@
-<x-layouts.guest title="Masuk">
+<x-layouts.guest :title="__('Masuk')">
     <x-slot:media>
         <x-auth-media />
     </x-slot:media>
 
     <div>
-        <h1 class="font-display text-2xl font-semibold leading-tight sm:text-3xl">Masuk ke Kantin Kita</h1>
+        <h1 class="font-display text-2xl font-semibold leading-tight sm:text-3xl">{{ __('Masuk ke Kantin Kita') }}</h1>
         <p class="mt-3 text-sm leading-relaxed text-ink-700">
-            Gunakan username dan kata sandi akun Anda.
+            {{ __('Gunakan username dan kata sandi akun Anda.') }}
         </p>
     </div>
 
@@ -22,20 +22,20 @@
         @csrf
 
         <x-input
-            label="Username"
+            :label="__('Username')"
             name="username"
             autocomplete="username"
-            placeholder="Masukkan username"
+            :placeholder="__('Masukkan username')"
             required
             autofocus
         />
 
         <x-input
-            label="Kata sandi"
+            :label="__('Kata sandi')"
             name="password"
             type="password"
             autocomplete="current-password"
-            placeholder="Masukkan kata sandi"
+            :placeholder="__('Masukkan kata sandi')"
             required
         />
 
@@ -46,12 +46,12 @@
                 value="1"
                 class="h-4 w-4 rounded border-ink-900/20 text-brand-600 focus:ring-brand-500"
             >
-            Ingat saya
+            {{ __('Ingat saya') }}
         </label>
 
         <x-button type="submit" class="w-full">
             <x-heroicon-o-arrow-right-on-rectangle class="h-4 w-4" />
-            Masuk
+            {{ __('Masuk') }}
         </x-button>
     </form>
 
@@ -60,27 +60,27 @@
             <div class="w-full border-t border-ink-900/10"></div>
         </div>
         <div class="relative flex justify-center">
-            <span class="bg-surface px-3 text-xs text-ink-700">atau</span>
+            <span class="bg-surface px-3 text-xs text-ink-700">{{ __('atau') }}</span>
         </div>
     </div>
 
     <x-button variant="secondary" href="{{ route('auth.google.redirect') }}" class="w-full">
         <x-google-icon />
-        Masuk dengan Google
+        {{ __('Masuk dengan Google') }}
     </x-button>
 
     <div class="mt-6 rounded-lg border border-ink-900/10 bg-ink-50 px-4 py-3">
-        <p class="text-xs font-semibold text-ink-900">Akun demo</p>
+        <p class="text-xs font-semibold text-ink-900">{{ __('Akun demo') }}</p>
         <p class="mt-1 text-xs leading-relaxed text-ink-700">
             <span class="font-semibold">pemesan</span>,
             <span class="font-semibold">kasir</span>,
             <span class="font-semibold">dapur</span>
-            &middot; kata sandi: <span class="font-semibold">password</span>
+            &middot; {{ __('kata sandi:') }} <span class="font-semibold">password</span>
         </p>
     </div>
 
     <p class="mt-5 text-sm text-ink-700 text-center">
-        Belum punya akun?
-        <a href="{{ route('register') }}" class="font-semibold text-link hover:underline">Daftar</a>
+        {{ __('Belum punya akun?') }}
+        <a href="{{ route('register') }}" class="font-semibold text-link hover:underline">{{ __('Daftar') }}</a>
     </p>
 </x-layouts.guest>

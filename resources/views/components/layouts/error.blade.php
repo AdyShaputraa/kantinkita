@@ -1,7 +1,7 @@
-@props(['title' => 'Terjadi kesalahan', 'code' => null])
+@props(['title' => __('Terjadi kesalahan'), 'code' => null])
 
 <!DOCTYPE html>
-<html lang="id" class="h-full">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,7 @@
 
             <x-button href="{{ url('/') }}" class="mt-6">
                 <x-heroicon-o-home class="h-4 w-4" />
-                Kembali ke beranda
+                {{ __('Kembali ke beranda') }}
             </x-button>
         </div>
     </main>

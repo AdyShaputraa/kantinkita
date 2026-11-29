@@ -12,7 +12,7 @@
 <ol {{ $attributes->merge(['class' => 'relative space-y-5 border-s border-ink-900/10 ps-5']) }}>
     @forelse ($items as $item)
         <li class="relative">
-            <span class="absolute -start-[1.625rem] top-1 h-3 w-3 rounded-full ring-4 ring-white {{ $dots[$item['state'] ?? 'pending'] ?? $dots['pending'] }}"></span>
+            <span class="absolute -start-[1.625rem] top-1 h-3 w-3 rounded-full ring-4 ring-surface {{ $dots[$item['state'] ?? 'pending'] ?? $dots['pending'] }}"></span>
 
             <p class="text-sm font-semibold text-ink-900">{{ $item['label'] }}</p>
 
@@ -24,6 +24,6 @@
             </p>
         </li>
     @empty
-        <li class="text-sm text-ink-700">Belum ada riwayat.</li>
+        <li class="text-sm text-ink-700">{{ __('Belum ada riwayat.') }}</li>
     @endforelse
 </ol>

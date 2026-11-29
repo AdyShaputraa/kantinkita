@@ -31,7 +31,7 @@
                 type="button"
                 class="rounded-lg p-1 text-ink-700 transition hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 x-on:click="open = false"
-                aria-label="Tutup"
+                aria-label="{{ __('Tutup') }}"
             >
                 <x-heroicon-o-x-mark class="h-5 w-5" />
             </button>

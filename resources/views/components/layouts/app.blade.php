@@ -9,7 +9,7 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="id" class="h-full">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +20,7 @@
 </head>
 <body class="h-full overflow-x-hidden bg-ink-50 font-sans text-ink-900 antialiased" x-data="{ sidebarOpen: false }">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow">
-        Lewati ke konten
+        {{ __('Lewati ke konten') }}
     </a>
 
     <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink-900/10 bg-surface lg:block">
@@ -35,7 +35,7 @@
                 type="button"
                 class="absolute right-3 top-3 rounded-lg p-1.5 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 x-on:click="sidebarOpen = false"
-                aria-label="Tutup navigasi"
+                aria-label="{{ __('Tutup navigasi') }}"
             >
                 <x-heroicon-o-x-mark class="h-5 w-5" />
             </button>
@@ -51,7 +51,7 @@
                     type="button"
                     class="-ml-1 rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
                     x-on:click="sidebarOpen = true"
-                    aria-label="Buka navigasi"
+                    aria-label="{{ __('Buka navigasi') }}"
                 >
                     <x-heroicon-o-bars-3 class="h-6 w-6" />
                 </button>
@@ -62,6 +62,7 @@
 
                 <div class="flex items-center gap-3">
                     <x-theme-switcher />
+                    <x-language-switcher />
 
                     <div class="hidden text-right sm:block">
                         <p class="text-sm font-semibold leading-tight text-ink-900">{{ $displayName }}</p>
@@ -78,8 +79,8 @@
                             <button
                                 type="submit"
                                 class="rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                                aria-label="Keluar"
-                                title="Keluar"
+                                aria-label="{{ __('Keluar') }}"
+                                title="{{ __('Keluar') }}"
                             >
                                 <x-heroicon-o-arrow-right-on-rectangle class="h-5 w-5" />
                             </button>

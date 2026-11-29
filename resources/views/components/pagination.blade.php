@@ -5,7 +5,7 @@
         @if ($paginator->hasPages())
             {{ $paginator->links() }}
         @else
-            <p class="text-xs text-ink-700">Halaman 1 dari 1</p>
+            <p class="text-xs text-ink-700">{{ __('Halaman 1 dari 1') }}</p>
         @endif
     </div>
 @endif

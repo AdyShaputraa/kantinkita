@@ -11,9 +11,9 @@ enum MenuCategory: string
     public function label(): string
     {
         return match ($this) {
-            self::MakananUtama => 'Makanan Utama',
-            self::Camilan => 'Camilan',
-            self::Minuman => 'Minuman',
+            self::MakananUtama => __('Makanan Utama'),
+            self::Camilan => __('Camilan'),
+            self::Minuman => __('Minuman'),
         };
     }
 }

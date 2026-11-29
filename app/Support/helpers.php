@@ -10,7 +10,13 @@ if (! function_exists('rupiah')) {
      */
     function rupiah(int|float|string|null $amount): string
     {
-        return 'Rp'.number_format((float) ($amount ?? 0), 0, ',', '.');
+        $value = (float) ($amount ?? 0);
+
+        if (app()->getLocale() === 'en') {
+            return 'IDR '.number_format($value, 0, '.', ',');
+        }
+
+        return 'Rp'.number_format($value, 0, ',', '.');
     }
 }
 
@@ -27,7 +33,7 @@ if (! function_exists('local_time')) {
 
         return $date
             ->setTimezone(config('app.display_timezone', 'Asia/Jakarta'))
-            ->locale('id')
+            ->locale(app()->getLocale())
             ->translatedFormat($format);
     }
 }

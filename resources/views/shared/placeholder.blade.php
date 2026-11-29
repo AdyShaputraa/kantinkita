@@ -5,7 +5,7 @@
             <p class="mt-1 text-sm text-ink-700">{{ $description }}</p>
         </div>
 
-        <x-card title="Modul dalam pengerjaan" :description="$note">
+        <x-card :title="__('Modul dalam pengerjaan')" :description="$note">
             <x-empty-state
                 :icon="$icon"
                 :title="$heading"

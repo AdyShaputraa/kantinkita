@@ -30,13 +30,13 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nama_lengkap.required' => 'Nama lengkap wajib diisi.',
-            'username.required' => 'Username wajib diisi.',
-            'username.alpha_dash' => 'Username hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.',
-            'username.unique' => 'Username sudah digunakan.',
-            'password.required' => 'Kata sandi wajib diisi.',
-            'password.min' => 'Kata sandi minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+            'nama_lengkap.required' => __('Nama lengkap wajib diisi.'),
+            'username.required' => __('Username wajib diisi.'),
+            'username.alpha_dash' => __('Username hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.'),
+            'username.unique' => __('Username sudah digunakan.'),
+            'password.required' => __('Kata sandi wajib diisi.'),
+            'password.min' => __('Kata sandi minimal 8 karakter.'),
+            'password.confirmed' => __('Konfirmasi kata sandi tidak cocok.'),
         ];
     }
 }

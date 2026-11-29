@@ -13,17 +13,17 @@ final class Navigation
     {
         return match ($role) {
             'pemesan' => [
-                ['label' => 'Katalog Menu', 'path' => '/katalog', 'icon' => 'heroicon-o-book-open', 'active' => 'katalog*'],
-                ['label' => 'Pesanan Saya', 'path' => '/pesanan-saya', 'icon' => 'heroicon-o-clipboard-document-list', 'active' => 'pesanan-saya*'],
+                ['label' => __('Katalog Menu'), 'path' => '/katalog', 'icon' => 'heroicon-o-book-open', 'active' => 'katalog*'],
+                ['label' => __('Pesanan Saya'), 'path' => '/pesanan-saya', 'icon' => 'heroicon-o-clipboard-document-list', 'active' => 'pesanan-saya*'],
             ],
             'kasir' => [
-                ['label' => 'Dashboard', 'path' => '/kasir/dashboard', 'icon' => 'heroicon-o-home', 'active' => 'kasir/dashboard*'],
-                ['label' => 'Menu & Stok', 'path' => '/kasir/menus', 'icon' => 'heroicon-o-squares-2x2', 'active' => 'kasir/menus*'],
-                ['label' => 'Antrean Pesanan', 'path' => '/kasir/orders', 'icon' => 'heroicon-o-queue-list', 'active' => 'kasir/orders*'],
-                ['label' => 'Laporan Penjualan', 'path' => '/kasir/reports', 'icon' => 'heroicon-o-chart-bar', 'active' => 'kasir/reports*'],
+                ['label' => __('Dashboard'), 'path' => '/kasir/dashboard', 'icon' => 'heroicon-o-home', 'active' => 'kasir/dashboard*'],
+                ['label' => __('Menu & Stok'), 'path' => '/kasir/menus', 'icon' => 'heroicon-o-squares-2x2', 'active' => 'kasir/menus*'],
+                ['label' => __('Antrean Pesanan'), 'path' => '/kasir/orders', 'icon' => 'heroicon-o-queue-list', 'active' => 'kasir/orders*'],
+                ['label' => __('Laporan Penjualan'), 'path' => '/kasir/reports', 'icon' => 'heroicon-o-chart-bar', 'active' => 'kasir/reports*'],
             ],
             'dapur' => [
-                ['label' => 'Antrean Dapur', 'path' => '/dapur/queue', 'icon' => 'heroicon-o-fire', 'active' => 'dapur/*'],
+                ['label' => __('Antrean Dapur'), 'path' => '/dapur/queue', 'icon' => 'heroicon-o-fire', 'active' => 'dapur/*'],
             ],
             default => [],
         };
@@ -32,10 +32,10 @@ final class Navigation
     public static function label(?string $role): string
     {
         return match ($role) {
-            'pemesan' => 'Pemesan',
-            'kasir' => 'Kasir',
-            'dapur' => 'Dapur',
-            default => 'Tamu',
+            'pemesan' => __('Pemesan'),
+            'kasir' => __('Kasir'),
+            'dapur' => __('Dapur'),
+            default => __('Tamu'),
         };
     }
 }
