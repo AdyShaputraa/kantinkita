@@ -33,18 +33,18 @@ class StoreMenuRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nama_menu.required' => 'Nama menu wajib diisi.',
-            'nama_menu.max' => 'Nama menu maksimal 100 karakter.',
-            'kategori.required' => 'Kategori wajib dipilih.',
-            'kategori.enum' => 'Kategori tidak valid.',
-            'harga.required' => 'Harga wajib diisi.',
-            'harga.numeric' => 'Harga harus berupa angka.',
-            'harga.gt' => 'Harga harus lebih dari 0.',
-            'harga.max' => 'Harga terlalu besar.',
-            'stok.required' => 'Stok wajib diisi.',
-            'stok.integer' => 'Stok harus berupa bilangan bulat.',
-            'stok.min' => 'Stok tidak boleh negatif.',
-            'aktif.boolean' => 'Status aktif tidak valid.',
+            'nama_menu.required' => __('Nama menu wajib diisi.'),
+            'nama_menu.max' => __('Nama menu maksimal 100 karakter.'),
+            'kategori.required' => __('Kategori wajib dipilih.'),
+            'kategori.enum' => __('Kategori tidak valid.'),
+            'harga.required' => __('Harga wajib diisi.'),
+            'harga.numeric' => __('Harga harus berupa angka.'),
+            'harga.gt' => __('Harga harus lebih dari 0.'),
+            'harga.max' => __('Harga terlalu besar.'),
+            'stok.required' => __('Stok wajib diisi.'),
+            'stok.integer' => __('Stok harus berupa bilangan bulat.'),
+            'stok.min' => __('Stok tidak boleh negatif.'),
+            'aktif.boolean' => __('Status aktif tidak valid.'),
         ];
     }
 }

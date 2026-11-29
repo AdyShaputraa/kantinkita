@@ -61,11 +61,17 @@ class AuthController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
+        $locale = $request->session()->get('locale');
+
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('status', 'Anda telah keluar.');
+        if (is_string($locale)) {
+            $request->session()->put('locale', $locale);
+        }
+
+        return redirect()->route('login')->with('status', __('Anda telah keluar.'));
     }
 }

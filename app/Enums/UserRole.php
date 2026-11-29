@@ -11,9 +11,9 @@ enum UserRole: string
     public function label(): string
     {
         return match ($this) {
-            self::Pemesan => 'Pemesan',
-            self::Kasir => 'Kasir',
-            self::Dapur => 'Dapur',
+            self::Pemesan => __('Pemesan'),
+            self::Kasir => __('Kasir'),
+            self::Dapur => __('Dapur'),
         };
     }
 }

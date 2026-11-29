@@ -1,7 +1,7 @@
 @props(['title' => null, 'mediaFirst' => false])
 
 <!DOCTYPE html>
-<html lang="id" class="h-full">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,13 +14,17 @@
         <div class="flex min-h-screen flex-col bg-ink-100 px-5 py-8 sm:px-8 lg:col-span-3 lg:px-12 xl:px-20 {{ $mediaFirst ? 'lg:order-2' : '' }}">
             <main class="flex flex-1 items-center justify-center py-5">
                 <div class="w-full max-w-md">
+                    <div class="mb-3 flex justify-end">
+                        <x-language-switcher compact />
+                    </div>
+
                     <a href="{{ url('/') }}" class="mx-auto flex w-fit items-center gap-3">
                         <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
                             <x-heroicon-o-shopping-bag class="h-5 w-5" />
                         </span>
                         <span class="leading-tight">
-                            <span class="block font-display text-lg font-semibold">Kantin Kita</span>
-                            <span class="block text-xs text-ink-700">Kantin Kampus</span>
+                            <span class="block font-display text-lg font-semibold">{{ __('Kantin Kita') }}</span>
+                            <span class="block text-xs text-ink-700">{{ __('Kantin Kampus') }}</span>
                         </span>
                     </a>
 

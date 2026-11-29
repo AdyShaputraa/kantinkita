@@ -4,19 +4,19 @@
         ->all();
 @endphp
 
-<x-layouts.app title="Menu & Stok">
+<x-layouts.app :title="__('Menu & Stok')">
     <div class="space-y-6">
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-                <h1 class="font-display text-2xl font-semibold">Menu & Stok</h1>
+                <h1 class="font-display text-2xl font-semibold">{{ __('Menu & Stok') }}</h1>
                 <p class="mt-1 text-sm text-ink-700">
-                    Kelola nama, kategori, harga, stok, dan status tampil menu.
+                    {{ __('Kelola nama, kategori, harga, stok, dan status tampil menu.') }}
                 </p>
             </div>
 
             <x-button href="{{ route('kasir.menus.create') }}">
                 <x-heroicon-o-plus class="h-4 w-4" />
-                Tambah Menu
+                {{ __('Tambah Menu') }}
             </x-button>
         </div>
 
@@ -31,33 +31,33 @@
                 class="grid gap-4 border-b border-ink-900/10 p-5 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_13rem_11rem_auto] xl:items-end"
             >
                 <x-input
-                    label="Cari menu"
+                    :label="__('Cari menu')"
                     name="q"
                     :value="$search"
-                    placeholder="Nama menu"
+                    :placeholder="__('Nama menu')"
                 />
 
                 <x-select
-                    label="Kategori"
+                    :label="__('Kategori')"
                     name="kategori"
                     :options="$categoryOptions"
                     :selected="$selectedCategory"
-                    placeholder="Semua kategori"
+                    :placeholder="__('Semua kategori')"
                 />
 
                 <x-select
-                    label="Status"
+                    :label="__('Status')"
                     name="status"
-                    :options="['aktif' => 'Aktif', 'nonaktif' => 'Nonaktif']"
+                    :options="['aktif' => __('Aktif'), 'nonaktif' => __('Nonaktif')]"
                     :selected="$selectedStatus"
-                    placeholder="Semua status"
+                    :placeholder="__('Semua status')"
                 />
 
                 <div class="flex flex-wrap gap-2">
-                    <x-button type="submit" variant="secondary">Terapkan</x-button>
+                    <x-button type="submit" variant="secondary">{{ __('Terapkan') }}</x-button>
 
                     @if ($hasFilters)
-                        <x-button href="{{ route('kasir.menus.index') }}" variant="ghost">Reset</x-button>
+                        <x-button href="{{ route('kasir.menus.index') }}" variant="ghost">{{ __('Reset') }}</x-button>
                     @endif
                 </div>
             </form>
@@ -66,13 +66,13 @@
                 <div class="p-5">
                     <x-empty-state
                         icon="heroicon-o-squares-2x2"
-                        title="Menu tidak ditemukan"
-                        description="Ubah filter atau tambahkan menu baru untuk mulai mengisi katalog."
+                        :title="__('Menu tidak ditemukan')"
+                        :description="__('Ubah filter atau tambahkan menu baru untuk mulai mengisi katalog.')"
                     >
                         <x-slot:action>
                             <x-button href="{{ route('kasir.menus.create') }}" size="sm">
                                 <x-heroicon-o-plus class="h-4 w-4" />
-                                Tambah Menu
+                                {{ __('Tambah Menu') }}
                             </x-button>
                         </x-slot:action>
                     </x-empty-state>
@@ -91,7 +91,7 @@
 
                             <dl class="text-sm">
                                 <div>
-                                    <dt class="text-xs text-ink-700">Harga</dt>
+                                    <dt class="text-xs text-ink-700">{{ __('Harga') }}</dt>
                                     <dd class="mt-0.5 font-medium text-ink-900">{{ rupiah($menu->harga) }}</dd>
                                 </div>
                             </dl>
@@ -105,7 +105,7 @@
                                     variant="ghost"
                                     class="flex-1"
                                 >
-                                    Ubah
+                                    {{ __('Ubah') }}
                                 </x-button>
 
                                 <form method="POST" action="{{ route('kasir.menus.status', $menu) }}" class="flex-1">
@@ -118,7 +118,7 @@
                                         :variant="$menu->aktif ? 'secondary' : 'primary'"
                                         class="w-full"
                                     >
-                                        {{ $menu->aktif ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        {{ $menu->aktif ? __('Nonaktifkan') : __('Aktifkan') }}
                                     </x-button>
                                 </form>
                             </div>
@@ -130,11 +130,11 @@
                     <table class="min-w-full divide-y divide-ink-900/10 text-sm">
                         <thead class="bg-ink-50 text-left text-xs font-semibold text-ink-700">
                             <tr>
-                                <th scope="col" class="px-5 py-3">Menu</th>
-                                <th scope="col" class="px-5 py-3">Harga</th>
-                                <th scope="col" class="px-5 py-3">Stok</th>
-                                <th scope="col" class="px-5 py-3">Status</th>
-                                <th scope="col" class="px-5 py-3 text-right">Aksi</th>
+                                <th scope="col" class="px-5 py-3">{{ __('Menu') }}</th>
+                                <th scope="col" class="px-5 py-3">{{ __('Harga') }}</th>
+                                <th scope="col" class="px-5 py-3">{{ __('Stok') }}</th>
+                                <th scope="col" class="px-5 py-3">{{ __('Status') }}</th>
+                                <th scope="col" class="px-5 py-3 text-right">{{ __('Aksi') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-ink-900/10">
@@ -158,7 +158,7 @@
                                                 size="sm"
                                                 variant="ghost"
                                             >
-                                                Ubah
+                                                {{ __('Ubah') }}
                                             </x-button>
 
                                             <form method="POST" action="{{ route('kasir.menus.status', $menu) }}">
@@ -170,7 +170,7 @@
                                                     size="sm"
                                                     :variant="$menu->aktif ? 'secondary' : 'primary'"
                                                 >
-                                                    {{ $menu->aktif ? 'Nonaktifkan' : 'Aktifkan' }}
+                                                    {{ $menu->aktif ? __('Nonaktifkan') : __('Aktifkan') }}
                                                 </x-button>
                                             </form>
                                         </div>
@@ -183,7 +183,7 @@
 
                 <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink-900/10 px-5 py-4">
                     <p class="text-xs text-ink-700">
-                        Menampilkan {{ $menus->firstItem() }}-{{ $menus->lastItem() }} dari {{ $menus->total() }} menu
+                        {{ __('Menampilkan :first-:last dari :total menu', ['first' => $menus->firstItem(), 'last' => $menus->lastItem(), 'total' => $menus->total()]) }}
                     </p>
 
                     <x-pagination :paginator="$menus" always />

@@ -18,26 +18,26 @@
     @endif
 
     <x-input
-        label="Nama menu"
+        :label="__('Nama menu')"
         name="nama_menu"
         :value="$menu->nama_menu ?? null"
-        placeholder="Contoh: Nasi Goreng Ayam"
+        :placeholder="__('Contoh: Nasi Goreng Ayam')"
         required
         autofocus
     />
 
     <div class="grid gap-5 sm:grid-cols-3">
         <x-select
-            label="Kategori"
+            :label="__('Kategori')"
             name="kategori"
             :options="$categoryOptions"
             :selected="$selectedCategory"
-            placeholder="Pilih kategori"
+            :placeholder="__('Pilih kategori')"
             required
         />
 
         <x-input
-            label="Harga (Rp)"
+            :label="__('Harga (Rp)')"
             name="harga"
             type="number"
             min="1"
@@ -48,13 +48,13 @@
         />
 
         <x-input
-            label="Stok"
+            :label="__('Stok')"
             name="stok"
             type="number"
             min="0"
             step="1"
             :value="$menu->stok ?? 0"
-            hint="Jumlah porsi yang tersedia."
+            :hint="__('Jumlah porsi yang tersedia.')"
             required
         />
     </div>
@@ -69,18 +69,18 @@
             @checked(old('aktif', $menu->aktif ?? true))
         >
         <span>
-            <span class="block text-sm font-medium text-ink-900">Tampilkan di katalog</span>
+            <span class="block text-sm font-medium text-ink-900">{{ __('Tampilkan di katalog') }}</span>
             <span class="mt-0.5 block text-xs text-ink-700">
-                Menu nonaktif tetap tersimpan dan bisa diaktifkan lagi.
+                {{ __('Menu nonaktif tetap tersimpan dan bisa diaktifkan lagi.') }}
             </span>
         </span>
     </label>
 
     <div class="flex flex-wrap items-center gap-3">
         <x-button type="submit">
-            {{ $isEdit ? 'Simpan Perubahan' : 'Tambah Menu' }}
+            {{ $isEdit ? __('Simpan Perubahan') : __('Tambah Menu') }}
         </x-button>
 
-        <x-button href="{{ route('kasir.menus.index') }}" variant="ghost">Batal</x-button>
+        <x-button href="{{ route('kasir.menus.index') }}" variant="ghost">{{ __('Batal') }}</x-button>
     </div>
 </form>

@@ -58,7 +58,7 @@ class MenuController extends Controller
 
         return redirect()
             ->route('kasir.menus.index')
-            ->with('success', 'Menu berhasil ditambahkan.');
+            ->with('success', __('Menu berhasil ditambahkan.'));
     }
 
     public function edit(MenuItem $menu): View
@@ -78,7 +78,7 @@ class MenuController extends Controller
 
         return redirect()
             ->route('kasir.menus.index')
-            ->with('success', 'Menu berhasil diperbarui.');
+            ->with('success', __('Menu berhasil diperbarui.'));
     }
 
     public function updateStatus(MenuItem $menu): RedirectResponse
@@ -87,13 +87,13 @@ class MenuController extends Controller
 
         return redirect()
             ->route('kasir.menus.index')
-            ->with('success', $menu->aktif ? 'Menu berhasil diaktifkan.' : 'Menu berhasil dinonaktifkan.');
+            ->with('success', $menu->aktif ? __('Menu berhasil diaktifkan.') : __('Menu berhasil dinonaktifkan.'));
     }
 
     public function updateStock(UpdateStockRequest $request, MenuItem $menu): RedirectResponse
     {
         $menu->update(['stok' => $request->integer('stok')]);
 
-        return back()->with('success', 'Stok '.$menu->nama_menu.' berhasil diperbarui.');
+        return back()->with('success', __('Stok :name berhasil diperbarui.', ['name' => $menu->nama_menu]));
     }
 }

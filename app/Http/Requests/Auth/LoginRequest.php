@@ -29,8 +29,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'username.required' => 'Username wajib diisi.',
-            'password.required' => 'Kata sandi wajib diisi.',
+            'username.required' => __('Username wajib diisi.'),
+            'password.required' => __('Kata sandi wajib diisi.'),
         ];
     }
 }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Kasir\MenuController;
+use App\Http\Controllers\LocaleController;
 use App\Models\User;
 use App\Support\HomePath;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,8 @@ Route::get('/', function () {
         ? redirect()->to(HomePath::for($user))
         : redirect()->route('login');
 })->name('home');
+
+Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
@@ -42,11 +45,11 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:pemesan'])->group(function () {
     Route::get('/pesanan-saya', fn () => view('shared.placeholder', [
-        'title' => 'Pesanan Saya',
-        'description' => 'Riwayat dan pelacakan status pesanan Anda.',
+        'title' => __('Pesanan Saya'),
+        'description' => __('Riwayat dan pelacakan status pesanan Anda.'),
         'icon' => 'heroicon-o-clipboard-document-list',
-        'heading' => 'Belum ada pesanan',
-        'note' => 'Riwayat pesanan akan tersedia pada issue #34.',
+        'heading' => __('Belum ada pesanan'),
+        'note' => __('Riwayat pesanan akan tersedia pada issue #34.'),
     ]))->name('orders.index');
 });
 
@@ -62,19 +65,19 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
     Route::patch('/menus/{menu}/stok', [MenuController::class, 'updateStock'])->name('menus.stock');
 
     Route::get('/orders', fn () => view('shared.placeholder', [
-        'title' => 'Antrean Pesanan',
-        'description' => 'Pesanan masuk dan status pengerjaannya.',
+        'title' => __('Antrean Pesanan'),
+        'description' => __('Pesanan masuk dan status pengerjaannya.'),
         'icon' => 'heroicon-o-queue-list',
-        'heading' => 'Antrean belum aktif',
-        'note' => 'Antrean pesanan tersedia pada issue #28 dan #29.',
+        'heading' => __('Antrean belum aktif'),
+        'note' => __('Antrean pesanan tersedia pada issue #28 dan #29.'),
     ]))->name('orders.index');
 
     Route::get('/reports', fn () => view('shared.placeholder', [
-        'title' => 'Laporan Penjualan',
-        'description' => 'Rekap pendapatan dan menu terjual per periode.',
+        'title' => __('Laporan Penjualan'),
+        'description' => __('Rekap pendapatan dan menu terjual per periode.'),
         'icon' => 'heroicon-o-chart-bar',
-        'heading' => 'Laporan belum aktif',
-        'note' => 'Laporan penjualan tersedia pada issue #39.',
+        'heading' => __('Laporan belum aktif'),
+        'note' => __('Laporan penjualan tersedia pada issue #39.'),
     ]))->name('reports.index');
 });
 

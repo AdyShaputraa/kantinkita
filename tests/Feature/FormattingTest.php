@@ -14,6 +14,21 @@ class FormattingTest extends TestCase
         $this->assertSame('Rp0', rupiah(null));
     }
 
+    public function test_rupiah_uses_idr_format_in_english(): void
+    {
+        app()->setLocale('en');
+
+        $this->assertSame('IDR 15,000', rupiah(15000));
+        $this->assertSame('IDR 1,234,567', rupiah(1234567));
+    }
+
+    public function test_local_time_uses_active_locale_month_names(): void
+    {
+        app()->setLocale('en');
+
+        $this->assertSame('25 May 2026, 11:05', local_time('2026-05-25 04:05:00'));
+    }
+
     public function test_local_time_converts_utc_to_jakarta(): void
     {
         $this->assertSame('25 Nov 2026, 11:05', local_time('2026-11-25 04:05:00'));

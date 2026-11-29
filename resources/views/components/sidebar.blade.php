@@ -7,7 +7,7 @@
         </span>
         <span class="leading-tight">
             <span class="block font-display text-lg font-semibold text-ink-900">Kantin Kita</span>
-            <span class="block text-xs text-ink-700">Kantin Kampus</span>
+            <span class="block text-xs text-ink-700">{{ __('Kantin Kampus') }}</span>
         </span>
     </a>
 

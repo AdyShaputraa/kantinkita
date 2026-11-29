@@ -27,9 +27,9 @@ class UpdateStockRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'stok.required' => 'Stok wajib diisi.',
-            'stok.integer' => 'Stok harus berupa bilangan bulat.',
-            'stok.min' => 'Stok tidak boleh negatif.',
+            'stok.required' => __('Stok wajib diisi.'),
+            'stok.integer' => __('Stok harus berupa bilangan bulat.'),
+            'stok.min' => __('Stok tidak boleh negatif.'),
         ];
     }
 }
