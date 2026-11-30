@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Dapur\OrderQueueController as DapurOrderQueueController;
 use App\Http\Controllers\Kasir\CancellationController;
+use App\Http\Controllers\Kasir\DashboardController;
 use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
 use App\Http\Controllers\Kasir\OrderQueueController;
@@ -105,7 +106,7 @@ Route::middleware(['auth', 'role:pemesan'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->group(function () {
-    Route::get('/dashboard', fn () => view('kasir.dashboard'))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/menus', [MenuController::class, 'index'])->name('menus.index');
     Route::get('/menus/create', [MenuController::class, 'create'])->name('menus.create');

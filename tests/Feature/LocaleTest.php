@@ -58,7 +58,7 @@ class LocaleTest extends TestCase
             ->get('/kasir/dashboard')
             ->assertOk()
             ->assertSee('Cashier Dashboard')
-            ->assertSee('Dashboard is not active yet');
+            ->assertSee('Active Orders Today');
     }
 
     public function test_invalid_locale_is_rejected(): void
