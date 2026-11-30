@@ -44,11 +44,6 @@ class OrderQueueController extends Controller
         return $this->transition($request, $order, OrderStatus::Selesai, $orderService, 'Pesanan :kode selesai.');
     }
 
-    public function cancel(Request $request, Order $order, OrderService $orderService): RedirectResponse
-    {
-        return $this->transition($request, $order, OrderStatus::Dibatalkan, $orderService, 'Pesanan :kode dibatalkan dan stok dikembalikan.');
-    }
-
     private function transition(
         Request $request,
         Order $order,
