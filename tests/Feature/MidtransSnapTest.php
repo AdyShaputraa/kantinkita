@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Models\User;
@@ -172,5 +173,37 @@ class MidtransSnapTest extends TestCase
             ->assertJsonPath('status', PaymentStatus::Lunas->value);
 
         $this->assertSame(PaymentStatus::Lunas, $order->payment()->sole()->status_bayar);
+    }
+
+    public function test_sync_uses_snap_status_when_core_api_is_forbidden(): void
+    {
+        $this->configureMidtrans();
+        $owner = User::factory()->pemesan()->create();
+        $order = $this->createMidtransOrder($owner);
+        $order->payment()->update(['snap_token' => 'snap-cancel-token']);
+        $menu = $order->items()->first()->menu;
+
+        Http::fake([
+            'api.sandbox.midtrans.com/v2/*' => Http::response(['error' => 'Access denied'], 403),
+            'app.sandbox.midtrans.com/snap/v1/transactions/*/status' => Http::response(
+                $this->midtransPayload($order, ['transaction_status' => 'cancel']),
+                200,
+            ),
+        ]);
+
+        $this->actingAs($owner)
+            ->postJson(route('orders.midtrans.sync', $order))
+            ->assertOk()
+            ->assertJsonPath('status', PaymentStatus::Dibatalkan->value);
+
+        $this->assertSame(OrderStatus::Dibatalkan, $order->fresh()->status_pesanan);
+        $this->assertSame(PaymentStatus::Dibatalkan, $order->payment()->sole()->status_bayar);
+        $this->assertSame(20, $menu->fresh()->stok);
+        $this->assertDatabaseHas('payment_events', [
+            'payment_id' => $order->payment->id,
+            'source' => 'midtrans_status_api',
+            'event' => 'cancelled',
+        ]);
+        Http::assertNotSent(fn (Request $request): bool => str_contains($request->url(), 'api.sandbox.midtrans.com/v2/'));
     }
 }
