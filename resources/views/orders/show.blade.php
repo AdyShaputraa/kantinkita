@@ -3,12 +3,6 @@
     $role = $user?->roleValue();
     $payment = $order->payment;
 
-    $paymentColor = match ($payment?->status_bayar) {
-        \App\Enums\PaymentStatus::Lunas => 'success',
-        \App\Enums\PaymentStatus::Dibatalkan => 'danger',
-        default => 'warning',
-    };
-
     [$backUrl, $backLabel, $backIcon] = match ($role) {
         'kasir' => [route('kasir.orders.index'), __('Kembali ke antrean'), 'heroicon-o-arrow-left'],
         'dapur' => [route('dapur.queue'), __('Kembali ke antrean dapur'), 'heroicon-o-arrow-left'],
@@ -107,7 +101,7 @@
                             <dt class="text-xs text-ink-700">{{ __('Status') }}</dt>
                             <dd class="mt-1">
                                 @if ($payment)
-                                    <x-badge :color="$paymentColor">{{ $payment->status_bayar->label() }}</x-badge>
+                                    <x-payment-badge :status="$payment->status_bayar" />
                                 @else
                                     <span class="text-sm text-ink-700">{{ __('Belum tercatat') }}</span>
                                 @endif

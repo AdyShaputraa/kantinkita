@@ -28,6 +28,9 @@ class OrderItem extends Model
         return $this->belongsTo(Order::class);
     }
 
+    /**
+     * @return BelongsTo<MenuItem, $this>
+     */
     public function menu(): BelongsTo
     {
         return $this->belongsTo(MenuItem::class, 'menu_id');

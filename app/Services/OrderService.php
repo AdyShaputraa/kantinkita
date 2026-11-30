@@ -44,6 +44,50 @@ class OrderService
     }
 
     /**
+     * Ubah status pesanan secara atomik dan catat riwayatnya.
+     */
+    public function transition(Order $order, OrderStatus $target, User $actor): Order
+    {
+        return DB::transaction(function () use ($order, $target, $actor): Order {
+            /** @var Order $locked */
+            $locked = Order::query()->lockForUpdate()->findOrFail($order->id);
+            $current = $locked->status_pesanan;
+
+            if (! $current->canTransitionTo($target)) {
+                throw ValidationException::withMessages([
+                    'status' => __('Transisi status pesanan tidak sah.'),
+                ]);
+            }
+
+            $payment = $locked->payment()->lockForUpdate()->first();
+
+            if ($target === OrderStatus::Diproses && $payment?->status_bayar !== PaymentStatus::Lunas) {
+                throw ValidationException::withMessages([
+                    'status' => __('Pesanan hanya dapat diproses setelah pembayaran lunas.'),
+                ]);
+            }
+
+            if ($target === OrderStatus::Dibatalkan) {
+                foreach ($locked->items()->with('menu')->get() as $item) {
+                    $item->menu?->increment('stok', $item->jumlah);
+                }
+
+                $payment?->update(['status_bayar' => PaymentStatus::Dibatalkan]);
+            }
+
+            $locked->update(['status_pesanan' => $target]);
+
+            $locked->statusLogs()->create([
+                'user_id' => $actor->id,
+                'status_lama' => $current,
+                'status_baru' => $target,
+            ]);
+
+            return $locked;
+        }, 3);
+    }
+
+    /**
      * @param  array{user_id: int|null, kasir_id: int|null, nama_pemesan: string, tipe_pesanan: OrderType}  $attributes
      * @param  array<string, mixed>  $data
      */
