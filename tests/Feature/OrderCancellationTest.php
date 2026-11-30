@@ -85,8 +85,7 @@ class OrderCancellationTest extends TestCase
         $this->actingAs($kasir)
             ->from(route('kasir.orders.index'))
             ->post(route('kasir.orders.cancel', $order))
-            ->assertRedirect(route('kasir.orders.index'))
-            ->assertSessionHasErrors('status');
+            ->assertForbidden();
 
         $this->assertSame(7, $menu->fresh()->stok);
         $this->assertSame(OrderStatus::Dibatalkan, $order->fresh()->status_pesanan);
@@ -108,8 +107,7 @@ class OrderCancellationTest extends TestCase
             $this->actingAs($kasir)
                 ->from(route('kasir.orders.index'))
                 ->post(route('kasir.orders.cancel', $order))
-                ->assertRedirect(route('kasir.orders.index'))
-                ->assertSessionHasErrors('status');
+                ->assertForbidden();
 
             $this->assertSame($status, $order->fresh()->status_pesanan);
             $this->assertSame(5, $menu->fresh()->stok);

@@ -145,11 +145,17 @@
                                     </td>
 
                                     <td class="px-4 py-3">
-                                        @if ($order->payment)
-                                            <x-payment-badge :status="$order->payment->status_bayar" />
-                                        @else
-                                            <x-badge color="neutral">{{ __('Belum tercatat') }}</x-badge>
-                                        @endif
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            @if ($order->payment)
+                                                <x-payment-badge :status="$order->payment->status_bayar" />
+                                            @else
+                                                <x-badge color="neutral">{{ __('Belum tercatat') }}</x-badge>
+                                            @endif
+
+                                            @if ($order->payment?->isMidtrans())
+                                                <x-badge color="brand">{{ __('Midtrans') }}</x-badge>
+                                            @endif
+                                        </div>
                                     </td>
 
                                     <td class="px-4 py-3">
@@ -199,11 +205,17 @@
                                 <div>
                                     <dt class="text-xs text-ink-700">{{ __('Bayar') }}</dt>
                                     <dd class="mt-1">
-                                        @if ($order->payment)
-                                            <x-payment-badge :status="$order->payment->status_bayar" />
-                                        @else
-                                            <x-badge color="neutral">{{ __('Belum tercatat') }}</x-badge>
-                                        @endif
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            @if ($order->payment)
+                                                <x-payment-badge :status="$order->payment->status_bayar" />
+                                            @else
+                                                <x-badge color="neutral">{{ __('Belum tercatat') }}</x-badge>
+                                            @endif
+
+                                            @if ($order->payment?->isMidtrans())
+                                                <x-badge color="brand">{{ __('Midtrans') }}</x-badge>
+                                            @endif
+                                        </div>
                                     </dd>
                                 </div>
                             </dl>

@@ -20,6 +20,10 @@ class PaymentController extends Controller
             abort(404);
         }
 
+        if (! $payment->metode_bayar->isManual()) {
+            abort(403);
+        }
+
         // Verifikasi ulang tidak mengubah waktu bayar yang sudah tercatat.
         if ($payment->status_bayar === PaymentStatus::Lunas) {
             return $this->alreadyPaid($order);

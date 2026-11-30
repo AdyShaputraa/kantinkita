@@ -27,7 +27,7 @@ class OrderConfirmationTest extends TestCase
 
         $this->actingAs($user)->post('/pesanan', [
             'items' => [['menu_id' => $menu->id, 'jumlah' => 2]],
-            'metode_bayar' => PaymentMethod::Qris->value,
+            'metode_bayar' => PaymentMethod::Midtrans->value,
             'catatan_pesanan' => 'Tanpa sambal',
         ])->assertSessionHas('success');
 
@@ -42,9 +42,9 @@ class OrderConfirmationTest extends TestCase
             ->assertSee('Rp10.000')
             ->assertSee('Rp20.000')
             ->assertSee('Tanpa sambal')
-            ->assertSee('QRIS')
+            ->assertSee('Midtrans')
             ->assertSee('Menunggu Konfirmasi')
-            ->assertSee('Pesanan menunggu verifikasi pembayaran oleh kasir.');
+            ->assertSee('Selesaikan pembayaran Midtrans. Pesanan diproses setelah pembayaran terverifikasi otomatis.');
     }
 
     public function test_other_customer_gets_forbidden(): void

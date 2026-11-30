@@ -30,10 +30,17 @@ class TransactionSchemaTest extends TestCase
             ],
             'payments' => [
                 'id', 'order_id', 'metode_bayar', 'status_bayar', 'waktu_bayar',
+                'midtrans_order_id', 'midtrans_transaction_id', 'midtrans_payment_type',
+                'midtrans_transaction_status', 'midtrans_fraud_status', 'midtrans_status_code',
+                'snap_token', 'snap_redirect_url', 'snap_expires_at',
                 'created_at', 'updated_at',
             ],
             'order_status_logs' => [
-                'id', 'order_id', 'user_id', 'status_lama', 'status_baru', 'created_at',
+                'id', 'order_id', 'user_id', 'actor_type', 'status_lama', 'status_baru', 'created_at',
+            ],
+            'payment_events' => [
+                'id', 'payment_id', 'source', 'event', 'transaction_status',
+                'status_code', 'gross_amount', 'signature_valid', 'payload', 'created_at',
             ],
         ];
 
@@ -67,10 +74,16 @@ class TransactionSchemaTest extends TestCase
             ],
             'payments' => [
                 'payments_order_id_unique',
+                'payments_midtrans_order_id_unique',
+                'payments_midtrans_transaction_id_index',
+                'payments_metode_bayar_status_bayar_index',
             ],
             'order_status_logs' => [
                 'order_status_logs_order_id_created_at_index',
                 'order_status_logs_user_id_index',
+            ],
+            'payment_events' => [
+                'payment_events_payment_id_created_at_index',
             ],
         ];
 

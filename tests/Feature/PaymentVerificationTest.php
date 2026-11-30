@@ -128,6 +128,30 @@ class PaymentVerificationTest extends TestCase
         $this->assertSame(PaymentStatus::Dibatalkan, $order->payment()->sole()->status_bayar);
     }
 
+    public function test_midtrans_payment_cannot_be_verified_manually(): void
+    {
+        $order = $this->createOrder(paymentOverrides: ['metode_bayar' => PaymentMethod::Midtrans]);
+        $kasir = User::factory()->kasir()->create();
+
+        $this->actingAs($kasir)
+            ->post(route('kasir.payments.verify', $order))
+            ->assertForbidden();
+
+        $this->assertSame(PaymentStatus::Menunggu, $order->payment()->sole()->status_bayar);
+    }
+
+    public function test_legacy_qris_payment_cannot_be_verified_manually(): void
+    {
+        $order = $this->createOrder(paymentOverrides: ['metode_bayar' => PaymentMethod::Qris]);
+        $kasir = User::factory()->kasir()->create();
+
+        $this->actingAs($kasir)
+            ->post(route('kasir.payments.verify', $order))
+            ->assertForbidden();
+
+        $this->assertSame(PaymentStatus::Menunggu, $order->payment()->sole()->status_bayar);
+    }
+
     public function test_verify_button_is_only_visible_to_cashier_and_admin(): void
     {
         $owner = User::factory()->pemesan()->create();

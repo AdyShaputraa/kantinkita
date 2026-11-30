@@ -10,6 +10,7 @@ use App\Models\Order;
 use App\Models\OrderStatusLog;
 use App\Models\Payment;
 use App\Models\User;
+use App\Services\Midtrans\SnapClient;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
@@ -26,10 +27,12 @@ class OrderController extends Controller
         }
 
         $order = $orderService->createOnline($user, $request->validated());
+        $order->load('payment');
 
         return redirect()
             ->route('orders.show', $order)
-            ->with('success', __('Pesanan :kode berhasil dibuat.', ['kode' => $order->kode_pesanan]));
+            ->with('success', __('Pesanan :kode berhasil dibuat.', ['kode' => $order->kode_pesanan]))
+            ->with('open_midtrans', $order->payment?->isMidtrans() ?? false);
     }
 
     public function show(Order $order): View
@@ -38,12 +41,25 @@ class OrderController extends Controller
 
         $order->load(['items.menu', 'payment', 'statusLogs.user', 'pemesan', 'kasir']);
 
+        $canPayMidtrans = Gate::allows('payWithMidtrans', $order);
+        $client = app(SnapClient::class);
+
         return view('orders.show', [
             'order' => $order,
             'timeline' => $this->timeline($order),
             'nextStep' => $this->nextStep($order),
             'nextStepIcon' => $this->nextStepIcon($order),
             'paymentMessage' => $this->paymentMessage($order),
+            'midtrans' => [
+                'enabled' => $canPayMidtrans && $client->isConfigured(),
+                'configured' => $client->isConfigured(),
+                'client_key' => $client->clientKey(),
+                'script_url' => $client->scriptUrl(),
+                'token_url' => route('orders.midtrans.snap', $order),
+                'status_url' => route('orders.midtrans.status', $order),
+                'sync_url' => route('orders.midtrans.sync', $order),
+                'auto_open' => $canPayMidtrans && (bool) session('open_midtrans', false),
+            ],
         ]);
     }
 
@@ -69,7 +85,7 @@ class OrderController extends Controller
                         ? __('Dari :status', ['status' => $log->status_lama->label()])
                         : __('Status awal pesanan.'),
                     'time' => local_time($log->created_at),
-                    'actor' => $log->user?->nama_lengkap,
+                    'actor' => $log->actor_type === 'system' ? __('Sistem') : $log->user?->nama_lengkap,
                     'state' => $state,
                 ];
             })
@@ -81,6 +97,11 @@ class OrderController extends Controller
         if ($order->status_pesanan === OrderStatus::MenungguKonfirmasi
             && $order->payment?->status_bayar === PaymentStatus::Lunas) {
             return __('Pembayaran sudah diverifikasi. Pesanan menunggu diproses oleh kasir.');
+        }
+
+        if ($order->status_pesanan === OrderStatus::MenungguKonfirmasi
+            && $order->payment?->metode_bayar === PaymentMethod::Midtrans) {
+            return __('Selesaikan pembayaran Midtrans. Pesanan diproses setelah pembayaran terverifikasi otomatis.');
         }
 
         return match ($order->status_pesanan) {
@@ -97,6 +118,11 @@ class OrderController extends Controller
         if ($order->status_pesanan === OrderStatus::MenungguKonfirmasi
             && $order->payment?->status_bayar === PaymentStatus::Lunas) {
             return 'heroicon-o-check-badge';
+        }
+
+        if ($order->status_pesanan === OrderStatus::MenungguKonfirmasi
+            && $order->payment?->metode_bayar === PaymentMethod::Midtrans) {
+            return 'heroicon-o-credit-card';
         }
 
         return match ($order->status_pesanan) {
@@ -117,15 +143,22 @@ class OrderController extends Controller
         }
 
         if ($payment->status_bayar === PaymentStatus::Lunas) {
-            return __('Pembayaran sudah diverifikasi oleh kasir.');
+            return $payment->isMidtrans()
+                ? __('Pembayaran diverifikasi otomatis oleh Midtrans.')
+                : __('Pembayaran sudah diverifikasi oleh kasir.');
         }
 
         if ($payment->status_bayar === PaymentStatus::Dibatalkan) {
-            return __('Pembayaran dibatalkan bersama pesanan.');
+            return $payment->isMidtrans()
+                ? __('Pembayaran Midtrans dibatalkan atau kedaluwarsa.')
+                : __('Pembayaran dibatalkan bersama pesanan.');
         }
 
         return match ($payment->metode_bayar) {
             PaymentMethod::Tunai => __('Bayar tunai di kasir dengan menunjukkan kode pesanan.'),
+            PaymentMethod::Midtrans => $payment->snap_expires_at !== null
+                ? __('Selesaikan pembayaran Midtrans sebelum :time.', ['time' => local_time($payment->snap_expires_at)])
+                : __('Selesaikan pembayaran Midtrans dari halaman ini.'),
             PaymentMethod::Qris => __('Scan QRIS di kasir, lalu tunjukkan bukti pembayaran.'),
             PaymentMethod::Transfer => __('Transfer sesuai total pesanan, lalu tunjukkan bukti transfer ke kasir.'),
         };

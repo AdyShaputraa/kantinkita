@@ -146,7 +146,37 @@
                                 @endif
                             </dd>
                         </div>
+
+                        @if ($payment?->isMidtrans())
+                            <div>
+                                <dt class="text-xs text-ink-700">{{ __('Kanal Midtrans') }}</dt>
+                                <dd class="mt-1 text-sm font-semibold text-ink-900">
+                                    {{ $payment->midtransChannelLabel() ?? __('Belum dipilih') }}
+                                </dd>
+                            </div>
+
+                            @if ($payment->midtrans_transaction_id)
+                                <div>
+                                    <dt class="text-xs text-ink-700">{{ __('ID Transaksi') }}</dt>
+                                    <dd class="mt-1 break-all font-mono text-xs text-ink-900">{{ $payment->midtrans_transaction_id }}</dd>
+                                </div>
+                            @endif
+                        @endif
                     </dl>
+
+                    @if ($payment?->isMidtrans())
+                        @if ($payment->status_bayar === \App\Enums\PaymentStatus::Lunas
+                            && in_array($payment->midtrans_transaction_status, ['deny', 'cancel', 'expire', 'failure'], true))
+                            <x-alert type="warning" class="mt-4">
+                                {{ __('Midtrans melaporkan pembayaran dibatalkan setelah lunas. Tinjau refund manual sebelum memproses pesanan.') }}
+                            </x-alert>
+                        @elseif ($payment->status_bayar === \App\Enums\PaymentStatus::Dibatalkan
+                            && in_array($payment->midtrans_transaction_status, ['settlement', 'capture'], true))
+                            <x-alert type="warning" class="mt-4">
+                                {{ __('Pembayaran Midtrans diterima setelah pesanan dibatalkan. Tinjau refund manual.') }}
+                            </x-alert>
+                        @endif
+                    @endif
 
                     @if ($payment)
                         <div class="mt-4 border-t border-ink-900/10 pt-4">
@@ -174,6 +204,47 @@
                     @endif
 
                     <x-alert type="info" class="mt-4">{{ $paymentMessage }}</x-alert>
+
+                    @if ($midtrans['enabled'])
+                        <div
+                            class="mt-4 rounded-lg border border-ink-900/10 bg-ink-50 p-4"
+                            data-midtrans-payment
+                            data-token-url="{{ $midtrans['token_url'] }}"
+                            data-status-url="{{ $midtrans['status_url'] }}"
+                            data-sync-url="{{ $midtrans['sync_url'] }}"
+                            data-client-key="{{ $midtrans['client_key'] }}"
+                            data-script-url="{{ $midtrans['script_url'] }}"
+                            data-auto-open="{{ $midtrans['auto_open'] ? 'true' : 'false' }}"
+                        >
+                            <p class="text-sm font-semibold text-ink-900">{{ __('Selesaikan pembayaran') }}</p>
+                            <p class="mt-1 text-xs text-ink-700">
+                                {{ __('Popup Midtrans mendukung QRIS, VA, e-wallet, dan kartu sesuai kanal yang aktif.') }}
+                            </p>
+
+                            @if ($payment?->snap_expires_at)
+                                <p class="mt-2 text-xs text-ink-700">
+                                    {{ __('Sesi pembayaran berakhir :time.', ['time' => local_time($payment->snap_expires_at)]) }}
+                                </p>
+                            @endif
+
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <x-button type="button" data-midtrans-pay>
+                                    <x-heroicon-o-credit-card class="h-4 w-4" />
+                                    <span data-midtrans-label>{{ __('Bayar Sekarang') }}</span>
+                                </x-button>
+
+                                <x-button type="button" variant="secondary" data-midtrans-sync>
+                                    {{ __('Cek status') }}
+                                </x-button>
+                            </div>
+
+                            <p class="mt-3 text-xs text-ink-700" data-midtrans-message role="status" aria-live="polite"></p>
+                        </div>
+                    @elseif (! $midtrans['configured'] && Gate::allows('payWithMidtrans', $order))
+                        <x-alert type="warning" class="mt-4">
+                            {{ __('Midtrans belum dikonfigurasi. Hubungi administrator.') }}
+                        </x-alert>
+                    @endif
 
                     @can('verifyPayment', $order)
                         <form method="POST" action="{{ route('kasir.payments.verify', $order) }}" class="mt-4">

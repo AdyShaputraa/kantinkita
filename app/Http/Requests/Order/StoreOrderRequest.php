@@ -23,7 +23,7 @@ class StoreOrderRequest extends FormRequest
             'items.*' => ['array'],
             'items.*.menu_id' => ['required', 'integer', 'distinct', 'exists:menu_items,id'],
             'items.*.jumlah' => ['required', 'integer', 'min:1'],
-            'metode_bayar' => ['required', Rule::enum(PaymentMethod::class)],
+            'metode_bayar' => ['required', Rule::in(PaymentMethod::availableValues())],
             'catatan_pesanan' => ['nullable', 'string', 'max:500'],
         ];
     }
@@ -45,7 +45,7 @@ class StoreOrderRequest extends FormRequest
             'items.*.jumlah.integer' => __('Jumlah wajib berupa angka.'),
             'items.*.jumlah.min' => __('Jumlah minimal 1.'),
             'metode_bayar.required' => __('Pilih metode pembayaran.'),
-            'metode_bayar.enum' => __('Metode pembayaran tidak valid.'),
+            'metode_bayar.in' => __('Metode pembayaran tidak valid.'),
             'catatan_pesanan.string' => __('Catatan tidak valid.'),
             'catatan_pesanan.max' => __('Catatan maksimal 500 karakter.'),
         ];
