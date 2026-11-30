@@ -3,7 +3,7 @@
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h1 class="font-display text-2xl font-semibold">{{ __('Antrean Pesanan') }}</h1>
-                <p class="mt-1 text-sm text-ink-700">{{ __('Pesanan hari ini yang masih berjalan.') }}</p>
+                <p class="mt-1 text-sm text-ink-700">{{ __('Pesanan hari ini yang masih berjalan. Gunakan filter untuk mencari riwayat.') }}</p>
             </div>
 
             <x-button :href="route('kasir.orders.walk-in.create')" class="min-h-11">
@@ -11,6 +11,59 @@
                 {{ __('Input Pesanan Walk-in') }}
             </x-button>
         </div>
+
+        <x-card :padding="false">
+            <form method="GET" action="{{ route('kasir.orders.index') }}" class="grid gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3 xl:grid-cols-5">
+                <x-input
+                    :label="__('Cari kode')"
+                    name="kode"
+                    :value="$filters['kode'] ?? null"
+                    placeholder="KNT-..."
+                />
+
+                <x-input
+                    :label="__('Tanggal mulai')"
+                    name="tanggal_mulai"
+                    type="date"
+                    :value="$filters['tanggal_mulai'] ?? null"
+                />
+
+                <x-input
+                    :label="__('Tanggal akhir')"
+                    name="tanggal_akhir"
+                    type="date"
+                    :value="$filters['tanggal_akhir'] ?? null"
+                />
+
+                <x-select
+                    :label="__('Status pesanan')"
+                    name="status_pesanan"
+                    :options="$statusOptions"
+                    :selected="$filters['status_pesanan'] ?? null"
+                    :placeholder="__('Semua status')"
+                />
+
+                <x-select
+                    :label="__('Status bayar')"
+                    name="status_bayar"
+                    :options="$paymentStatusOptions"
+                    :selected="$filters['status_bayar'] ?? null"
+                    :placeholder="__('Semua status')"
+                />
+
+                <div class="flex flex-wrap items-end gap-2 sm:col-span-2 lg:col-span-3 xl:col-span-5">
+                    <x-button type="submit" variant="secondary" class="min-h-11">
+                        {{ __('Terapkan') }}
+                    </x-button>
+
+                    @if ($hasFilters)
+                        <x-button :href="route('kasir.orders.index')" variant="ghost" class="min-h-11">
+                            {{ __('Reset') }}
+                        </x-button>
+                    @endif
+                </div>
+            </form>
+        </x-card>
 
         @if ($errors->any())
             <x-alert type="error">
@@ -23,17 +76,33 @@
         @endif
 
         @if ($orders->isEmpty())
-            <x-empty-state
-                icon="heroicon-o-queue-list"
-                :title="__('Belum ada pesanan aktif hari ini')"
-                :description="__('Pesanan baru akan muncul di sini.')"
-            >
-                <x-slot:action>
-                    <x-button :href="route('kasir.orders.walk-in.create')" variant="secondary" size="sm" class="min-h-11">
-                        {{ __('Input Pesanan Walk-in') }}
-                    </x-button>
-                </x-slot:action>
-            </x-empty-state>
+            @if ($hasFilters)
+                <x-empty-state
+                    icon="heroicon-o-magnifying-glass"
+                    :title="__('Pesanan tidak ditemukan')"
+                    :description="__('Ubah filter atau reset untuk melihat pesanan lain.')"
+                    :heading-level="2"
+                >
+                    <x-slot:action>
+                        <x-button :href="route('kasir.orders.index')" variant="secondary" size="sm" class="min-h-11">
+                            {{ __('Reset') }}
+                        </x-button>
+                    </x-slot:action>
+                </x-empty-state>
+            @else
+                <x-empty-state
+                    icon="heroicon-o-queue-list"
+                    :title="__('Belum ada pesanan aktif hari ini')"
+                    :description="__('Pesanan baru akan muncul di sini.')"
+                    :heading-level="2"
+                >
+                    <x-slot:action>
+                        <x-button :href="route('kasir.orders.walk-in.create')" variant="secondary" size="sm" class="min-h-11">
+                            {{ __('Input Pesanan Walk-in') }}
+                        </x-button>
+                    </x-slot:action>
+                </x-empty-state>
+            @endif
         @else
             <x-card :padding="false">
                 <div class="hidden overflow-x-auto md:block">

@@ -84,10 +84,10 @@ class OrderQueueTest extends TestCase
             ->get('/kasir/orders')
             ->assertOk()
             ->assertSee($order->kode_pesanan)
-            ->assertSee('Tandai Lunas')
-            ->assertSee('Batalkan')
-            ->assertDontSee('Proses')
-            ->assertDontSee('Selesai');
+            ->assertSee(route('kasir.payments.verify', $order), false)
+            ->assertSee(route('kasir.orders.cancel', $order), false)
+            ->assertDontSee(route('kasir.orders.process', $order), false)
+            ->assertDontSee(route('kasir.orders.complete', $order), false);
     }
 
     public function test_paid_order_offers_process_and_cancel_actions(): void
@@ -98,10 +98,10 @@ class OrderQueueTest extends TestCase
             ->get('/kasir/orders')
             ->assertOk()
             ->assertSee($order->kode_pesanan)
-            ->assertSee('Proses')
-            ->assertSee('Batalkan')
-            ->assertDontSee('Tandai Lunas')
-            ->assertDontSee('Selesai');
+            ->assertSee(route('kasir.orders.process', $order), false)
+            ->assertSee(route('kasir.orders.cancel', $order), false)
+            ->assertDontSee(route('kasir.payments.verify', $order), false)
+            ->assertDontSee(route('kasir.orders.complete', $order), false);
     }
 
     public function test_ready_order_offers_complete_action_only(): void
@@ -114,10 +114,10 @@ class OrderQueueTest extends TestCase
             ->get('/kasir/orders')
             ->assertOk()
             ->assertSee($order->kode_pesanan)
-            ->assertSee('Selesai')
-            ->assertDontSee('Proses')
-            ->assertDontSee('Tandai Lunas')
-            ->assertDontSee('Batalkan');
+            ->assertSee(route('kasir.orders.complete', $order), false)
+            ->assertDontSee(route('kasir.orders.process', $order), false)
+            ->assertDontSee(route('kasir.payments.verify', $order), false)
+            ->assertDontSee(route('kasir.orders.cancel', $order), false);
     }
 
     public function test_processing_order_offers_ready_action(): void
@@ -130,11 +130,11 @@ class OrderQueueTest extends TestCase
             ->get('/kasir/orders')
             ->assertOk()
             ->assertSee($order->kode_pesanan)
-            ->assertSee('Siap Diambil')
-            ->assertDontSee('Proses')
-            ->assertDontSee('Selesai')
-            ->assertDontSee('Tandai Lunas')
-            ->assertDontSee('Batalkan');
+            ->assertSee(route('kasir.orders.ready', $order), false)
+            ->assertDontSee(route('kasir.orders.process', $order), false)
+            ->assertDontSee(route('kasir.orders.complete', $order), false)
+            ->assertDontSee(route('kasir.payments.verify', $order), false)
+            ->assertDontSee(route('kasir.orders.cancel', $order), false);
     }
 
     public function test_cashier_can_process_paid_order_and_log_the_transition(): void
