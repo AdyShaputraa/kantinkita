@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/AdyShaputraa/kantinkita/actions/workflows/ci.yml/badge.svg)](https://github.com/AdyShaputraa/kantinkita/actions/workflows/ci.yml)
 
-Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel untuk mencatat pesanan online dan walk-in, mengelola stok menu, memverifikasi pembayaran, melacak status pesanan, dan menyusun laporan penjualan kantin.
+Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel untuk mencatat pesanan online dan walk-in, mengelola stok menu, memverifikasi pembayaran tunai, memproses pembayaran Midtrans Snap secara otomatis, melacak status pesanan, dan menyusun laporan penjualan kantin.
 
 ## Tim Pengembang
 
@@ -29,6 +29,7 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Data menu | Tabel `menu_items`, enum kategori, factory, dan status ketersediaan turunan dari stok + aktif |
 | Data demo menu | Seeder 50 menu lintas kategori dengan variasi stok, termasuk menu habis dan nonaktif |
 | Kelola menu & stok | Kasir dapat menambah, mengubah, menonaktifkan, memfilter, dan menyesuaikan stok menu |
+| Pembayaran | Tunai diverifikasi kasir; Midtrans Snap diverifikasi otomatis melalui webhook, sinkronisasi status, dan rekonsiliasi |
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
 | Registrasi | Pendaftaran akun pemesan mandiri; role selalu `pemesan` |
 | Login Google | Masuk/daftar memakai akun Google melalui Socialite; akun baru otomatis berperan `pemesan` |
@@ -36,7 +37,7 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
 | Health check | `GET /up` |
 
-Modul berikutnya (katalog, pesanan, pembayaran, laporan) sedang dikerjakan dan dilacak sebagai GitHub Issues.
+Modul laporan penjualan masih dilacak sebagai issue #39.
 
 ## Dokumentasi
 
@@ -52,6 +53,7 @@ Analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di `docs/`. 
 | Ikon & font | Heroicons, Plus Jakarta Sans, Fraunces (Fontsource) |
 | Build | Vite |
 | Container | Laravel Sail, Docker |
+| Payment gateway | Midtrans Snap (sandbox dan production) |
 | Pengujian | PHPUnit |
 | Kualitas kode | Laravel Pint, Larastan |
 
@@ -111,11 +113,44 @@ Dibuat oleh `php artisan migrate --seed` atau `php artisan db:seed`, baik pada i
 
 Akun ini hanya untuk pengembangan lokal. Ganti kata sandi sebelum dipakai di lingkungan nyata.
 
+Untuk menguji Midtrans, gunakan akun `pemesan` dan kredensial sandbox. Akun `kasir` hanya dapat memverifikasi pembayaran tunai; pembayaran Midtrans diverifikasi otomatis.
+
 Seeder yang sama juga mengisi 50 menu contoh lintas kategori, termasuk menu dengan stok habis dan beberapa menu nonaktif.
 
-## Pembayaran Midtrans
+## Pembayaran
 
-Pembayaran tunai tetap berjalan tanpa konfigurasi tambahan. Untuk mengaktifkan Midtrans Snap, isi kredensial sandbox atau production di `.env`:
+Aplikasi mendukung dua skema pembayaran:
+
+| Skema | Nilai `metode_bayar` | Verifikasi |
+|---|---|---|
+| Tunai di kasir | `tunai` | Kasir atau admin menekan **Tandai Lunas** pada halaman pesanan |
+| Midtrans Snap | `midtrans` | Otomatis dari webhook Midtrans, tanpa tombol verifikasi manual |
+
+Nilai lama `qris` dan `transfer` tetap dapat dibaca untuk data historis, tetapi tidak lagi ditampilkan pada form pemesanan dan tidak dapat diverifikasi manual.
+
+### Alur Midtrans Snap
+
+1. Pemesan memilih Midtrans saat checkout.
+2. Aplikasi membuat Snap token di server. Halaman detail pesanan menampilkan tombol **Bayar Sekarang**, **Cek status**, dan batas waktu sesi.
+3. Popup Snap menampilkan kanal pembayaran yang aktif: QRIS, VA, e-wallet, atau kartu.
+4. Midtrans mengirim notifikasi ke `POST /api/midtrans/notification`.
+5. Aplikasi memvalidasi signature, mencocokkan nominal, lalu melakukan challenge status ke Midtrans sebelum mengubah data.
+6. Pembayaran menjadi `lunas` tanpa aksi kasir. Pesanan tetap `menunggu_konfirmasi` sampai kasir menekan **Proses**.
+7. Jika sesi kedaluwarsa atau transaksi dibatalkan, pesanan dibatalkan, stok dikembalikan tepat satu kali, dan timeline mencatat aktor **Sistem**.
+
+Pemetaan status Midtrans:
+
+| Status Midtrans | Status pembayaran | Status pesanan |
+|---|---|---|
+| `pending` | `menunggu` | tetap |
+| `capture` atau `settlement` dengan `fraud_status=accept` | `lunas` | tetap |
+| `capture` dengan `fraud_status=challenge` | `menunggu` | tetap |
+| `cancel`, `expire`, `deny`, atau `failure` | `dibatalkan` | `dibatalkan` dan stok kembali |
+| `refund` atau `chargeback` | tidak diubah otomatis | ditinjau manual melalui dashboard Midtrans |
+
+### Konfigurasi Midtrans
+
+Isi kredensial pada `.env`:
 
 ```env
 MIDTRANS_MERCHANT_ID=
@@ -125,18 +160,79 @@ MIDTRANS_IS_PRODUCTION=false
 MIDTRANS_EXPIRY_MINUTES=30
 ```
 
+| Variabel | Wajib | Keterangan |
+|---|---|---|
+| `MIDTRANS_MERCHANT_ID` | Tidak | ID merchant untuk identifikasi |
+| `MIDTRANS_CLIENT_KEY` | Ya | Client key, dipakai Snap.js di browser |
+| `MIDTRANS_SERVER_KEY` | Ya | Server key, hanya dipakai di server. Jangan pernah dikirim ke browser atau log |
+| `MIDTRANS_IS_PRODUCTION` | Tidak | `false` untuk sandbox, `true` untuk production |
+| `MIDTRANS_EXPIRY_MINUTES` | Tidak | Masa berlaku sesi, minimal 5 menit, default 30 menit |
+
 Langkah aktivasi:
 
-1. Aktifkan Snap pada dashboard Midtrans dan salin Client Key serta Server Key.
-2. Jalankan `php artisan config:clear` setelah mengubah `.env`.
-3. Daftarkan URL notifikasi `https://<host-anda>/api/midtrans/notification` pada pengaturan Midtrans. Untuk pengembangan lokal, gunakan tunnel HTTPS seperti ngrok atau cloudflared karena Midtrans menolak endpoint HTTP.
-4. Jalankan scheduler agar pembayaran kedaluwarsa dan notifikasi yang terlewat tetap diproses:
+1. Aktifkan Snap pada dashboard Midtrans dan salin Client Key serta Server Key dari environment yang sama, sandbox atau production.
+2. Isi `.env`, lalu jalankan:
+   ```bash
+   php artisan config:clear
+   php artisan migrate
+   ```
+3. Daftarkan **Notification URL**:
+   ```text
+   https://domain-anda.com/api/midtrans/notification
+   ```
+   Ini adalah webhook server ke server. Untuk lokal, Midtrans tidak dapat menjangkau `localhost`; gunakan tunnel HTTPS atau andalkan tombol **Cek status**.
+4. Jalankan scheduler:
    ```bash
    php artisan schedule:work
    ```
-   Di server, tambahkan cron `* * * * * php /path/artisan schedule:run`. Command `midtrans:reconcile` berjalan setiap lima menit dan dapat dijalankan manual dengan `php artisan midtrans:reconcile`.
+   Di server, tambahkan cron `* * * * * php /path/artisan schedule:run`. Command `midtrans:reconcile` berjalan setiap lima menit.
 
-Jika kredensial belum diisi, halaman pesanan Midtrans menampilkan peringatan dan pembayaran tunai tetap dapat digunakan. Jangan menyimpan kredensial Midtrans di repository.
+### Redirect URL dashboard
+
+Kolom **Successful payment** dan **Failed payment** di dashboard Midtrans adalah redirect browser, bukan webhook. Isinya harus URL publik:
+
+```text
+https://domain-anda.com/pesanan-saya
+```
+
+`http://localhost/...` ditolak Midtrans. Untuk transaksi dari aplikasi ini, halaman kembali yang sebenarnya sudah diatur per transaksi oleh `SnapClient` ke detail pesanan masing-masing. Jadi kolom dashboard tersebut hanya fallback, dan pada mode popup pengguna tetap berada di halaman pesanan melalui callback Snap.
+
+### Pengujian sandbox
+
+1. Masuk sebagai `pemesan` / `password`, tambahkan menu ke keranjang, lalu pilih **Midtrans**.
+2. Bayar melalui popup Snap dan simulator sandbox.
+3. Klik **Cek status** pada halaman pesanan. Status diambil dari Snap token dan halaman diperbarui.
+4. Masuk sebagai `kasir` / `password` untuk melihat antrean. Pesanan tunai memiliki tombol **Tandai Lunas**; pesanan Midtrans tidak.
+5. Untuk menguji pembatalan, batalkan transaksi di dashboard Midtrans, lalu klik **Cek status**. Pesanan harus berubah menjadi dibatalkan dan stok kembali.
+
+Command manual:
+
+```bash
+php artisan midtrans:reconcile
+php artisan midtrans:reconcile KNT-20261130-001
+```
+
+### Troubleshooting pembayaran
+
+| Gejala | Penyebab | Tindakan |
+|---|---|---|
+| Halaman menampilkan "Midtrans belum dikonfigurasi" | Kredensial kosong | Isi `.env` lalu `php artisan config:clear` |
+| Dashboard menolak `http://localhost/...` | Midtrans hanya menerima URL publik | Isi URL publik atau tunnel. Redirect popup tetap ditangani per transaksi |
+| Popup muncul tetapi status tetap pending setelah dibatalkan | Webhook tidak dapat menjangkau localhost, atau transaksi belum pernah memilih metode | Klik **Cek status** atau jalankan `midtrans:reconcile`. Jika belum memilih metode, tunggu sesi kedaluwarsa |
+| "Status pembayaran belum dapat diperiksa" | Core API mengembalikan 403 atau gangguan jaringan | Aplikasi memakai endpoint status Snap untuk pembayaran yang memiliki Snap token. Periksa `storage/logs/laravel.log` |
+| Tombol **Tandai Lunas** tidak muncul pada Midtrans | Verifikasi Midtrans otomatis | Bukan bug. Gunakan tunai jika ingin verifikasi manual |
+| Pesanan Midtrans lunas tidak bisa dibatalkan | Pembatalan otomatis diblokir untuk pembayaran lunas | Lakukan refund manual melalui dashboard Midtrans |
+
+### Keamanan
+
+- Signature notifikasi diverifikasi dengan SHA512 dan `hash_equals`.
+- Notifikasi di-challenge ke status Midtrans sebelum status pembayaran diubah.
+- Nominal notifikasi harus sama dengan total pesanan.
+- Perubahan status bersifat idempoten; notifikasi ganda tidak mengubah `waktu_bayar` dan tidak menggandakan pengembalian stok.
+- Setiap event dicatat pada `payment_events` untuk audit.
+- Server key hanya berada di server. Jangan menaruh kredensial Midtrans di repository.
+
+Jika kredensial belum diisi, halaman pesanan Midtrans menampilkan peringatan dan pembayaran tunai tetap dapat digunakan.
 
 ## Instalasi tanpa Docker
 

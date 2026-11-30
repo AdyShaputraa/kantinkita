@@ -3,6 +3,7 @@
 namespace App\Services\Midtrans;
 
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Carbon;
@@ -146,6 +147,67 @@ class SnapClient
                 $response->serverError() ? 502 : 400,
             );
         }
+    }
+
+    /**
+     * Status transaksi melalui Snap API. Endpoint ini tetap bekerja ketika
+     * Core API status membalas 403 untuk akun yang sama.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function getSnapStatus(string $snapToken): ?array
+    {
+        try {
+            $response = Http::withBasicAuth($this->serverKey(), '')
+                ->acceptJson()
+                ->timeout(15)
+                ->get($this->snapBaseUrl().'/snap/v1/transactions/'.rawurlencode($snapToken).'/status');
+        } catch (ConnectionException $exception) {
+            throw new MidtransException(__('Tidak dapat menghubungi Midtrans.'), 502, $exception);
+        }
+
+        if ($response->status() === 404) {
+            return null;
+        }
+
+        if ($response->failed()) {
+            throw new MidtransException(
+                __('Midtrans gagal mengembalikan status transaksi.'),
+                $response->status() === 403 ? 403 : ($response->serverError() ? 502 : 400),
+            );
+        }
+
+        $data = $response->json();
+
+        return is_array($data) ? $data : null;
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public function getPaymentStatus(Payment $payment): ?array
+    {
+        if (filled($payment->snap_token)) {
+            try {
+                return $this->getSnapStatus((string) $payment->snap_token);
+            } catch (MidtransException $exception) {
+                if (! in_array($exception->httpStatus(), [400, 403], true)) {
+                    throw $exception;
+                }
+            }
+        }
+
+        $orderId = $payment->midtrans_order_id;
+
+        if (! is_string($orderId) || $orderId === '') {
+            $orderId = $payment->order?->kode_pesanan;
+        }
+
+        if (! is_string($orderId) || $orderId === '') {
+            return null;
+        }
+
+        return $this->getStatus($orderId);
     }
 
     public function isValidSignature(string $orderId, string $statusCode, string $grossAmount, string $signature): bool

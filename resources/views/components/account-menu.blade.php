@@ -53,7 +53,7 @@
         x-bind:aria-expanded="open"
         aria-haspopup="menu"
         aria-controls="account-menu"
-        class="flex min-h-11 items-center gap-2 rounded-lg p-1.5 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        class="flex min-h-11 items-center gap-2 rounded-lg p-1.5 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
     >
         <span class="sr-only">{{ __('Menu akun') }}: {{ $name }}{{ $role ? ' '.$role : '' }}</span>
 
@@ -87,7 +87,7 @@
         <a
             href="{{ route('profile.edit') }}"
             role="menuitem"
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
+            class="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600"
         >
             <x-heroicon-o-user class="h-4 w-4" />
             {{ __('Profil') }}
@@ -96,7 +96,7 @@
         <a
             href="{{ route('settings.edit') }}"
             role="menuitem"
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
+            class="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600"
         >
             <x-heroicon-o-cog-6-tooth class="h-4 w-4" />
             {{ __('Pengaturan') }}
@@ -109,7 +109,7 @@
             <button
                 type="submit"
                 role="menuitem"
-                class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger-600 hover:bg-danger-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-danger-600"
+                class="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger-600 hover:bg-danger-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-danger-600"
             >
                 <x-heroicon-o-arrow-right-on-rectangle class="h-4 w-4" />
                 {{ __('Keluar') }}

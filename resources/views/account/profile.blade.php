@@ -5,7 +5,7 @@
             <p class="mt-1 text-sm text-ink-700">{{ __('Perbarui data akun Anda.') }}</p>
         </div>
 
-        <x-card :title="__('Informasi akun')" :description="__('Data ini dipakai untuk masuk dan dihubungi.')">
+        <x-card :title="__('Informasi akun')" :description="__('Data ini dipakai untuk masuk dan dihubungi.')" :heading-level="2">
             <form method="POST" action="{{ route('profile.update') }}" class="space-y-5">
                 @csrf
                 @method('PUT')

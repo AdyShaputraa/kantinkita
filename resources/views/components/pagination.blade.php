@@ -23,7 +23,7 @@
                 href="{{ $paginator->previousPageUrl() }}"
                 rel="prev"
                 aria-label="{{ __('Sebelumnya') }}"
-                class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-ink-900/10 px-2.5 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:px-3"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-ink-900/10 px-2.5 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-3"
             >
                 <x-heroicon-o-chevron-left class="h-4 w-4" />
                 <span class="hidden sm:inline">{{ __('Sebelumnya') }}</span>
@@ -46,7 +46,7 @@
             @else
                 <a
                     href="{{ $link['url'] }}"
-                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-ink-900/10 px-2.5 text-sm font-semibold text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:px-3"
+                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-ink-900/10 px-2.5 text-sm font-semibold text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-3"
                     aria-label="{{ __('Halaman :page', ['page' => $link['label']]) }}"
                 >
                     {{ $link['label'] }}
@@ -59,7 +59,7 @@
                 href="{{ $paginator->nextPageUrl() }}"
                 rel="next"
                 aria-label="{{ __('Berikutnya') }}"
-                class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-ink-900/10 px-2.5 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:px-3"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-ink-900/10 px-2.5 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:px-3"
             >
                 <span class="hidden sm:inline">{{ __('Berikutnya') }}</span>
                 <x-heroicon-o-chevron-right class="h-4 w-4" />

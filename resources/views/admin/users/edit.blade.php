@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('Ubah Akun')">
     <div class="space-y-6">
         <div>
-            <a href="{{ route('admin.users.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline">
+            <a href="{{ route('admin.users.index') }}" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-link hover:underline">
                 <x-heroicon-o-arrow-left class="h-4 w-4" />
                 {{ __('Kembali ke daftar akun') }}
             </a>
@@ -14,7 +14,7 @@
             @include('admin.users._form')
         </x-card>
 
-        <x-card :title="__('Reset kata sandi')" :description="__('Atur kata sandi baru untuk akun ini.')">
+        <x-card :title="__('Reset kata sandi')" :description="__('Atur kata sandi baru untuk akun ini.')" :heading-level="2">
             <form method="POST" action="{{ route('admin.users.password', $user) }}" class="space-y-5">
                 @csrf
                 @method('PATCH')
