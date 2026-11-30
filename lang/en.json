@@ -422,5 +422,14 @@
     "Pembayaran Midtrans sedang tidak tersedia. Coba lagi.": "Midtrans payment is temporarily unavailable. Try again.",
     "Sesi pembayaran Midtrans belum dibuat.": "The Midtrans payment session has not been created.",
     "Status pembayaran belum dapat diperiksa.": "Payment status cannot be checked yet.",
-    "Midtrans hanya mendukung total pesanan dalam rupiah bulat.": "Midtrans only supports order totals in whole rupiah."
+    "Midtrans hanya mendukung total pesanan dalam rupiah bulat.": "Midtrans only supports order totals in whole rupiah.",
+    "Transaksi Selesai": "Completed Transactions",
+    "Jumlah pesanan selesai dengan pembayaran lunas pada periode ini.": "Completed orders with paid payment in this period.",
+    "Total nilai pesanan selesai dan lunas (pesanan batal tidak dihitung).": "Total value of completed and paid orders (cancelled orders are excluded).",
+    "Rincian Penjualan per Menu": "Sales Breakdown by Menu",
+    "Diurutkan dari jumlah porsi terjual terbanyak.": "Sorted by highest number of servings sold.",
+    "Belum ada transaksi pada periode ini": "No transactions in this period",
+    "Tidak ada pesanan selesai dan lunas pada rentang tanggal yang dipilih.": "No completed and paid orders in the selected date range.",
+    "Terjual": "Sold",
+    "Subtotal": "Subtotal"
 }

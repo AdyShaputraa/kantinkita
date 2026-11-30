@@ -15,6 +15,7 @@ use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
 use App\Http\Controllers\Kasir\OrderQueueController;
 use App\Http\Controllers\Kasir\PaymentController;
+use App\Http\Controllers\Kasir\ReportController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MidtransSnapController;
 use App\Http\Controllers\OrderController;
@@ -127,13 +128,7 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
     Route::post('/orders/{order}/complete', [OrderQueueController::class, 'complete'])->name('orders.complete');
     Route::post('/orders/{order}/cancel', [CancellationController::class, 'store'])->name('orders.cancel');
 
-    Route::get('/reports', fn () => view('shared.placeholder', [
-        'title' => __('Laporan Penjualan'),
-        'description' => __('Rekap pendapatan dan menu terjual per periode.'),
-        'icon' => 'heroicon-o-chart-bar',
-        'heading' => __('Laporan belum aktif'),
-        'note' => __('Laporan penjualan tersedia pada issue #39.'),
-    ]))->name('reports.index');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 });
 
 Route::middleware(['auth', 'role:dapur'])->prefix('dapur')->name('dapur.')->group(function () {
