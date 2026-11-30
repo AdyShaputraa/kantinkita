@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\MenuCategory;
+use App\Enums\PaymentMethod;
 use App\Models\MenuItem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -27,6 +28,7 @@ class CatalogController extends Controller
         return view('catalog.index', [
             'menus' => $menus,
             'categories' => MenuCategory::cases(),
+            'paymentMethods' => PaymentMethod::cases(),
             'search' => $search,
             'selectedCategory' => $category?->value,
             'hasFilters' => $search !== '' || $category !== null,
