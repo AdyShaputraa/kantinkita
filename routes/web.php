@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\LocaleController;
 use App\Models\User;
@@ -66,7 +67,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 // Katalog dapat dilihat semua pengguna yang sudah login.
 Route::middleware('auth')->group(function () {
-    Route::get('/katalog', fn () => view('catalog.index'))->name('catalog.index');
+    Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
 
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
