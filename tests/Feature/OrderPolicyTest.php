@@ -87,6 +87,15 @@ class OrderPolicyTest extends TestCase
         $this->assertFalse(Gate::forUser($admin)->allows('verifyPayment', $order));
     }
 
+    public function test_cancelled_order_cannot_verify_payment(): void
+    {
+        $kasir = User::factory()->kasir()->create();
+        $order = $this->createOrder(['status_pesanan' => OrderStatus::Dibatalkan]);
+        $this->createPayment($order, ['status_bayar' => PaymentStatus::Menunggu]);
+
+        $this->assertFalse(Gate::forUser($kasir)->allows('verifyPayment', $order));
+    }
+
     public function test_transition_to_requires_valid_transition_and_role(): void
     {
         $kasir = User::factory()->kasir()->create();
