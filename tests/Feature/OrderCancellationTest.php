@@ -51,6 +51,25 @@ class OrderCancellationTest extends TestCase
         $this->assertNotNull($log->created_at);
     }
 
+    public function test_cancelling_paid_pending_order_marks_payment_cancelled(): void
+    {
+        $kasir = User::factory()->kasir()->create();
+        $menu = MenuItem::factory()->create(['stok' => 5]);
+        $order = $this->createOrder(
+            [['menu' => $menu, 'quantity' => 2]],
+            paymentStatus: PaymentStatus::Lunas,
+        );
+
+        $this->actingAs($kasir)
+            ->post(route('kasir.orders.cancel', $order))
+            ->assertRedirect(route('kasir.orders.index'))
+            ->assertSessionHas('success');
+
+        $this->assertSame(OrderStatus::Dibatalkan, $order->fresh()->status_pesanan);
+        $this->assertSame(PaymentStatus::Dibatalkan, $order->payment()->sole()->status_bayar);
+        $this->assertSame(7, $menu->fresh()->stok);
+    }
+
     public function test_second_cancellation_is_rejected_and_does_not_restock_again(): void
     {
         $kasir = User::factory()->kasir()->create();
