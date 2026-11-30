@@ -19,6 +19,7 @@ Hasil ekstraksi teks PDF dibandingkan dengan versi Markdown: **isinya identik** 
 | `docs/analysis/` | Analisis bisnis, kebutuhan fungsional/nonfungsional, business rules, use case, rekonsiliasi, traceability |
 | `docs/architecture/` | Arsitektur sistem, desain database, matriks otorisasi, pemetaan halaman UI |
 | `docs/project/` | Backlog issue, decision log, open questions |
+| `docs/testing/` | Pendekatan pengujian khusus, termasuk uji konkurensi pesanan |
 
 ## Urutan Baca yang Disarankan
 
