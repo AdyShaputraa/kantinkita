@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
+use App\Http\Controllers\Kasir\OrderQueueController;
 use App\Http\Controllers\Kasir\PaymentController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrderController;
@@ -109,13 +110,10 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
 
     Route::post('/payments/{order}/verify', [PaymentController::class, 'verify'])->name('payments.verify');
 
-    Route::get('/orders', fn () => view('shared.placeholder', [
-        'title' => __('Antrean Pesanan'),
-        'description' => __('Pesanan masuk dan status pengerjaannya.'),
-        'icon' => 'heroicon-o-queue-list',
-        'heading' => __('Antrean belum aktif'),
-        'note' => __('Antrean pesanan tersedia pada issue #28 dan #29.'),
-    ]))->name('orders.index');
+    Route::get('/orders', [OrderQueueController::class, 'index'])->name('orders.index');
+    Route::post('/orders/{order}/process', [OrderQueueController::class, 'process'])->name('orders.process');
+    Route::post('/orders/{order}/complete', [OrderQueueController::class, 'complete'])->name('orders.complete');
+    Route::post('/orders/{order}/cancel', [OrderQueueController::class, 'cancel'])->name('orders.cancel');
 
     Route::get('/reports', fn () => view('shared.placeholder', [
         'title' => __('Laporan Penjualan'),
