@@ -10,8 +10,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property OrderStatus|null $status_lama
  * @property OrderStatus $status_baru
+ * @property int|null $user_id
+ * @property string $actor_type
  */
-#[Fillable(['order_id', 'user_id', 'status_lama', 'status_baru'])]
+#[Fillable(['order_id', 'user_id', 'actor_type', 'status_lama', 'status_baru'])]
 class OrderStatusLog extends Model
 {
     /**

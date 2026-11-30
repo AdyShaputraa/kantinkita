@@ -252,6 +252,10 @@
                                         </label>
                                     @endforeach
                                 </div>
+
+                                <p class="mt-2 text-xs text-ink-700">
+                                    {{ __('Tunai dibayar di kasir. Midtrans membuka popup QRIS, VA, e-wallet, atau kartu.') }}
+                                </p>
                             </fieldset>
 
                             <div class="flex items-center justify-between border-t border-ink-900/10 pt-4">

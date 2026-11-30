@@ -16,6 +16,7 @@ use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
 use App\Http\Controllers\Kasir\OrderQueueController;
 use App\Http\Controllers\Kasir\PaymentController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MidtransSnapController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Models\User;
@@ -90,6 +91,18 @@ Route::middleware(['auth', 'role:pemesan'])->group(function () {
     Route::post('/pesanan', [OrderController::class, 'store'])->name('orders.store');
 
     Route::get('/pesanan-saya', [OrderHistoryController::class, 'index'])->name('orders.index');
+
+    Route::post('/pesanan/{order}/midtrans/snap', [MidtransSnapController::class, 'token'])
+        ->middleware('throttle:10,1')
+        ->name('orders.midtrans.snap');
+
+    Route::get('/pesanan/{order}/midtrans/status', [MidtransSnapController::class, 'status'])
+        ->middleware('throttle:60,1')
+        ->name('orders.midtrans.status');
+
+    Route::post('/pesanan/{order}/midtrans/sync', [MidtransSnapController::class, 'sync'])
+        ->middleware('throttle:5,1')
+        ->name('orders.midtrans.sync');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->group(function () {

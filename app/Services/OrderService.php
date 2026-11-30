@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\OrderStatus;
 use App\Enums\OrderType;
+use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Models\MenuItem;
 use App\Models\Order;
@@ -46,7 +47,7 @@ class OrderService
     /**
      * Ubah status pesanan secara atomik dan catat riwayatnya.
      */
-    public function transition(Order $order, OrderStatus $target, User $actor): Order
+    public function transition(Order $order, OrderStatus $target, ?User $actor = null): Order
     {
         return DB::transaction(function () use ($order, $target, $actor): Order {
             /** @var Order $locked */
@@ -78,13 +79,32 @@ class OrderService
             $locked->update(['status_pesanan' => $target]);
 
             $locked->statusLogs()->create([
-                'user_id' => $actor->id,
+                'user_id' => $actor?->id,
+                'actor_type' => $actor instanceof User ? 'user' : 'system',
                 'status_lama' => $current,
                 'status_baru' => $target,
             ]);
 
             return $locked;
         }, 3);
+    }
+
+    /**
+     * Batalkan pesanan yang belum diproses atas nama sistem.
+     */
+    public function cancelBySystem(Order $order): ?Order
+    {
+        $order->refresh();
+
+        if ($order->status_pesanan !== OrderStatus::MenungguKonfirmasi) {
+            return null;
+        }
+
+        try {
+            return $this->transition($order, OrderStatus::Dibatalkan, null);
+        } catch (ValidationException) {
+            return null;
+        }
     }
 
     /**
@@ -187,14 +207,20 @@ class OrderService
             ]);
         }
 
+        $method = $data['metode_bayar'] instanceof PaymentMethod
+            ? $data['metode_bayar']
+            : PaymentMethod::from((string) $data['metode_bayar']);
+
         $order->payment()->create([
-            'metode_bayar' => $data['metode_bayar'],
+            'metode_bayar' => $method,
             'status_bayar' => PaymentStatus::Menunggu,
             'waktu_bayar' => null,
+            'midtrans_order_id' => $method === PaymentMethod::Midtrans ? $order->kode_pesanan : null,
         ]);
 
         $order->statusLogs()->create([
             'user_id' => $actor->id,
+            'actor_type' => 'user',
             'status_lama' => null,
             'status_baru' => OrderStatus::MenungguKonfirmasi,
         ]);

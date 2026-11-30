@@ -24,7 +24,7 @@ class OrderController extends Controller
         return view('kasir.orders.walk-in', [
             'menus' => $menus,
             'categories' => MenuCategory::cases(),
-            'paymentMethods' => PaymentMethod::cases(),
+            'paymentMethods' => PaymentMethod::cashOnly(),
         ]);
     }
 

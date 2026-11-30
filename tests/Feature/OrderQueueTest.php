@@ -240,8 +240,7 @@ class OrderQueueTest extends TestCase
         $this->actingAs($kasir)
             ->from(route('kasir.orders.index'))
             ->post(route('kasir.orders.cancel', $order))
-            ->assertRedirect(route('kasir.orders.index'))
-            ->assertSessionHasErrors('status');
+            ->assertForbidden();
 
         $this->assertSame(7, $menu->fresh()->stok);
         $this->assertSame(1, $order->statusLogs()->count());

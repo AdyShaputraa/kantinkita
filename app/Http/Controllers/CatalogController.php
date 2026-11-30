@@ -28,7 +28,7 @@ class CatalogController extends Controller
         return view('catalog.index', [
             'menus' => $menus,
             'categories' => MenuCategory::cases(),
-            'paymentMethods' => PaymentMethod::cases(),
+            'paymentMethods' => PaymentMethod::available(),
             'search' => $search,
             'selectedCategory' => $category?->value,
             'hasFilters' => $search !== '' || $category !== null,
