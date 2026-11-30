@@ -31,6 +31,7 @@ class OrderPolicy
     public function verifyPayment(User $user, Order $order): bool
     {
         return ($user->role === UserRole::Admin || $user->role === UserRole::Kasir)
+            && $order->status_pesanan !== OrderStatus::Dibatalkan
             && $order->payment?->status_bayar === PaymentStatus::Menunggu;
     }
 

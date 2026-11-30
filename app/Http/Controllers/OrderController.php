@@ -75,6 +75,11 @@ class OrderController extends Controller
 
     private function nextStep(Order $order): string
     {
+        if ($order->status_pesanan === OrderStatus::MenungguKonfirmasi
+            && $order->payment?->status_bayar === PaymentStatus::Lunas) {
+            return __('Pembayaran sudah diverifikasi. Pesanan menunggu diproses oleh kasir.');
+        }
+
         return match ($order->status_pesanan) {
             OrderStatus::MenungguKonfirmasi => __('Pesanan menunggu verifikasi pembayaran oleh kasir. Setelah lunas, pesanan akan diproses.'),
             OrderStatus::Diproses => __('Pesanan sedang disiapkan. Tunggu panggilan di kasir.'),
@@ -86,6 +91,11 @@ class OrderController extends Controller
 
     private function nextStepIcon(Order $order): string
     {
+        if ($order->status_pesanan === OrderStatus::MenungguKonfirmasi
+            && $order->payment?->status_bayar === PaymentStatus::Lunas) {
+            return 'heroicon-o-check-badge';
+        }
+
         return match ($order->status_pesanan) {
             OrderStatus::MenungguKonfirmasi => 'heroicon-o-clock',
             OrderStatus::Diproses => 'heroicon-o-fire',

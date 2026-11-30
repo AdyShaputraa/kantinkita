@@ -115,7 +115,43 @@
                         </div>
                     </dl>
 
+                    @if ($payment)
+                        <div class="mt-4 border-t border-ink-900/10 pt-4">
+                            <h3 class="text-xs font-semibold uppercase tracking-wide text-ink-700">{{ __('Riwayat Pembayaran') }}</h3>
+
+                            <ul class="mt-2 space-y-2 text-sm">
+                                <li class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <span class="font-medium text-ink-900">{{ __('Menunggu') }}</span>
+                                    <span class="text-ink-700">{{ local_time($payment->created_at) }}</span>
+                                </li>
+
+                                @if ($payment->status_bayar === \App\Enums\PaymentStatus::Lunas)
+                                    <li class="flex flex-wrap items-baseline justify-between gap-2">
+                                        <span class="font-medium text-success-700">{{ __('Lunas') }}</span>
+                                        <span class="text-ink-700">{{ local_time($payment->waktu_bayar) }}</span>
+                                    </li>
+                                @elseif ($payment->status_bayar === \App\Enums\PaymentStatus::Dibatalkan)
+                                    <li class="flex flex-wrap items-baseline justify-between gap-2">
+                                        <span class="font-medium text-danger-700">{{ __('Dibatalkan') }}</span>
+                                        <span class="text-ink-700">{{ local_time($payment->updated_at) }}</span>
+                                    </li>
+                                @endif
+                            </ul>
+                        </div>
+                    @endif
+
                     <x-alert type="info" class="mt-4">{{ $paymentMessage }}</x-alert>
+
+                    @can('verifyPayment', $order)
+                        <form method="POST" action="{{ route('kasir.payments.verify', $order) }}" class="mt-4">
+                            @csrf
+
+                            <x-button type="submit">
+                                <x-heroicon-o-check-badge class="h-4 w-4" />
+                                {{ __('Tandai Lunas') }}
+                            </x-button>
+                        </form>
+                    @endcan
                 </x-card>
 
                 <x-card :title="__('Riwayat Status')">
