@@ -50,7 +50,7 @@
                 type="checkbox"
                 name="remember"
                 value="1"
-                class="h-4 w-4 rounded border-ink-900/20 text-brand-600 focus:ring-brand-500"
+                class="h-4 w-4 rounded border-ink-900/20 text-brand-600 focus:ring-brand-600"
             >
             {{ __('Ingat saya') }}
         </label>

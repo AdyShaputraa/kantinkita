@@ -10,7 +10,7 @@
                 {{ __('Akun ini masuk melalui Google sehingga belum memiliki kata sandi.') }}
             </x-alert>
         @else
-            <x-card :title="__('Ubah kata sandi')" :description="__('Masukkan kata sandi saat ini untuk menyimpan kata sandi baru.')">
+            <x-card :title="__('Ubah kata sandi')" :description="__('Masukkan kata sandi saat ini untuk menyimpan kata sandi baru.')" :heading-level="2">
                 <form method="POST" action="{{ route('settings.password') }}" class="space-y-5">
                     @csrf
                     @method('PUT')

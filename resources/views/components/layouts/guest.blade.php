@@ -5,6 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ __('Kantin Kita, sistem pemesanan makanan kantin kampus untuk pesanan online, walk-in, pembayaran, dan pelacakan status.') }}">
     <title>{{ $title ? $title.' · Kantin Kita' : 'Kantin Kita' }}</title>
     <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])

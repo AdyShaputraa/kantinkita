@@ -72,7 +72,7 @@
             type="checkbox"
             name="aktif"
             value="1"
-            class="mt-0.5 h-4 w-4 rounded border-ink-900/20 text-brand-600 focus:ring-brand-500"
+            class="mt-0.5 h-4 w-4 rounded border-ink-900/20 text-brand-600 focus:ring-brand-600"
             @checked(old('aktif', $user->aktif ?? true))
         >
         <span>

@@ -5,7 +5,7 @@
         <a
             href="{{ url($item['path']) }}"
             @class([
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition',
+                'flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition',
                 'bg-accent-soft text-accent-soft-text' => request()->is($item['active']),
                 'text-ink-700 hover:bg-ink-900/5 hover:text-ink-900' => ! request()->is($item['active']),
             ])

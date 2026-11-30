@@ -14,6 +14,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="description" content="{{ __('Kantin Kita, sistem pemesanan makanan kantin kampus untuk pesanan online, walk-in, pembayaran, dan pelacakan status.') }}">
     <title>{{ $title ? $title.' · Kantin Kita' : 'Kantin Kita' }}</title>
     <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -43,7 +44,7 @@
     }"
     x-bind:style="sidebarCollapsed ? { '--sidebar-w': '5rem' } : { '--sidebar-w': '16rem' }"
 >
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow">
         {{ __('Lewati ke konten') }}
     </a>
 
@@ -60,7 +61,7 @@
         <aside class="relative h-full w-72 max-w-[85%] border-r border-ink-900/10 bg-surface shadow-xl">
             <button
                 type="button"
-                class="absolute right-3 top-3 rounded-lg p-1.5 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                class="absolute right-3 top-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1.5 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
                 x-on:click="sidebarOpen = false"
                 aria-label="{{ __('Tutup navigasi') }}"
             >
@@ -76,7 +77,7 @@
             <div class="flex h-16 items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
                 <button
                     type="button"
-                    class="-ml-1 rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
+                    class="-ml-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 lg:hidden"
                     x-on:click="sidebarOpen = true"
                     aria-label="{{ __('Buka navigasi') }}"
                     title="{{ __('Buka navigasi') }}"
@@ -86,7 +87,7 @@
 
                 <button
                     type="button"
-                    class="-ml-1 hidden rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:inline-flex"
+                    class="-ml-1 hidden min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 lg:inline-flex"
                     x-on:click="toggleSidebarCollapsed()"
                     aria-controls="app-sidebar"
                     aria-expanded="true"

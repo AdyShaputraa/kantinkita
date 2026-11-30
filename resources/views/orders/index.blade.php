@@ -108,7 +108,7 @@
                                                 <span
                                                     @class([
                                                         'h-2.5 w-2.5 rounded-full',
-                                                        'bg-brand-600 ring-4 ring-brand-500/20' => $isCurrent,
+                                                        'bg-brand-600 ring-4 ring-brand-600/20' => $isCurrent,
                                                         'bg-success-600 ring-2 ring-surface' => $isDone,
                                                         'bg-ink-900/20 ring-2 ring-surface' => $stepState === 'pending',
                                                     ])
