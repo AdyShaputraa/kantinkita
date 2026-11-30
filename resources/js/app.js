@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import cart from './cart';
+import initMidtrans from './midtrans';
 import initOrderTracking from './motion/order-tracking';
 
 const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
@@ -53,4 +54,5 @@ Alpine.data('cart', cart);
 
 Alpine.start();
 
+initMidtrans();
 initOrderTracking();

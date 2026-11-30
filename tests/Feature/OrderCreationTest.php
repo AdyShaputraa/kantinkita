@@ -272,6 +272,48 @@ class OrderCreationTest extends TestCase
         $this->assertSame(5, $menu->fresh()->stok);
     }
 
+    public function test_midtrans_payment_is_accepted_and_linked_to_the_order_code(): void
+    {
+        $user = $this->pemesan();
+        $menu = MenuItem::factory()->create(['harga' => 15000, 'stok' => 5]);
+
+        $response = $this->actingAs($user)->post('/pesanan', $this->payload(
+            [['menu_id' => $menu->id, 'jumlah' => 2]],
+            ['metode_bayar' => PaymentMethod::Midtrans->value],
+        ));
+
+        $order = Order::query()->firstOrFail();
+        $payment = $order->payment()->sole();
+
+        $response
+            ->assertRedirect(route('orders.show', $order))
+            ->assertSessionHas('open_midtrans', true);
+
+        $this->assertSame(PaymentMethod::Midtrans, $payment->metode_bayar);
+        $this->assertSame($order->kode_pesanan, $payment->midtrans_order_id);
+        $this->assertNull($payment->snap_token);
+    }
+
+    public function test_legacy_qris_and_transfer_methods_are_rejected(): void
+    {
+        $user = $this->pemesan();
+        $menu = MenuItem::factory()->create(['stok' => 5]);
+
+        foreach ([PaymentMethod::Qris, PaymentMethod::Transfer] as $method) {
+            $this->actingAs($user)
+                ->from('/katalog')
+                ->post('/pesanan', $this->payload(
+                    [['menu_id' => $menu->id, 'jumlah' => 1]],
+                    ['metode_bayar' => $method->value],
+                ))
+                ->assertRedirect('/katalog')
+                ->assertSessionHasErrors('metode_bayar');
+        }
+
+        $this->assertSame(0, Order::query()->count());
+        $this->assertSame(5, $menu->fresh()->stok);
+    }
+
     private function pemesan(): User
     {
         return User::factory()->pemesan()->create(['nama_lengkap' => 'Siti Aminah']);

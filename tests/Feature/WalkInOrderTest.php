@@ -161,10 +161,31 @@ class WalkInOrderTest extends TestCase
             ->assertSee('name="nama_pemesan"', false)
             ->assertSee('action="'.route('kasir.orders.walk-in.store').'"', false)
             ->assertSee('name="metode_bayar"', false)
+            ->assertSee('value="tunai"', false)
+            ->assertDontSee('value="midtrans"', false)
             ->assertSee('Simpan Pesanan')
             ->assertSee('x-data="cart(', false)
             ->assertSee($active->nama_menu)
             ->assertDontSee('Menu Nonaktif');
+    }
+
+    public function test_walk_in_rejects_non_cash_payment(): void
+    {
+        $kasir = User::factory()->kasir()->create();
+        $menu = MenuItem::factory()->create(['stok' => 5]);
+
+        $this->actingAs($kasir)
+            ->from(route('kasir.orders.walk-in.create'))
+            ->post(route('kasir.orders.walk-in.store'), [
+                'nama_pemesan' => 'Rina',
+                'items' => [['menu_id' => $menu->id, 'jumlah' => 1]],
+                'metode_bayar' => PaymentMethod::Midtrans->value,
+            ])
+            ->assertRedirect(route('kasir.orders.walk-in.create'))
+            ->assertSessionHasErrors('metode_bayar');
+
+        $this->assertSame(0, Order::query()->count());
+        $this->assertSame(5, $menu->fresh()->stok);
     }
 
     public function test_pemesan_and_dapur_cannot_access_or_store_walk_in_order(): void

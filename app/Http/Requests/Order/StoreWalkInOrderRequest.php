@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests\Order;
 
+use App\Enums\PaymentMethod;
+use Illuminate\Validation\Rule;
+
 class StoreWalkInOrderRequest extends StoreOrderRequest
 {
     protected function prepareForValidation(): void
@@ -18,6 +21,7 @@ class StoreWalkInOrderRequest extends StoreOrderRequest
     {
         return array_merge(parent::rules(), [
             'nama_pemesan' => ['required', 'string', 'max:100'],
+            'metode_bayar' => ['required', Rule::in([PaymentMethod::Tunai->value])],
         ]);
     }
 

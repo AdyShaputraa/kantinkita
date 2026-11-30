@@ -113,6 +113,31 @@ Akun ini hanya untuk pengembangan lokal. Ganti kata sandi sebelum dipakai di lin
 
 Seeder yang sama juga mengisi 50 menu contoh lintas kategori, termasuk menu dengan stok habis dan beberapa menu nonaktif.
 
+## Pembayaran Midtrans
+
+Pembayaran tunai tetap berjalan tanpa konfigurasi tambahan. Untuk mengaktifkan Midtrans Snap, isi kredensial sandbox atau production di `.env`:
+
+```env
+MIDTRANS_MERCHANT_ID=
+MIDTRANS_CLIENT_KEY=
+MIDTRANS_SERVER_KEY=
+MIDTRANS_IS_PRODUCTION=false
+MIDTRANS_EXPIRY_MINUTES=30
+```
+
+Langkah aktivasi:
+
+1. Aktifkan Snap pada dashboard Midtrans dan salin Client Key serta Server Key.
+2. Jalankan `php artisan config:clear` setelah mengubah `.env`.
+3. Daftarkan URL notifikasi `https://<host-anda>/api/midtrans/notification` pada pengaturan Midtrans. Untuk pengembangan lokal, gunakan tunnel HTTPS seperti ngrok atau cloudflared karena Midtrans menolak endpoint HTTP.
+4. Jalankan scheduler agar pembayaran kedaluwarsa dan notifikasi yang terlewat tetap diproses:
+   ```bash
+   php artisan schedule:work
+   ```
+   Di server, tambahkan cron `* * * * * php /path/artisan schedule:run`. Command `midtrans:reconcile` berjalan setiap lima menit dan dapat dijalankan manual dengan `php artisan midtrans:reconcile`.
+
+Jika kredensial belum diisi, halaman pesanan Midtrans menampilkan peringatan dan pembayaran tunai tetap dapat digunakan. Jangan menyimpan kredensial Midtrans di repository.
+
 ## Instalasi tanpa Docker
 
 Bagian ini untuk menjalankan aplikasi langsung di host, tanpa Docker. Langkahnya sama untuk Windows, macOS, dan Linux; yang berbeda hanya cara memasang prasyarat. CI proyek juga menjalankan PHP dan MySQL langsung di runner, tanpa Docker.
