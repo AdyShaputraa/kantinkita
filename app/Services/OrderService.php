@@ -22,10 +22,37 @@ class OrderService
      */
     public function createOnline(User $user, array $data): Order
     {
+        return $this->createOrder([
+            'user_id' => $user->id,
+            'kasir_id' => null,
+            'nama_pemesan' => $user->nama_lengkap,
+            'tipe_pesanan' => OrderType::Online,
+        ], $user, $data);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function createWalkIn(User $kasir, array $data): Order
+    {
+        return $this->createOrder([
+            'user_id' => null,
+            'kasir_id' => $kasir->id,
+            'nama_pemesan' => (string) $data['nama_pemesan'],
+            'tipe_pesanan' => OrderType::WalkIn,
+        ], $kasir, $data);
+    }
+
+    /**
+     * @param  array{user_id: int|null, kasir_id: int|null, nama_pemesan: string, tipe_pesanan: OrderType}  $attributes
+     * @param  array<string, mixed>  $data
+     */
+    private function createOrder(array $attributes, User $actor, array $data): Order
+    {
         for ($attempt = 1; $attempt <= 3; $attempt++) {
             try {
-                return DB::transaction(function () use ($user, $data): Order {
-                    return $this->createOnlineOrder($user, $data);
+                return DB::transaction(function () use ($attributes, $actor, $data): Order {
+                    return $this->persistOrder($attributes, $actor, $data);
                 }, 3);
             } catch (UniqueConstraintViolationException $exception) {
                 if ($attempt === 3) {
@@ -38,9 +65,10 @@ class OrderService
     }
 
     /**
+     * @param  array{user_id: int|null, kasir_id: int|null, nama_pemesan: string, tipe_pesanan: OrderType}  $attributes
      * @param  array<string, mixed>  $data
      */
-    private function createOnlineOrder(User $user, array $data): Order
+    private function persistOrder(array $attributes, User $actor, array $data): Order
     {
         $items = collect($data['items'] ?? [])
             ->map(fn (array $item): array => [
@@ -99,16 +127,12 @@ class OrderService
             ];
         }
 
-        $order = Order::create([
+        $order = Order::create(array_merge($attributes, [
             'kode_pesanan' => $this->codeGenerator->generate(),
-            'user_id' => $user->id,
-            'kasir_id' => null,
-            'nama_pemesan' => $user->nama_lengkap,
-            'tipe_pesanan' => OrderType::Online,
             'total_harga' => $total,
             'status_pesanan' => OrderStatus::MenungguKonfirmasi,
             'catatan_pesanan' => $data['catatan_pesanan'] ?? null,
-        ]);
+        ]));
 
         foreach ($lines as $line) {
             $order->items()->create([
@@ -126,7 +150,7 @@ class OrderService
         ]);
 
         $order->statusLogs()->create([
-            'user_id' => $user->id,
+            'user_id' => $actor->id,
             'status_lama' => null,
             'status_baru' => OrderStatus::MenungguKonfirmasi,
         ]);

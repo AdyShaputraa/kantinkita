@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Kasir\MenuController;
+use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrderController;
 use App\Models\User;
@@ -99,6 +100,9 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
     Route::put('/menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
     Route::patch('/menus/{menu}/status', [MenuController::class, 'updateStatus'])->name('menus.status');
     Route::patch('/menus/{menu}/stok', [MenuController::class, 'updateStock'])->name('menus.stock');
+
+    Route::get('/orders/walk-in', [KasirOrderController::class, 'createWalkIn'])->name('orders.walk-in.create');
+    Route::post('/orders/walk-in', [KasirOrderController::class, 'storeWalkIn'])->name('orders.walk-in.store');
 
     Route::get('/orders', fn () => view('shared.placeholder', [
         'title' => __('Antrean Pesanan'),
