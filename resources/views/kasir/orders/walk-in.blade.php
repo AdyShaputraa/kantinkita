@@ -28,7 +28,7 @@
                                 type="search"
                                 x-model="q"
                                 placeholder="{{ __('Nama menu') }}"
-                                class="mt-1 block w-full rounded-lg border border-ink-900/15 bg-surface px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/75 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                                class="mt-1 block min-h-11 w-full rounded-lg border border-ink-900/15 bg-surface px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/75 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600"
                             >
                         </div>
 
@@ -39,7 +39,7 @@
                             <select
                                 id="walkin-category"
                                 x-model="kategoriFilter"
-                                class="mt-1 block w-full rounded-lg border border-ink-900/15 bg-surface px-3 py-2 text-sm shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                                class="mt-1 block min-h-11 w-full rounded-lg border border-ink-900/15 bg-surface px-3 py-2 text-sm shadow-sm transition focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600"
                             >
                                 <option value="">{{ __('Semua kategori') }}</option>
                                 @foreach ($categories as $category)
@@ -116,7 +116,7 @@
                 >
                     @csrf
 
-                    <x-card :title="__('Keranjang')">
+                    <x-card :title="__('Keranjang')" :heading-level="2">
                         <x-input
                             :label="__('Nama pelanggan')"
                             name="nama_pemesan"
@@ -130,6 +130,7 @@
                                 icon="heroicon-o-shopping-cart"
                                 :title="__('Keranjang masih kosong')"
                                 :description="__('Pilih menu lalu tambahkan ke keranjang.')"
+                                :heading-level="3"
                                 class="border-0 bg-transparent px-0 py-4"
                             />
                         </div>
@@ -154,7 +155,7 @@
 
                                             <button
                                                 type="button"
-                                                class="rounded-lg p-1.5 text-ink-700 transition hover:bg-danger-50 hover:text-danger-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger-600"
+                                                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1.5 text-ink-700 transition hover:bg-danger-50 hover:text-danger-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger-600"
                                                 x-on:click="remove(item)"
                                                 :aria-label="'{{ __('Hapus') }} ' + item.name"
                                             >
@@ -166,7 +167,7 @@
                                             <div class="inline-flex items-center rounded-lg border border-ink-900/10">
                                                 <button
                                                     type="button"
-                                                    class="inline-flex h-9 w-9 items-center justify-center text-ink-700 transition hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:pointer-events-none disabled:opacity-40"
+                                                    class="inline-flex h-11 w-11 items-center justify-center text-ink-700 transition hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 disabled:pointer-events-none disabled:opacity-40"
                                                     x-on:click="decrement(item)"
                                                     :disabled="item.qty <= 1"
                                                     :aria-label="'{{ __('Kurangi') }} ' + item.name"
@@ -178,7 +179,7 @@
 
                                                 <button
                                                     type="button"
-                                                    class="inline-flex h-9 w-9 items-center justify-center text-ink-700 transition hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:pointer-events-none disabled:opacity-40"
+                                                    class="inline-flex h-11 w-11 items-center justify-center text-ink-700 transition hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 disabled:pointer-events-none disabled:opacity-40"
                                                     x-on:click="increment(item)"
                                                     :disabled="item.qty >= item.stock"
                                                     :aria-label="'{{ __('Tambah') }} ' + item.name"
@@ -203,7 +204,7 @@
                                     rows="2"
                                     maxlength="500"
                                     x-model="catatan"
-                                    class="mt-1 block w-full rounded-lg border border-ink-900/15 bg-surface px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/75 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                                    class="mt-1 block min-h-11 w-full rounded-lg border border-ink-900/15 bg-surface px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/75 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600"
                                     placeholder="{{ __('Opsional, misalnya tanpa sambal.') }}"
                                 ></textarea>
                             </div>
@@ -213,7 +214,7 @@
 
                                 <div class="mt-2 flex flex-wrap gap-2">
                                     @foreach ($paymentMethods as $method)
-                                        <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-ink-900/15 px-3 py-2 text-sm">
+                                        <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-ink-900/15 px-3 py-2 text-sm">
                                             <input
                                                 type="radio"
                                                 name="metode_bayar"

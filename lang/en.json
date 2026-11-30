@@ -422,5 +422,6 @@
     "Pembayaran Midtrans sedang tidak tersedia. Coba lagi.": "Midtrans payment is temporarily unavailable. Try again.",
     "Sesi pembayaran Midtrans belum dibuat.": "The Midtrans payment session has not been created.",
     "Status pembayaran belum dapat diperiksa.": "Payment status cannot be checked yet.",
-    "Midtrans hanya mendukung total pesanan dalam rupiah bulat.": "Midtrans only supports order totals in whole rupiah."
+    "Midtrans hanya mendukung total pesanan dalam rupiah bulat.": "Midtrans only supports order totals in whole rupiah.",
+    "Kantin Kita, sistem pemesanan makanan kantin kampus untuk pesanan online, walk-in, pembayaran, dan pelacakan status.": "Kantin Kita, a campus canteen food ordering system for online orders, walk-in orders, payments, and status tracking."
 }

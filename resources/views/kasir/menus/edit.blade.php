@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('Ubah Menu')">
     <div class="space-y-6">
         <div>
-            <a href="{{ route('kasir.menus.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline">
+            <a href="{{ route('kasir.menus.index') }}" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-link hover:underline">
                 <x-heroicon-o-arrow-left class="h-4 w-4" />
                 {{ __('Kembali ke daftar menu') }}
             </a>

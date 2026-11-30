@@ -26,7 +26,7 @@
                 step="1"
                 required
                 value="{{ $menu->stok }}"
-                class="{{ $wide ? 'w-full' : 'w-20' }} rounded-lg border border-ink-900/15 bg-surface px-2.5 py-2 text-sm shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                class="{{ $wide ? 'min-h-11 w-full' : 'min-h-11 w-20' }} rounded-lg border border-ink-900/15 bg-surface px-2.5 py-2 text-sm shadow-sm transition focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600"
             >
             <span class="text-xs text-ink-700">{{ __('porsi') }}</span>
         </div>

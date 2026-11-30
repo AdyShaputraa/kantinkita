@@ -6,7 +6,7 @@
     x-on:keydown.escape="$el.open = false"
 >
     <summary
-        class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 [&::-webkit-details-marker]:hidden"
+        class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 [&::-webkit-details-marker]:hidden"
         aria-label="{{ __('Ubah bahasa') }}: {{ strtoupper(app()->getLocale()) }}"
         title="{{ __('Ubah bahasa') }}"
     >
@@ -34,7 +34,7 @@
                 type="submit"
                 lang="id"
                 @if (app()->getLocale() === 'id') aria-current="true" @endif
-                class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900"
+                class="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900"
             >
                 Indonesia
             </button>
@@ -48,7 +48,7 @@
                 type="submit"
                 lang="en"
                 @if (app()->getLocale() === 'en') aria-current="true" @endif
-                class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900"
+                class="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-ink-900/5 hover:text-ink-900"
             >
                 English
             </button>

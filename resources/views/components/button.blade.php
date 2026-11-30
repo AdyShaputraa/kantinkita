@@ -1,7 +1,7 @@
 @props(['variant' => 'primary', 'size' => 'md', 'href' => null, 'type' => 'button'])
 
 @php
-    $base = 'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
+    $base = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
 
     $variants = [
         'primary' => 'bg-brand-700 text-white hover:bg-brand-800',
