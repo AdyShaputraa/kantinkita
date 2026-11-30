@@ -16,6 +16,7 @@ use App\Http\Controllers\Kasir\OrderQueueController;
 use App\Http\Controllers\Kasir\PaymentController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderHistoryController;
 use App\Models\User;
 use App\Support\HomePath;
 use Illuminate\Support\Facades\Route;
@@ -87,13 +88,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:pemesan'])->group(function () {
     Route::post('/pesanan', [OrderController::class, 'store'])->name('orders.store');
 
-    Route::get('/pesanan-saya', fn () => view('shared.placeholder', [
-        'title' => __('Pesanan Saya'),
-        'description' => __('Riwayat dan pelacakan status pesanan Anda.'),
-        'icon' => 'heroicon-o-clipboard-document-list',
-        'heading' => __('Belum ada pesanan'),
-        'note' => __('Riwayat pesanan akan tersedia pada issue #34.'),
-    ]))->name('orders.index');
+    Route::get('/pesanan-saya', [OrderHistoryController::class, 'index'])->name('orders.index');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->group(function () {
