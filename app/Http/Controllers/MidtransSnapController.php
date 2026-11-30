@@ -101,7 +101,7 @@ class MidtransSnapController extends Controller
         }
 
         try {
-            $status = $client->getStatus($payment->midtrans_order_id);
+            $status = $client->getPaymentStatus($payment);
         } catch (MidtransException $exception) {
             report($exception);
 

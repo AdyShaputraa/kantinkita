@@ -77,4 +77,30 @@ class MidtransReconcileTest extends TestCase
 
         $this->artisan('midtrans:reconcile')->assertExitCode(1);
     }
+
+    public function test_cancelled_snap_status_cancels_without_waiting_for_expiry(): void
+    {
+        $this->configureMidtrans();
+        $order = $this->createMidtransOrder();
+        $order->payment()->update([
+            'snap_token' => 'snap-cancel-token',
+            'snap_expires_at' => now()->addMinutes(30),
+        ]);
+        $menu = $order->items()->first()->menu;
+
+        Http::fake([
+            'api.sandbox.midtrans.com/v2/*' => Http::response(['error' => 'Access denied'], 403),
+            'app.sandbox.midtrans.com/snap/v1/transactions/*/status' => Http::response(
+                $this->midtransPayload($order, ['transaction_status' => 'cancel']),
+                200,
+            ),
+        ]);
+
+        $this->artisan('midtrans:reconcile', ['order' => $order->kode_pesanan])
+            ->assertExitCode(0);
+
+        $this->assertSame(OrderStatus::Dibatalkan, $order->fresh()->status_pesanan);
+        $this->assertSame(PaymentStatus::Dibatalkan, $order->payment()->sole()->status_bayar);
+        $this->assertSame(20, $menu->fresh()->stok);
+    }
 }

@@ -52,7 +52,7 @@ class MidtransReconcile extends Command
             }
 
             try {
-                $status = $client->getStatus($payment->midtrans_order_id);
+                $status = $client->getPaymentStatus($payment);
             } catch (MidtransException $exception) {
                 $this->error(sprintf('%s: %s', $payment->midtrans_order_id, $exception->getMessage()));
 
