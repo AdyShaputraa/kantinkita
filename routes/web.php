@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\OrderController;
 use App\Models\User;
 use App\Support\HomePath;
 use Illuminate\Support\Facades\Route;
@@ -77,6 +78,8 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:pemesan'])->group(function () {
+    Route::post('/pesanan', [OrderController::class, 'store'])->name('orders.store');
+
     Route::get('/pesanan-saya', fn () => view('shared.placeholder', [
         'title' => __('Pesanan Saya'),
         'description' => __('Riwayat dan pelacakan status pesanan Anda.'),

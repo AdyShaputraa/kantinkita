@@ -133,9 +133,19 @@
             </div>
 
             <aside class="lg:sticky lg:top-20" aria-label="{{ __('Keranjang') }}">
+                @if ($errors->any())
+                    <x-alert type="error" class="mb-4">
+                        <ul class="list-disc space-y-1 pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </x-alert>
+                @endif
+
                 <form
                     method="POST"
-                    action="{{ url('/pesanan') }}"
+                    action="{{ route('orders.store') }}"
                     x-on:submit="if (! isValid()) { $event.preventDefault(); }"
                 >
                     @csrf

@@ -157,7 +157,7 @@ class CatalogPageTest extends TestCase
             ->assertSee('Keranjang masih kosong')
             ->assertSee('Pilih menu lalu tambahkan ke keranjang.')
             ->assertSee('x-data="cart(', false)
-            ->assertSee('action="'.url('/pesanan').'"', false)
+            ->assertSee('action="'.route('orders.store').'"', false)
             ->assertSee('name="catatan_pesanan"', false)
             ->assertSee('name="metode_bayar"', false)
             ->assertSee('data-menu-id="'.$menu->id.'"', false)
