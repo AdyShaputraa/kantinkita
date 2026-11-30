@@ -3,22 +3,54 @@
 namespace App\Http\Controllers\Kasir;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Order\FilterOrderRequest;
 use App\Models\Order;
 use App\Models\User;
 use App\Services\OrderService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class OrderQueueController extends Controller
 {
-    public function index(): View
+    public function index(FilterOrderRequest $request): View
     {
-        $orders = Order::query()
-            ->with('payment')
-            ->today()
-            ->active()
+        $validated = $request->validated();
+        $filters = collect($validated)
+            ->filter(fn ($value): bool => filled($value))
+            ->all();
+
+        $hasFilters = $filters !== [];
+        $query = Order::query()->with('payment');
+
+        if ($hasFilters) {
+            $timezone = config('app.display_timezone', 'Asia/Jakarta');
+
+            $query
+                ->when($filters['kode'] ?? null, fn (Builder $query, string $kode): Builder => $query
+                    ->where('kode_pesanan', 'like', '%'.$kode.'%'))
+                ->when($filters['status_pesanan'] ?? null, fn (Builder $query, string $status): Builder => $query
+                    ->where('status_pesanan', $status))
+                ->when($filters['status_bayar'] ?? null, fn (Builder $query, string $status): Builder => $query
+                    ->whereHas('payment', fn (Builder $payment): Builder => $payment
+                        ->where('status_bayar', $status)));
+
+            if (! empty($filters['tanggal_mulai'])) {
+                $query->where('created_at', '>=', Carbon::parse($filters['tanggal_mulai'], $timezone)->startOfDay()->utc());
+            }
+
+            if (! empty($filters['tanggal_akhir'])) {
+                $query->where('created_at', '<=', Carbon::parse($filters['tanggal_akhir'], $timezone)->endOfDay()->utc());
+            }
+        } else {
+            $query->today()->active();
+        }
+
+        $orders = $query
             ->orderBy('created_at')
             ->orderBy('id')
             ->paginate(15)
@@ -26,6 +58,14 @@ class OrderQueueController extends Controller
 
         return view('kasir.orders.index', [
             'orders' => $orders,
+            'filters' => $filters,
+            'hasFilters' => $hasFilters,
+            'statusOptions' => collect(OrderStatus::cases())
+                ->mapWithKeys(fn (OrderStatus $status): array => [$status->value => $status->label()])
+                ->all(),
+            'paymentStatusOptions' => collect(PaymentStatus::cases())
+                ->mapWithKeys(fn (PaymentStatus $status): array => [$status->value => $status->label()])
+                ->all(),
         ]);
     }
 

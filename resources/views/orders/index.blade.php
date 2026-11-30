@@ -10,6 +10,7 @@
                 icon="heroicon-o-clipboard-document-list"
                 :title="__('Belum ada pesanan')"
                 :description="__('Pesanan yang Anda buat akan muncul di sini.')"
+                :heading-level="2"
             >
                 <x-slot:action>
                     <x-button :href="route('catalog.index')" variant="secondary" size="sm" class="min-h-11">
