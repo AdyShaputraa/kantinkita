@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Dapur\OrderQueueController as DapurOrderQueueController;
+use App\Http\Controllers\Kasir\CancellationController;
 use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
 use App\Http\Controllers\Kasir\OrderQueueController;
@@ -115,7 +116,7 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
     Route::post('/orders/{order}/process', [OrderQueueController::class, 'process'])->name('orders.process');
     Route::post('/orders/{order}/ready', [OrderQueueController::class, 'ready'])->name('orders.ready');
     Route::post('/orders/{order}/complete', [OrderQueueController::class, 'complete'])->name('orders.complete');
-    Route::post('/orders/{order}/cancel', [OrderQueueController::class, 'cancel'])->name('orders.cancel');
+    Route::post('/orders/{order}/cancel', [CancellationController::class, 'store'])->name('orders.cancel');
 
     Route::get('/reports', fn () => view('shared.placeholder', [
         'title' => __('Laporan Penjualan'),
