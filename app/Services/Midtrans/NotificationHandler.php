@@ -52,7 +52,7 @@ class NotificationHandler
         }
 
         try {
-            $status = $this->client->getStatus($orderId);
+            $status = $this->client->getPaymentStatus($payment);
         } catch (MidtransException $exception) {
             Log::error('Challenge status Midtrans gagal.', [
                 'order_id' => $orderId,

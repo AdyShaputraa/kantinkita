@@ -5,14 +5,16 @@
     $isPassword = $type === 'password';
     $inputValue = $isPassword ? null : old($name, $value);
     $hasError = $errors->has($name);
+    $hintId = $hint ? $id.'-hint' : null;
+    $describedBy = collect([$hasError ? $id.'-error' : null, $hintId])->filter()->implode(' ');
 
-    $inputClasses = 'block w-full rounded-lg border bg-surface px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/75 focus:outline-none focus:ring-1 '
+    $inputClasses = 'block min-h-11 w-full rounded-lg border bg-surface px-3 py-2 text-sm shadow-sm transition placeholder:text-ink-700/75 focus:outline-none focus:ring-2 '
         .($hasError
             ? 'border-danger-600 focus:border-danger-600 focus:ring-danger-600'
-            : 'border-ink-900/15 focus:border-brand-500 focus:ring-brand-500');
+            : 'border-ink-900/15 focus:border-brand-600 focus:ring-brand-600');
 
     if ($isPassword) {
-        $inputClasses .= ' pr-10';
+        $inputClasses .= ' pr-12';
     } else {
         $inputClasses = 'mt-1 '.$inputClasses;
     }
@@ -36,7 +38,8 @@
                 type="password"
                 x-bind:type="show ? 'text' : 'password'"
                 value="{{ $inputValue }}"
-                @if ($hasError) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif
+                @if ($hasError) aria-invalid="true" @endif
+                @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif
                 {{ $attributes->merge(['class' => $inputClasses]) }}
             />
 
@@ -46,7 +49,7 @@
                 x-bind:aria-pressed="show"
                 x-bind:aria-label="show ? '{{ __('Sembunyikan kata sandi') }}' : '{{ __('Tampilkan kata sandi') }}'"
                 x-bind:title="show ? '{{ __('Sembunyikan kata sandi') }}' : '{{ __('Tampilkan kata sandi') }}'"
-                class="absolute inset-y-0 right-0 flex items-center rounded-r-lg px-3 text-ink-700 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                class="absolute inset-y-0 right-0 flex min-w-11 items-center justify-center rounded-r-lg px-3 text-ink-700 hover:text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
             >
                 <x-heroicon-o-eye class="h-4 w-4" x-show="!show" />
                 <x-heroicon-o-eye-slash class="h-4 w-4" x-show="show" x-cloak />
@@ -58,13 +61,14 @@
             name="{{ $name }}"
             type="{{ $type }}"
             value="{{ $inputValue }}"
-            @if ($hasError) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif
+            @if ($hasError) aria-invalid="true" @endif
+            @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif
             {{ $attributes->merge(['class' => $inputClasses]) }}
         />
     @endif
 
     @if ($hint)
-        <p class="mt-1 text-xs text-ink-700">{{ $hint }}</p>
+        <p id="{{ $hintId }}" class="mt-1 text-xs text-ink-700">{{ $hint }}</p>
     @endif
 
     @error($name)

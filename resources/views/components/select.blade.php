@@ -4,6 +4,8 @@
     $id = $attributes->get('id', $name);
     $current = old($name, $selected);
     $hasError = $errors->has($name);
+    $hintId = $hint ? $id.'-hint' : null;
+    $describedBy = collect([$hasError ? $id.'-error' : null, $hintId])->filter()->implode(' ');
 @endphp
 
 <div>
@@ -19,12 +21,13 @@
     <select
         id="{{ $id }}"
         name="{{ $name }}"
-        @if ($hasError) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif
+        @if ($hasError) aria-invalid="true" @endif
+        @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif
         {{ $attributes->merge([
-            'class' => 'mt-1 block w-full rounded-lg border bg-surface px-3 py-2 text-sm shadow-sm transition focus:outline-none focus:ring-1 '
+            'class' => 'mt-1 block min-h-11 w-full rounded-lg border bg-surface px-3 py-2 text-sm shadow-sm transition focus:outline-none focus:ring-2 '
                 .($hasError
                     ? 'border-danger-600 focus:border-danger-600 focus:ring-danger-600'
-                    : 'border-ink-900/15 focus:border-brand-500 focus:ring-brand-500'),
+                    : 'border-ink-900/15 focus:border-brand-600 focus:ring-brand-600'),
         ]) }}
     >
         @if ($placeholder)
@@ -37,7 +40,7 @@
     </select>
 
     @if ($hint)
-        <p class="mt-1 text-xs text-ink-700">{{ $hint }}</p>
+        <p id="{{ $hintId }}" class="mt-1 text-xs text-ink-700">{{ $hint }}</p>
     @endif
 
     @error($name)

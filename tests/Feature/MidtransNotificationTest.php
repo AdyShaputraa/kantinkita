@@ -287,4 +287,30 @@ class MidtransNotificationTest extends TestCase
             'event' => 'reversal_after_paid',
         ]);
     }
+
+    public function test_challenge_uses_snap_status_when_core_api_is_forbidden(): void
+    {
+        $this->configureMidtrans();
+        $order = $this->createMidtransOrder();
+        $order->payment()->update(['snap_token' => 'snap-settlement-token']);
+
+        $payload = $this->midtransPayload($order, ['transaction_status' => 'settlement']);
+
+        Http::fake([
+            'api.sandbox.midtrans.com/v2/*' => Http::response(['error' => 'Access denied'], 403),
+            'app.sandbox.midtrans.com/snap/v1/transactions/*/status' => Http::response(
+                $this->midtransPayload($order, ['transaction_status' => 'settlement']),
+                200,
+            ),
+        ]);
+
+        $this->postJson(route('midtrans.notification'), $payload)->assertOk();
+
+        $this->assertSame(PaymentStatus::Lunas, $order->payment()->sole()->status_bayar);
+        $this->assertDatabaseHas('payment_events', [
+            'payment_id' => $order->payment->id,
+            'source' => 'midtrans_notification',
+            'event' => 'paid',
+        ]);
+    }
 }

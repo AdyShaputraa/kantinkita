@@ -56,7 +56,7 @@
 
                                 <button
                                     type="button"
-                                    class="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-accent-soft-text/25 bg-surface/50 px-3 py-1.5 text-xs font-semibold text-accent-soft-text transition-colors hover:bg-surface/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-accent-soft"
+                                    class="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-accent-soft-text/25 bg-surface/50 px-3 py-1.5 text-xs font-semibold text-accent-soft-text transition-colors hover:bg-surface/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-accent-soft"
                                     data-copy-code="{{ $order->kode_pesanan }}"
                                     data-label-default="{{ __('Salin kode') }}"
                                     data-label-copied="{{ __('Tersalin') }}"

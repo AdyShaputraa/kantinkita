@@ -66,6 +66,8 @@
 .dark {
     color-scheme: dark;
 
+    --tw-ring-offset-color: var(--color-ink-50);
+
     --color-ink-50: #10100e;
     --color-ink-100: #1a1916;
     --color-ink-700: #b9b1a5;
@@ -91,4 +93,11 @@
 
 [x-cloak] {
     display: none !important;
+}
+
+@layer base {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--color-brand-600);
+        outline-offset: 2px;
+    }
 }

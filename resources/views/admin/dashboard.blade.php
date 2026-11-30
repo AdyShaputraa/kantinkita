@@ -13,19 +13,19 @@
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <x-card :title="__('Area kasir')" :description="__('Pantau menu, stok, dan laporan penjualan.')">
+            <x-card :title="__('Area kasir')" :description="__('Pantau menu, stok, dan laporan penjualan.')" :heading-level="2">
                 <x-button href="{{ route('kasir.dashboard') }}" variant="secondary">
                     {{ __('Buka dashboard kasir') }}
                 </x-button>
             </x-card>
 
-            <x-card :title="__('Area dapur')" :description="__('Lihat antrean pesanan yang perlu disiapkan.')">
+            <x-card :title="__('Area dapur')" :description="__('Lihat antrean pesanan yang perlu disiapkan.')" :heading-level="2">
                 <x-button href="{{ route('dapur.queue') }}" variant="secondary">
                     {{ __('Buka antrean dapur') }}
                 </x-button>
             </x-card>
 
-            <x-card :title="__('Area pemesan')" :description="__('Lihat katalog dan halaman pesanan pelanggan.')">
+            <x-card :title="__('Area pemesan')" :description="__('Lihat katalog dan halaman pesanan pelanggan.')" :heading-level="2">
                 <x-button href="{{ route('catalog.index') }}" variant="secondary">
                     {{ __('Buka katalog') }}
                 </x-button>

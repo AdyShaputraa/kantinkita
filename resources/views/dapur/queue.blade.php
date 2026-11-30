@@ -14,7 +14,7 @@
                     <a
                         href="{{ route('dapur.queue', ['status' => $filter['status']->value]) }}"
                         @class([
-                            'inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
+                            'inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
                             'bg-accent-soft text-accent-soft-text' => $selectedStatus === $filter['status'],
                             'text-ink-700 hover:bg-ink-900/5 hover:text-ink-900' => $selectedStatus !== $filter['status'],
                         ])

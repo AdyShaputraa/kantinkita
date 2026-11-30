@@ -29,7 +29,7 @@
 
             <button
                 type="button"
-                class="rounded-lg p-1 text-ink-700 transition hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1 text-ink-700 transition hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
                 x-on:click="open = false"
                 aria-label="{{ __('Tutup') }}"
             >
