@@ -138,6 +138,23 @@ class OrderCreationTest extends TestCase
         $this->assertSame(0, Order::query()->count());
     }
 
+    public function test_out_of_stock_menu_is_rejected(): void
+    {
+        $user = $this->pemesan();
+        $menu = MenuItem::factory()->habis()->create(['nama_menu' => 'Menu Habis']);
+
+        $this->actingAs($user)
+            ->from('/katalog')
+            ->post('/pesanan', $this->payload([
+                ['menu_id' => $menu->id, 'jumlah' => 1],
+            ]))
+            ->assertRedirect('/katalog')
+            ->assertSessionHasErrors('items');
+
+        $this->assertSame(0, $menu->fresh()->stok);
+        $this->assertSame(0, Order::query()->count());
+    }
+
     public function test_price_snapshot_survives_menu_price_change(): void
     {
         $user = $this->pemesan();
