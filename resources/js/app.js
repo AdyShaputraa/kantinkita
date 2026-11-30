@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import cart from './cart';
 
 const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -46,5 +47,7 @@ Alpine.store('theme', {
 });
 
 window.Alpine = Alpine;
+
+Alpine.data('cart', cart);
 
 Alpine.start();

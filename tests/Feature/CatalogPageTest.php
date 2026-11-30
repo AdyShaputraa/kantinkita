@@ -142,6 +142,31 @@ class CatalogPageTest extends TestCase
             ->assertSee('Nasi Goreng');
     }
 
+    public function test_catalog_page_contains_cart_form(): void
+    {
+        $menu = MenuItem::factory()->create([
+            'nama_menu' => 'Nasi Goreng',
+            'harga' => 15000,
+            'stok' => 5,
+        ]);
+
+        $this->actingAs(User::factory()->pemesan()->create())
+            ->get('/katalog')
+            ->assertOk()
+            ->assertSee('Keranjang')
+            ->assertSee('Keranjang masih kosong')
+            ->assertSee('Pilih menu lalu tambahkan ke keranjang.')
+            ->assertSee('x-data="cart(', false)
+            ->assertSee('action="'.url('/pesanan').'"', false)
+            ->assertSee('name="catatan_pesanan"', false)
+            ->assertSee('name="metode_bayar"', false)
+            ->assertSee('data-menu-id="'.$menu->id.'"', false)
+            ->assertSee('data-menu-price="15000"', false)
+            ->assertSee('data-menu-stock="5"', false)
+            ->assertSee('items.length === 0', false)
+            ->assertSee('item.price * item.qty', false);
+    }
+
     private function addButton(string $html, int $menuId): \DOMElement
     {
         $document = new \DOMDocument;
