@@ -9,7 +9,6 @@ use App\Models\User;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class OrderQueueController extends Controller
@@ -35,6 +34,11 @@ class OrderQueueController extends Controller
         return $this->transition($request, $order, OrderStatus::Diproses, $orderService, 'Pesanan :kode mulai diproses.');
     }
 
+    public function ready(Request $request, Order $order, OrderService $orderService): RedirectResponse
+    {
+        return $this->transition($request, $order, OrderStatus::SiapDiambil, $orderService, 'Pesanan :kode siap diambil.');
+    }
+
     public function complete(Request $request, Order $order, OrderService $orderService): RedirectResponse
     {
         return $this->transition($request, $order, OrderStatus::Selesai, $orderService, 'Pesanan :kode selesai.');
@@ -57,8 +61,6 @@ class OrderQueueController extends Controller
         if (! $user instanceof User) {
             abort(403);
         }
-
-        Gate::authorize('transitionTo', [$order, $target]);
 
         $orderService->transition($order, $target, $user);
 
