@@ -120,6 +120,23 @@ class OrderQueueTest extends TestCase
             ->assertDontSee('Batalkan');
     }
 
+    public function test_processing_order_offers_ready_action(): void
+    {
+        $order = $this->createOrder([
+            'status_pesanan' => OrderStatus::Diproses,
+        ], ['status_bayar' => PaymentStatus::Lunas]);
+
+        $this->actingAs(User::factory()->kasir()->create())
+            ->get('/kasir/orders')
+            ->assertOk()
+            ->assertSee($order->kode_pesanan)
+            ->assertSee('Siap Diambil')
+            ->assertDontSee('Proses')
+            ->assertDontSee('Selesai')
+            ->assertDontSee('Tandai Lunas')
+            ->assertDontSee('Batalkan');
+    }
+
     public function test_cashier_can_process_paid_order_and_log_the_transition(): void
     {
         $kasir = User::factory()->kasir()->create();
@@ -147,11 +164,36 @@ class OrderQueueTest extends TestCase
         $kasir = User::factory()->kasir()->create();
 
         $this->actingAs($kasir)
+            ->from(route('kasir.orders.index'))
             ->post(route('kasir.orders.process', $order))
-            ->assertForbidden();
+            ->assertRedirect(route('kasir.orders.index'))
+            ->assertSessionHasErrors('status');
 
         $this->assertSame(OrderStatus::MenungguKonfirmasi, $order->fresh()->status_pesanan);
         $this->assertSame(0, $order->statusLogs()->count());
+    }
+
+    public function test_cashier_can_mark_processing_order_ready_and_log_the_transition(): void
+    {
+        $kasir = User::factory()->kasir()->create();
+        $order = $this->createOrder([
+            'status_pesanan' => OrderStatus::Diproses,
+        ], ['status_bayar' => PaymentStatus::Lunas]);
+
+        $this->actingAs($kasir)
+            ->post(route('kasir.orders.ready', $order))
+            ->assertRedirect(route('kasir.orders.index'))
+            ->assertSessionHas('success');
+
+        $order->refresh();
+
+        $this->assertSame(OrderStatus::SiapDiambil, $order->status_pesanan);
+
+        $log = $order->statusLogs()->sole();
+
+        $this->assertSame(OrderStatus::Diproses, $log->status_lama);
+        $this->assertSame(OrderStatus::SiapDiambil, $log->status_baru);
+        $this->assertSame($kasir->id, $log->user_id);
     }
 
     public function test_cashier_can_complete_ready_order_and_log_the_transition(): void
@@ -196,8 +238,10 @@ class OrderQueueTest extends TestCase
         $this->assertSame(1, $order->statusLogs()->count());
 
         $this->actingAs($kasir)
+            ->from(route('kasir.orders.index'))
             ->post(route('kasir.orders.cancel', $order))
-            ->assertForbidden();
+            ->assertRedirect(route('kasir.orders.index'))
+            ->assertSessionHasErrors('status');
 
         $this->assertSame(7, $menu->fresh()->stok);
         $this->assertSame(1, $order->statusLogs()->count());
@@ -208,8 +252,10 @@ class OrderQueueTest extends TestCase
         $order = $this->createOrder(paymentOverrides: ['status_bayar' => PaymentStatus::Lunas]);
 
         $this->actingAs(User::factory()->kasir()->create())
+            ->from(route('kasir.orders.index'))
             ->post(route('kasir.orders.complete', $order))
-            ->assertForbidden();
+            ->assertRedirect(route('kasir.orders.index'))
+            ->assertSessionHasErrors('status');
 
         $this->assertSame(OrderStatus::MenungguKonfirmasi, $order->fresh()->status_pesanan);
     }

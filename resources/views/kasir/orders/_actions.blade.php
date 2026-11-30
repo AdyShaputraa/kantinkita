@@ -24,6 +24,17 @@
     </form>
 @endcan
 
+@can('transitionTo', [$order, \App\Enums\OrderStatus::SiapDiambil])
+    <form method="POST" action="{{ route('kasir.orders.ready', $order) }}">
+        @csrf
+
+        <x-button type="submit" size="sm" class="min-h-11">
+            <x-heroicon-o-check-badge class="h-4 w-4" />
+            {{ __('Siap Diambil') }}
+        </x-button>
+    </form>
+@endcan
+
 @can('transitionTo', [$order, \App\Enums\OrderStatus::Selesai])
     <form method="POST" action="{{ route('kasir.orders.complete', $order) }}">
         @csrf

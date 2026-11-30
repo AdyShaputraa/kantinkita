@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\Dapur\OrderController as DapurOrderController;
 use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\Kasir\OrderController as KasirOrderController;
 use App\Http\Controllers\Kasir\OrderQueueController;
@@ -112,6 +113,7 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
 
     Route::get('/orders', [OrderQueueController::class, 'index'])->name('orders.index');
     Route::post('/orders/{order}/process', [OrderQueueController::class, 'process'])->name('orders.process');
+    Route::post('/orders/{order}/ready', [OrderQueueController::class, 'ready'])->name('orders.ready');
     Route::post('/orders/{order}/complete', [OrderQueueController::class, 'complete'])->name('orders.complete');
     Route::post('/orders/{order}/cancel', [OrderQueueController::class, 'cancel'])->name('orders.cancel');
 
@@ -126,6 +128,7 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
 
 Route::middleware(['auth', 'role:dapur'])->prefix('dapur')->name('dapur.')->group(function () {
     Route::get('/queue', fn () => view('dapur.queue'))->name('queue');
+    Route::post('/orders/{order}/ready', [DapurOrderController::class, 'ready'])->name('orders.ready');
 });
 
 if (app()->environment(['local', 'testing'])) {
