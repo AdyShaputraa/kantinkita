@@ -3,6 +3,18 @@
     $role = $user?->roleValue();
     $payment = $order->payment;
 
+    $stepStatuses = [
+        \App\Enums\OrderStatus::MenungguKonfirmasi,
+        \App\Enums\OrderStatus::Diproses,
+        \App\Enums\OrderStatus::SiapDiambil,
+        \App\Enums\OrderStatus::Selesai,
+    ];
+    $stepLabels = [__('Menunggu'), __('Diproses'), __('Siap Diambil'), __('Selesai')];
+    $isCancelled = $order->status_pesanan === \App\Enums\OrderStatus::Dibatalkan;
+    $currentIndex = array_search($order->status_pesanan, $stepStatuses, true);
+    $currentStep = $currentIndex === false ? 0 : $currentIndex;
+    $progress = $currentStep / 3;
+
     [$backUrl, $backLabel, $backIcon] = match ($role) {
         'kasir' => [route('kasir.orders.index'), __('Kembali ke antrean'), 'heroicon-o-arrow-left'],
         'dapur' => [route('dapur.queue'), __('Kembali ke antrean dapur'), 'heroicon-o-arrow-left'],
@@ -12,7 +24,7 @@
 @endphp
 
 <x-layouts.app :title="__('Ringkasan Pesanan')">
-    <div class="space-y-6">
+    <div class="space-y-6" data-motion="order-tracking">
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h1 class="font-display text-2xl font-semibold">{{ __('Ringkasan Pesanan') }}</h1>
@@ -41,9 +53,30 @@
                                 <p class="mt-1 break-words font-display text-2xl font-semibold text-accent-soft-text sm:text-4xl">
                                     {{ $order->kode_pesanan }}
                                 </p>
+
+                                <button
+                                    type="button"
+                                    class="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-accent-soft-text/25 bg-surface/50 px-3 py-1.5 text-xs font-semibold text-accent-soft-text transition-colors hover:bg-surface/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-accent-soft"
+                                    data-copy-code="{{ $order->kode_pesanan }}"
+                                    data-label-default="{{ __('Salin kode') }}"
+                                    data-label-copied="{{ __('Tersalin') }}"
+                                    data-label-failed="{{ __('Gagal menyalin') }}"
+                                >
+                                    <span data-copy-icon="idle" class="inline-flex">
+                                        <x-heroicon-o-clipboard-document class="h-4 w-4" />
+                                    </span>
+                                    <span data-copy-icon="done" class="hidden">
+                                        <x-heroicon-o-check class="h-4 w-4" />
+                                    </span>
+                                    <span data-copy-label aria-live="polite">{{ __('Salin kode') }}</span>
+                                </button>
                             </div>
 
-                            <x-status-badge :status="$order->status_pesanan" class="shrink-0" />
+                            <x-status-badge
+                                :status="$order->status_pesanan"
+                                class="shrink-0"
+                                :data-status-pop="$order->status_pesanan->isActive() ? 'true' : null"
+                            />
                         </div>
 
                         <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-accent-soft-text">
@@ -160,13 +193,63 @@
             </div>
 
             <aside class="space-y-6 lg:sticky lg:top-20">
-                <div class="rounded-card border border-brand-600/20 bg-accent-soft p-5 text-accent-soft-text">
+                <div class="rounded-card border border-brand-600/20 bg-accent-soft p-5 text-accent-soft-text" data-next-step>
                     <div class="flex items-center gap-2">
                         <x-dynamic-component :component="$nextStepIcon" class="h-5 w-5 shrink-0" />
                         <h2 class="font-display text-lg font-semibold">{{ __('Langkah Berikutnya') }}</h2>
                     </div>
 
                     <p class="mt-2 text-sm">{{ $nextStep }}</p>
+
+                    <div class="mt-4" data-stepper>
+                        <div class="relative">
+                            <div class="absolute left-[12.5%] right-[12.5%] top-[5px] h-0.5 -translate-y-1/2 rounded-full bg-ink-900/15" aria-hidden="true">
+                                <div
+                                    class="h-full origin-left rounded-full {{ $isCancelled ? 'bg-danger-600' : 'bg-success-600' }}"
+                                    data-stepper-fill
+                                    data-progress="{{ number_format($progress, 4, '.', '') }}"
+                                ></div>
+                            </div>
+
+                            <ol class="grid grid-cols-4 gap-1" aria-label="{{ __('Progres pesanan') }}">
+                                @foreach ($stepStatuses as $index => $stepStatus)
+                                    @php
+                                        $isDone = ! $isCancelled && $index < $currentStep;
+                                        $isCurrent = ! $isCancelled && $index === $currentStep;
+                                        $isCancelledStep = $isCancelled && $index === 0;
+                                        $stepState = match (true) {
+                                            $isDone => 'done',
+                                            $isCurrent => 'current',
+                                            $isCancelledStep => 'cancelled',
+                                            default => 'pending',
+                                        };
+                                    @endphp
+
+                                    <li class="flex min-w-0 flex-col items-center text-center" @if ($isCurrent) aria-current="step" @endif>
+                                        <span
+                                            @class([
+                                                'h-2.5 w-2.5 rounded-full ring-4 ring-accent-soft',
+                                                'bg-success-600' => $isDone,
+                                                'bg-brand-600' => $isCurrent,
+                                                'bg-danger-600' => $isCancelledStep,
+                                                'bg-ink-900/20' => $stepState === 'pending',
+                                            ])
+                                            data-stepper-dot
+                                            data-step-state="{{ $stepState }}"
+                                        ></span>
+
+                                        <span @class([
+                                            'mt-2 text-[11px] font-medium leading-tight',
+                                            'font-semibold' => $isCurrent || $isCancelledStep,
+                                            'text-danger-700' => $isCancelledStep,
+                                        ])>
+                                            {{ $stepLabels[$index] }}
+                                        </span>
+                                    </li>
+                                @endforeach
+                            </ol>
+                        </div>
+                    </div>
                 </div>
 
                 <x-card :title="__('Detail Pemesan')">
