@@ -71,6 +71,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware('auth')->group(function () {
     Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
 
+    Route::get('/pesanan/{order:kode_pesanan}', [OrderController::class, 'show'])->name('orders.show');
+
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
 

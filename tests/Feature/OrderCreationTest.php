@@ -32,11 +32,11 @@ class OrderCreationTest extends TestCase
             ['menu_id' => $menu->id, 'jumlah' => 2],
         ], ['catatan_pesanan' => 'Tanpa sambal']));
 
-        $response
-            ->assertRedirect(route('catalog.index'))
-            ->assertSessionHas('success');
-
         $order = Order::query()->firstOrFail();
+
+        $response
+            ->assertRedirect(route('orders.show', $order))
+            ->assertSessionHas('success');
 
         $this->assertSame($user->id, $order->user_id);
         $this->assertNull($order->kasir_id);
@@ -79,12 +79,15 @@ class OrderCreationTest extends TestCase
         $nasi = MenuItem::factory()->create(['nama_menu' => 'Nasi', 'harga' => 10000, 'stok' => 5]);
         $es = MenuItem::factory()->create(['nama_menu' => 'Es Teh', 'harga' => 5000, 'stok' => 3]);
 
-        $this->actingAs($user)->post('/pesanan', $this->payload([
+        $response = $this->actingAs($user)->post('/pesanan', $this->payload([
             ['menu_id' => $nasi->id, 'jumlah' => 2],
             ['menu_id' => $es->id, 'jumlah' => 1],
-        ]))->assertRedirect(route('catalog.index'));
+        ]));
 
         $order = Order::query()->firstOrFail();
+
+        $response->assertRedirect(route('orders.show', $order));
+
         $items = $order->items->keyBy('menu_id');
 
         $this->assertSame('25000.00', $order->total_harga);
@@ -140,11 +143,13 @@ class OrderCreationTest extends TestCase
         $user = $this->pemesan();
         $menu = MenuItem::factory()->create(['harga' => 10000, 'stok' => 5]);
 
-        $this->actingAs($user)->post('/pesanan', $this->payload([
+        $response = $this->actingAs($user)->post('/pesanan', $this->payload([
             ['menu_id' => $menu->id, 'jumlah' => 2],
-        ]))->assertRedirect(route('catalog.index'));
+        ]));
 
         $order = Order::query()->firstOrFail();
+
+        $response->assertRedirect(route('orders.show', $order));
 
         $menu->update(['harga' => 15000]);
 
