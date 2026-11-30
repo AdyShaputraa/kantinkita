@@ -16,6 +16,10 @@
 
             <p class="text-sm font-semibold text-ink-900">{{ $item['label'] }}</p>
 
+            @if (! empty($item['description']))
+                <p class="mt-1 text-xs text-ink-700">{{ $item['description'] }}</p>
+            @endif
+
             <p class="mt-0.5 text-xs text-ink-700">
                 {{ $item['time'] }}
                 @if (! empty($item['actor']))
