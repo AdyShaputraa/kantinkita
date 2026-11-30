@@ -48,7 +48,7 @@ class OrderController extends Controller
     }
 
     /**
-     * @return array<int, array{label: string, time: string, actor: string|null, state: string}>
+     * @return array<int, array{label: string, description: string, time: string, actor: string|null, state: string}>
      */
     private function timeline(Order $order): array
     {
@@ -65,6 +65,9 @@ class OrderController extends Controller
 
                 return [
                     'label' => $log->status_baru->label(),
+                    'description' => $log->status_lama instanceof OrderStatus
+                        ? __('Dari :status', ['status' => $log->status_lama->label()])
+                        : __('Status awal pesanan.'),
                     'time' => local_time($log->created_at),
                     'actor' => $log->user?->nama_lengkap,
                     'state' => $state,

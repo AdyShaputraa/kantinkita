@@ -25,6 +25,12 @@
             </x-button>
         </div>
 
+        @if ($order->status_pesanan === \App\Enums\OrderStatus::Dibatalkan)
+            <div class="rounded-card border border-danger-600/20 bg-danger-50 px-4 py-3 text-sm font-medium text-danger-700">
+                {{ __('Pesanan ini dibatalkan. Stok sudah dikembalikan dan pembayaran tidak dilanjutkan.') }}
+            </div>
+        @endif
+
         <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
             <div class="space-y-6">
                 <x-card :padding="false">
