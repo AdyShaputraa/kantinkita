@@ -1,6 +1,8 @@
 <?php
 
+use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
+use App\Models\Order;
 use App\Models\User;
 use App\Services\OrderService;
 use Illuminate\Contracts\Console\Kernel;
@@ -39,15 +41,22 @@ try {
         usleep(5_000);
     }
 
-    $order = $app->make(OrderService::class)->createOnline($user, [
-        'items' => [
-            ['menu_id' => (int) $payload['menu_id'], 'jumlah' => 1],
-        ],
-        'metode_bayar' => PaymentMethod::Tunai->value,
-        'catatan_pesanan' => null,
-    ]);
+    if (($payload['action'] ?? 'create') === 'cancel') {
+        $order = Order::query()->findOrFail((int) $payload['order_id']);
+        $app->make(OrderService::class)->transition($order, OrderStatus::Dibatalkan, $user);
 
-    $writeResult(['status' => 'success', 'kode' => $order->kode_pesanan]);
+        $writeResult(['status' => 'success']);
+    } else {
+        $order = $app->make(OrderService::class)->createOnline($user, [
+            'items' => [
+                ['menu_id' => (int) $payload['menu_id'], 'jumlah' => 1],
+            ],
+            'metode_bayar' => PaymentMethod::Tunai->value,
+            'catatan_pesanan' => null,
+        ]);
+
+        $writeResult(['status' => 'success', 'kode' => $order->kode_pesanan]);
+    }
 } catch (Throwable $exception) {
     $message = $exception instanceof ValidationException
         ? collect($exception->errors())->flatten()->implode(' ')
