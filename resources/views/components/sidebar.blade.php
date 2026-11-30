@@ -4,7 +4,7 @@
     <a
         href="{{ url('/') }}"
         class="flex items-center gap-3 rounded-lg px-1 py-1"
-        aria-label="{{ __('Kantin Kita') }}"
+        aria-label="{{ __('Kantin Kita') }} {{ __('Kantin Kampus') }}"
         @if ($collapsible) x-bind:class="sidebarCollapsed ? 'justify-center px-0' : ''" @endif
     >
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white">

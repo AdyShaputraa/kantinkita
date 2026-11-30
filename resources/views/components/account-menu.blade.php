@@ -53,10 +53,11 @@
         x-bind:aria-expanded="open"
         aria-haspopup="menu"
         aria-controls="account-menu"
-        aria-label="{{ __('Menu akun') }}: {{ $name }}"
         class="flex min-h-11 items-center gap-2 rounded-lg p-1.5 text-ink-700 hover:bg-ink-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
     >
-        <span class="hidden text-right sm:block">
+        <span class="sr-only">{{ __('Menu akun') }}: {{ $name }}{{ $role ? ' '.$role : '' }}</span>
+
+        <span class="hidden text-right sm:block" aria-hidden="true">
             <span class="block max-w-40 truncate text-sm font-semibold leading-tight text-ink-900">{{ $name }}</span>
             @if ($role)
                 <span class="block max-w-40 truncate text-xs text-ink-700">{{ $role }}</span>

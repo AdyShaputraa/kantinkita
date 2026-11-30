@@ -1,5 +1,5 @@
 <x-layouts.app :title="__('Pesanan Saya')">
-    <div class="space-y-6">
+    <div class="space-y-6" data-motion="order-tracking">
         <div>
             <h1 class="font-display text-2xl font-semibold">{{ __('Pesanan Saya') }}</h1>
             <p class="mt-1 text-sm text-ink-700">{{ __('Riwayat dan pelacakan status pesanan Anda.') }}</p>
@@ -20,7 +20,7 @@
                 </x-slot:action>
             </x-empty-state>
         @else
-            <div class="grid gap-4 lg:grid-cols-2">
+            <div class="grid gap-4 lg:grid-cols-2" data-order-list>
                 @foreach ($orders as $order)
                     @php
                         $stepStatuses = [
@@ -34,7 +34,7 @@
                         $isCancelled = $order->status_pesanan === \App\Enums\OrderStatus::Dibatalkan;
                     @endphp
 
-                    <article class="flex h-full min-w-0 flex-col rounded-card border border-ink-900/10 bg-surface shadow-card">
+                    <article class="flex h-full min-w-0 flex-col rounded-card border border-ink-900/10 bg-surface shadow-card" data-order-card>
                         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-ink-900/10 px-5 py-4">
                             <div class="min-w-0">
                                 <a href="{{ route('orders.show', $order) }}" class="break-words font-display text-lg font-semibold text-link hover:underline">
@@ -79,31 +79,54 @@
                                     {{ __('Pesanan dibatalkan') }}
                                 </div>
                             @else
-                                <ol class="mt-4 grid grid-cols-4 gap-1" aria-label="{{ __('Progres pesanan') }}">
-                                    @foreach ($stepStatuses as $index => $stepStatus)
-                                        @php
-                                            $isDone = $index < $currentStep;
-                                            $isCurrent = $index === $currentStep;
-                                        @endphp
+                                @php
+                                    $progress = $currentStep / 3;
+                                @endphp
 
-                                        <li class="flex flex-col items-center text-center" @if ($isCurrent) aria-current="step" @endif>
-                                            <span @class([
-                                                'h-2.5 w-2.5 rounded-full',
-                                                'bg-brand-600 ring-4 ring-brand-500/20' => $isCurrent,
-                                                'bg-success-600' => $isDone,
-                                                'bg-ink-900/20' => ! $isCurrent && ! $isDone,
-                                            ])></span>
+                                <div class="relative mt-4">
+                                    <div class="absolute left-[12.5%] right-[12.5%] top-[5px] h-0.5 -translate-y-1/2 rounded-full bg-ink-900/10" aria-hidden="true">
+                                        <div
+                                            class="h-full origin-left rounded-full bg-success-600"
+                                            data-progress-fill
+                                            data-progress="{{ number_format($progress, 4, '.', '') }}"
+                                        ></div>
+                                    </div>
 
-                                            <span @class([
-                                                'mt-2 text-xs font-medium leading-tight',
-                                                'text-ink-900' => $isCurrent,
-                                                'text-ink-700' => ! $isCurrent,
-                                            ])>
-                                                {{ $stepLabels[$index] }}
-                                            </span>
-                                        </li>
-                                    @endforeach
-                                </ol>
+                                    <ol class="grid grid-cols-4 gap-1" aria-label="{{ __('Progres pesanan') }}">
+                                        @foreach ($stepStatuses as $index => $stepStatus)
+                                            @php
+                                                $isDone = $index < $currentStep;
+                                                $isCurrent = $index === $currentStep;
+                                                $stepState = match (true) {
+                                                    $isDone => 'done',
+                                                    $isCurrent => 'current',
+                                                    default => 'pending',
+                                                };
+                                            @endphp
+
+                                            <li class="flex min-w-0 flex-col items-center text-center" @if ($isCurrent) aria-current="step" @endif>
+                                                <span
+                                                    @class([
+                                                        'h-2.5 w-2.5 rounded-full',
+                                                        'bg-brand-600 ring-4 ring-brand-500/20' => $isCurrent,
+                                                        'bg-success-600 ring-2 ring-surface' => $isDone,
+                                                        'bg-ink-900/20 ring-2 ring-surface' => $stepState === 'pending',
+                                                    ])
+                                                    data-order-dot
+                                                    data-step-state="{{ $stepState }}"
+                                                ></span>
+
+                                                <span @class([
+                                                    'mt-2 text-xs font-medium leading-tight',
+                                                    'text-ink-900' => $isCurrent,
+                                                    'text-ink-700' => ! $isCurrent,
+                                                ])>
+                                                    {{ $stepLabels[$index] }}
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                    </ol>
+                                </div>
                             @endif
                         </div>
 
