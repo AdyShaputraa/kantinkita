@@ -35,13 +35,46 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Login Google | Masuk/daftar memakai akun Google melalui Socialite; akun baru otomatis berperan `pemesan` |
 | Reset kata sandi | Tautan reset dikirim melalui email; email dapat diatur dari halaman Profil |
 | Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
+| Katalog & keranjang | Daftar menu aktif dengan pencarian, filter kategori, dan keranjang belanja (`GET /katalog`) |
+| Pemesanan online & walk-in | Pembuatan pesanan online dan walk-in dalam transaksi database atomik dengan penguncian stok |
+| Pelacakan pesanan | Riwayat pesanan (`GET /pesanan-saya`) dan detail pesanan dengan timeline perubahan status |
+| Antrean kasir & dapur | Filter/cari pesanan, verifikasi tunai, transisi status, pembatalan otomatis restock, dan antrean dapur (`GET /dapur/queue`) |
+| Dashboard kasir | Ringkasan pesanan aktif, pendapatan hari ini, antrean FIFO, dan widget stok cepat (`GET /kasir/dashboard`) |
+| Laporan penjualan | Laporan periodik per rentang tanggal: jumlah transaksi selesai & lunas, total pendapatan, dan menu terlaris (`GET /kasir/reports`) |
+| Pengujian & NFR | Suite PHPUnit fitur/otorisasi/Midtrans, black-box acceptance, uji konkurensi 20 worker, integritas skema, dan `nfr:benchmark` |
 | Health check | `GET /up` |
 
-Modul laporan penjualan masih dilacak sebagai issue #39.
+## Struktur Folder
+
+```text
+kantinkita/
+├── app/
+│   ├── Console/Commands/   # Command Artisan (midtrans:reconcile, nfr:benchmark)
+│   ├── Enums/              # Enum peran, kategori menu, status pesanan & pembayaran
+│   ├── Http/
+│   │   ├── Controllers/    # Controller publik/pemesan dan subfolder Admin, Auth, Account, Dapur, Kasir
+│   │   └── Requests/       # Form Request validasi input & filter
+│   ├── Models/             # Model Eloquent (User, MenuItem, Order, OrderItem, Payment, PaymentEvent, OrderStatusLog)
+│   ├── Policies/           # Kebijakan otorisasi (OrderPolicy)
+│   ├── Services/           # Logika bisnis (OrderService, ReportService, OrderCodeGenerator, Midtrans/)
+│   └── Support/            # Helper format (rupiah, local_time, local_date), navigasi, dan redirect peran
+├── config/                 # Konfigurasi Laravel, layanan OAuth, dan Midtrans
+├── database/
+│   ├── factories/          # Factory data uji
+│   ├── migrations/         # Skema tabel aplikasi & constraint MySQL
+│   └── seeders/            # DatabaseSeeder, MenuItemSeeder, BlackBoxSeeder, NfrDatasetSeeder
+├── lang/                   # Terjemahan UI dan pesan validasi (id & en)
+├── resources/views/        # Layout, komponen Blade, dan tampilan per peran
+├── routes/                 # Rute web (web.php), webhook API (api.php), dan jadwal command (console.php)
+└── tests/                  # Pengujian Feature & Unit (PHPUnit)
+```
 
 ## Dokumentasi
 
-Analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di `docs/`. Mulai dari [`docs/README.md`](docs/README.md).
+- Panduan alur branch, commit, pull request, dan CI: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Definisi layanan container dan database test: [`compose.yaml`](compose.yaml).
+- Konfigurasi pipeline CI (Pint, Larastan, dan PHPUnit MySQL 8.4): [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+- Dokumen analisis dan artefak bukti verifikasi lokal (seperti laporan black-box dan NFR) disimpan di folder `docs/`, yang dikecualikan dari pelacakan Git melalui [`.gitignore`](.gitignore).
 
 ## Teknologi
 
@@ -57,13 +90,13 @@ Analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di `docs/`. 
 | Pengujian | PHPUnit |
 | Kualitas kode | Laravel Pint, Larastan |
 
-## Instalasi dengan Docker
+## Instalasi dengan Docker (Laravel Sail)
 
 Prasyarat: Docker Desktop, Git, dan Node.js 20.19+ atau 22.12+.
 
 ```bash
 git clone https://github.com/AdyShaputraa/kantinkita.git
-cd kantin-kita
+cd kantinkita
 cp .env.example .env
 ```
 
@@ -94,6 +127,8 @@ npm run build
 docker compose restart laravel.test
 ```
 
+Pada Linux, macOS, atau WSL, Anda juga dapat memakai skrip `./vendor/bin/sail` (misalnya `./vendor/bin/sail up -d` dan `./vendor/bin/sail artisan migrate --seed`) setelah langkah 1. Pada Docker Compose, database `testing` dibuat otomatis saat volume MySQL baru diinisialisasi.
+
 Akses aplikasi di **http://localhost**. MySQL dapat diakses dari host pada port **3308** (sesuai `FORWARD_DB_PORT`).
 
 Halaman pertama yang muncul adalah **login**. Akun demo tersedia untuk setiap peran; lihat bagian [Akun Demo](#akun-demo).
@@ -102,7 +137,7 @@ Jika port 80 atau 3308 sudah dipakai, ubah `APP_PORT` / `FORWARD_DB_PORT` di `.e
 
 ## Akun Demo
 
-Dibuat oleh `php artisan migrate --seed` atau `php artisan db:seed`, baik pada instalasi Docker maupun native.
+Dibuat oleh `php artisan migrate --seed` atau `php artisan db:seed` (`DatabaseSeeder`), baik pada instalasi Docker maupun native.
 
 | Peran | Username | Password | Halaman awal |
 |---|---|---|---|
@@ -115,7 +150,9 @@ Akun ini hanya untuk pengembangan lokal. Ganti kata sandi sebelum dipakai di lin
 
 Untuk menguji Midtrans, gunakan akun `pemesan` dan kredensial sandbox. Akun `kasir` hanya dapat memverifikasi pembayaran tunai; pembayaran Midtrans diverifikasi otomatis.
 
-Seeder yang sama juga mengisi 50 menu contoh lintas kategori, termasuk menu dengan stok habis dan beberapa menu nonaktif.
+### Data Seeding
+
+`DatabaseSeeder` memanggil `MenuItemSeeder` untuk mengisi 50 menu contoh lintas kategori, termasuk menu dengan stok habis dan beberapa menu nonaktif. Tersedia pula seeder khusus pengujian lokal (`BlackBoxSeeder` dan `NfrDatasetSeeder`) yang bersifat destruktif terhadap data transaksi contoh—jalankan hanya pada database pengembangan/verifikasi.
 
 ## Pembayaran
 
@@ -271,7 +308,7 @@ Jika `php -m` tidak menampilkan `pdo_mysql`, aktifkan ekstensi tersebut di `php.
 
 ```bash
 git clone https://github.com/AdyShaputraa/kantinkita.git
-cd kantin-kita
+cd kantinkita
 composer install
 cp .env.example .env
 ```
@@ -412,11 +449,19 @@ Alur branch, pull request, review, merge, dan penghapusan branch dijelaskan di [
 ## Pengujian
 
 ```bash
-# Docker
+# Docker / Sail
 docker compose exec -u sail laravel.test php artisan test
+docker compose exec -u sail laravel.test vendor/bin/pint --test
+docker compose exec -u sail laravel.test vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+# Atau memakai skrip Sail (Linux/macOS/WSL)
+./vendor/bin/sail test
 
 # Tanpa Docker
 php artisan test
+php vendor/bin/pint --test
+php vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+npm run build
 ```
 
 ## Pemecahan Masalah
