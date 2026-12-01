@@ -4,6 +4,24 @@
 
 Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel untuk mencatat pesanan online dan walk-in, mengelola stok menu, memverifikasi pembayaran tunai, memproses pembayaran Midtrans Snap secara otomatis, melacak status pesanan, dan menyusun laporan penjualan kantin.
 
+## Daftar Isi
+
+- [Tim Pengembang](#tim-pengembang)
+- [Fitur yang Tersedia](#fitur-yang-tersedia)
+- [Dokumentasi](#dokumentasi)
+- [Teknologi](#teknologi)
+- [Struktur Folder](#struktur-folder)
+- [Instalasi dengan Docker](#instalasi-dengan-docker)
+- [Akun Demo](#akun-demo)
+- [Pembayaran](#pembayaran)
+- [Instalasi tanpa Docker](#instalasi-tanpa-docker)
+- [Konfigurasi Penting](#konfigurasi-penting)
+- [Kredit Aset](#kredit-aset)
+- [Kontribusi](#kontribusi)
+- [Pengujian](#pengujian)
+- [Pemecahan Masalah](#pemecahan-masalah)
+- [Lisensi](#lisensi)
+
 ## Tim Pengembang
 
 | Nama | NIM | Program Studi |
@@ -29,6 +47,15 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Data menu | Tabel `menu_items`, enum kategori, factory, dan status ketersediaan turunan dari stok + aktif |
 | Data demo menu | Seeder 50 menu lintas kategori dengan variasi stok, termasuk menu habis dan nonaktif |
 | Kelola menu & stok | Kasir dapat menambah, mengubah, menonaktifkan, memfilter, dan menyesuaikan stok menu |
+| Katalog & keranjang | Pencarian nama, filter kategori, keranjang di browser, dan checkout |
+| Pesanan online | Pesanan dibuat dengan kode unik, dilengkapi detail pesanan dan timeline status |
+| Pesanan walk-in | Kasir membuat pesanan atas nama pelanggan langsung dari halaman kasir |
+| Riwayat pesanan | Pemesan melihat daftar dan status pesanan miliknya |
+| Antrean kasir | Daftar pesanan hari ini dengan filter kode, tanggal, status pesanan, dan status bayar; aksi proses, siap diambil, dan selesai |
+| Antrean dapur | Daftar pesanan lunas yang sedang diproses; dapur dapat menandai pesanan siap diambil |
+| Pembatalan & restock | Kasir membatalkan pesanan yang belum diproses dan stok dikembalikan tepat satu kali |
+| Laporan penjualan | Rekap transaksi selesai & lunas, pendapatan, dan menu terlaris dalam rentang tanggal |
+| Dashboard kasir | Ringkasan pesanan aktif, pendapatan hari ini, antrean terbaru, dan stok menipis |
 | Pembayaran | Tunai diverifikasi kasir; Midtrans Snap diverifikasi otomatis melalui webhook, sinkronisasi status, dan rekonsiliasi |
 | Autentikasi | Login/logout dengan username & password, redirect sesuai peran, rate limit 5 percobaan/menit |
 | Registrasi | Pendaftaran akun pemesan mandiri; role selalu `pemesan` |
@@ -37,11 +64,11 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 | Lokalisasi | Pesan validasi bahasa Indonesia, format Rupiah, waktu Asia/Jakarta |
 | Health check | `GET /up` |
 
-Modul laporan penjualan masih dilacak sebagai issue #39.
-
 ## Dokumentasi
 
-Analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di `docs/`. Mulai dari [`docs/README.md`](docs/README.md).
+Dokumen analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di folder `docs/` pada salinan lokal pengembang. Folder tersebut sengaja tidak dilacak Git (lihat `.gitignore`), sehingga tidak tersedia saat repository di-clone dan tautan langsungnya tidak ada di sini.
+
+Peta kebutuhan dan status implementasi dapat dilihat pada [GitHub Issues](https://github.com/AdyShaputraa/kantinkita/issues) dan [milestone](https://github.com/AdyShaputraa/kantinkita/milestones). Setiap issue mencantumkan referensi kebutuhan (FR/BR) dan acceptance criteria.
 
 ## Teknologi
 
@@ -57,17 +84,55 @@ Analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di `docs/`. 
 | Pengujian | PHPUnit |
 | Kualitas kode | Laravel Pint, Larastan |
 
+## Struktur Folder
+
+```text
+app/
+  Console/Commands/   Perintah artisan, termasuk benchmark NFR
+  Enums/              Enum domain: role, kategori menu, status/tipe pesanan, metode/status bayar
+  Http/Controllers/   Controller per area: Auth, Admin, Kasir, Dapur, Account
+  Http/Middleware/    Middleware role, locale, dan status akun
+  Http/Requests/      Validasi form
+  Models/             Model Eloquent
+  Policies/           Otorisasi pesanan
+  Services/           Logika pesanan, laporan, dan integrasi Midtrans
+  Support/            Helper format Rupiah dan waktu
+bootstrap/            Bootstrap framework dan cache
+config/               Konfigurasi aplikasi
+database/
+  factories/          Factory data uji
+  migrations/         Skema database
+  seeders/            Seeder akun demo, menu, dan dataset verifikasi
+lang/                 Terjemahan Indonesia dan Inggris
+public/               Aset publik dan hasil build Vite
+resources/
+  css/                Sumber Tailwind CSS
+  js/                 Sumber Alpine.js dan motion
+  views/              Blade per area: auth, catalog, orders, kasir, dapur, admin, components
+routes/
+  web.php             Route web
+  api.php             Webhook Midtrans
+  console.php         Scheduler rekonsiliasi Midtrans
+storage/              Log, cache, dan file sementara
+tests/
+  Feature/            Test fitur dan acceptance
+  Unit/               Test unit
+  Fixtures/           Worker untuk uji konkurensi
+docker/               Konfigurasi PHP (opcache)
+compose.yaml          Layanan Laravel Sail + MySQL
+```
+
 ## Instalasi dengan Docker
 
 Prasyarat: Docker Desktop, Git, dan Node.js 20.19+ atau 22.12+.
 
 ```bash
 git clone https://github.com/AdyShaputraa/kantinkita.git
-cd kantin-kita
+cd kantinkita
 cp .env.example .env
 ```
 
-Windows PowerShell: ganti `cp` dengan `copy .env.example .env`.
+Windows PowerShell: ganti `cp` dengan `copy .env.example .env`. Untuk Command Prompt, ganti `${PWD}` pada perintah Composer di bawah dengan `%cd%`.
 
 ```bash
 # 1. Dependensi PHP di host (memakai image composer, tanpa perlu PHP lokal)
@@ -100,6 +165,8 @@ Halaman pertama yang muncul adalah **login**. Akun demo tersedia untuk setiap pe
 
 Jika port 80 atau 3308 sudah dipakai, ubah `APP_PORT` / `FORWARD_DB_PORT` di `.env` lalu jalankan `docker compose up -d` kembali.
 
+Untuk pengembangan frontend dengan hot reload, jalankan `npm run dev` di host. Health check aplikasi tersedia di **http://localhost/up**.
+
 ## Akun Demo
 
 Dibuat oleh `php artisan migrate --seed` atau `php artisan db:seed`, baik pada instalasi Docker maupun native.
@@ -116,6 +183,25 @@ Akun ini hanya untuk pengembangan lokal. Ganti kata sandi sebelum dipakai di lin
 Untuk menguji Midtrans, gunakan akun `pemesan` dan kredensial sandbox. Akun `kasir` hanya dapat memverifikasi pembayaran tunai; pembayaran Midtrans diverifikasi otomatis.
 
 Seeder yang sama juga mengisi 50 menu contoh lintas kategori, termasuk menu dengan stok habis dan beberapa menu nonaktif.
+
+### Dataset Verifikasi
+
+Selain data demo dasar, tersedia seeder untuk pengujian. Jalankan hanya pada database demo karena keduanya mengubah data yang sudah ada.
+
+| Seeder | Isi | Perintah |
+|---|---|---|
+| `BlackBoxSeeder` | 6 pesanan skenario black box pada 25 November 2026 | `php artisan db:seed --class=BlackBoxSeeder` |
+| `NfrDatasetSeeder` | 100 menu dan 500 pesanan untuk benchmark; **menghapus seluruh data menu dan pesanan lama** | `php artisan db:seed --class=NfrDatasetSeeder` |
+
+Untuk Docker, awali perintah seeder dengan `docker compose exec -u sail laravel.test`. Setelah dataset NFR dimuat dan server aplikasi berjalan, benchmark dapat dijalankan dengan `php artisan nfr:benchmark --base-url=<URL aplikasi>`.
+
+```bash
+# Docker: container mengakses nginx internal pada port 80
+docker compose exec -u sail laravel.test php artisan nfr:benchmark --base-url=http://127.0.0.1
+
+# Native: default http://127.0.0.1:8000 saat memakai php artisan serve
+php artisan nfr:benchmark
+```
 
 ## Pembayaran
 
@@ -271,7 +357,7 @@ Jika `php -m` tidak menampilkan `pdo_mysql`, aktifkan ekstensi tersebut di `php.
 
 ```bash
 git clone https://github.com/AdyShaputraa/kantinkita.git
-cd kantin-kita
+cd kantinkita
 composer install
 cp .env.example .env
 ```
@@ -414,10 +500,19 @@ Alur branch, pull request, review, merge, dan penghapusan branch dijelaskan di [
 ```bash
 # Docker
 docker compose exec -u sail laravel.test php artisan test
+docker compose exec -u sail laravel.test vendor/bin/pint --test
+docker compose exec -u sail laravel.test vendor/bin/phpstan analyse
 
 # Tanpa Docker
 php artisan test
+php vendor/bin/pint --test
+php vendor/bin/phpstan analyse
+
+# Aset frontend
+npm run build
 ```
+
+Test menggunakan database `testing` (MySQL). Uji konkurensi menjalankan worker PHP terpisah, jadi pastikan database `testing` sudah dibuat dan tidak dipakai aplikasi lain saat test berjalan.
 
 ## Pemecahan Masalah
 
@@ -425,3 +520,7 @@ php artisan test
 - **Aset tidak muncul** — jalankan `npm run build`, atau `npm run dev` saat pengembangan.
 - **Port bentrok** — ubah `APP_PORT` atau `FORWARD_DB_PORT` di `.env`.
 - **Perubahan `.env` tidak terbaca** — jalankan `php artisan config:clear`.
+
+## Lisensi
+
+Proyek ini dilisensikan di bawah [MIT License](LICENSE).
