@@ -30,5 +30,12 @@ Homestead.json
 .phpactor.json
 auth.json
 
-# Dokumentasi lokal, tidak dilacak Git
-/docs/
+# Dokumentasi lokal, tidak dilacak Git.
+# Pengecualian: dokumen desain database final beserta gambarnya.
+/docs/*
+!/docs/architecture/
+/docs/architecture/*
+!/docs/architecture/database-design.md
+!/docs/architecture/images/
+/docs/architecture/images/*
+!/docs/architecture/images/*.png
