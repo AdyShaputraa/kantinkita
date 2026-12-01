@@ -66,7 +66,7 @@ Sistem Informasi Pemesanan Makanan Kantin Kampus Berbasis Web. Aplikasi Laravel 
 
 ## Dokumentasi
 
-Dokumen analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di folder `docs/` pada salinan lokal pengembang. Folder tersebut sengaja tidak dilacak Git (lihat `.gitignore`), sehingga tidak tersedia saat repository di-clone dan tautan langsungnya tidak ada di sini.
+Dokumen analisis bisnis, kebutuhan, arsitektur, dan catatan proyek tersedia di folder `docs/` pada salinan lokal pengembang. Sebagian besar folder tersebut tidak dilacak Git (lihat `.gitignore`); pengecualiannya adalah [desain database final](docs/architecture/database-design.md) beserta gambar ERD dan struktur tabel, agar dapat ditinjau langsung dari repository.
 
 Peta kebutuhan dan status implementasi dapat dilihat pada [GitHub Issues](https://github.com/AdyShaputraa/kantinkita/issues) dan [milestone](https://github.com/AdyShaputraa/kantinkita/milestones). Setiap issue mencantumkan referensi kebutuhan (FR/BR) dan acceptance criteria.
 
