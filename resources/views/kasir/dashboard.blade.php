@@ -51,7 +51,7 @@
         </div>
 
         <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
-            <x-card :padding="false">
+            <x-card :padding="false" class="min-w-0">
                 <div class="flex flex-wrap items-start justify-between gap-3 border-b border-ink-900/10 px-5 py-4">
                     <div>
                         <h2 class="font-display text-lg font-semibold text-ink-900">{{ __('Antrean Masuk') }}</h2>
